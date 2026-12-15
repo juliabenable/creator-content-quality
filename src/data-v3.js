@@ -20,7 +20,7 @@ window.CQ3 = {
       fine: 'About {mins} minutes.',
       fine2: 'We mixed stronger and weaker videos on purpose, so tell us what you really think. Your answers go to our team, not to the creators.'
     },
-    rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', hint: 'Pick a rating', then: 'Then tell us why', half: 'Halfway. {left} to go.' },
+    rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
     bridge: {
       h1: 'That\'s all {n}. Thank you.',

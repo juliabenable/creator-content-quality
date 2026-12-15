@@ -10,7 +10,7 @@
 <style>
 /* Version 3, after the Dec 15 2026 call. Tony: the video in the middle, the rating below, fun, nothing else on screen.
    No reason chips: a few words. Our notes wait until the 10 are done.
-   Three designs in the bottom bar: Cards and Lesson (the fun ones) and Neutral (Julia, Dec 15: "also make a version with a more neutral design"). */
+   One design. Three were tried on Dec 15 (Cards, Lesson, Neutral) and Julia kept this one: "keep Card and Cards, remove the rest". */
 :root{--fx:0px;--ink:#1c1c1c;--mid:#717171;--soft:#9a9aa3;--line:#e6e5ec;--edge:#dcd9e8;--bg:#f6f5fa;--paper:#fff;--accent:#7a5cfa;--accent-d:#5e41d6;--wash:#f1eefe;--ok:#167245;--okbg:#ebf7ef;--demo:36px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -32,8 +32,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .segs i.now{background:#b9a8ff}
 .undo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mid);background:var(--paper);box-shadow:0 0 0 1px var(--line);flex:none}
 .undo:hover{color:var(--ink)}
-.cnt{font-size:13px;font-weight:600;color:var(--mid);white-space:nowrap;font-variant-numeric:tabular-nums}
-.mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;padding-right:150px}
 
 /* start, pause and end screens */
 .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 22px 70px;max-width:620px;margin:0 auto;width:100%}
@@ -92,36 +90,19 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .playing .pg{opacity:0}
 .vbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:46px 14px 9px;background:linear-gradient(transparent,rgba(0,0,0,.66));color:#fff;pointer-events:none}
 .vbar b{display:block;font-size:15px;line-height:20px;font-weight:600}
-/* What the creator received and what it cost. Not on the video (Julia, Dec 15), beside it on the right.
-   Three ways to place it, switched with "fee" in the bottom bar: a small card level with the top of the video,
-   two tags on the video's right edge, or plain type with a large $0. Under the video when the window is narrow. */
+/* What the creator received and what it cost. Not on the video (Julia, Dec 15): a small card beside it,
+   level with the top of the video. Under the video, on one line, when the window is narrow. */
 .facts{position:absolute;margin:0;z-index:4;text-align:left}
 .facts dt{font-size:11px;line-height:15px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
 .facts dd{margin:2px 0 0;font-size:15px;line-height:21px;font-weight:600;color:var(--ink)}
 @media (min-width:901px){
-  /* 1. card */
-  [data-fee=card] .facts{left:calc(100% + 42px);top:0;width:206px;background:var(--paper);border-radius:16px;box-shadow:0 24px 44px -32px rgba(40,30,110,.55),0 0 0 1px var(--line);padding:3px 16px}
-  [data-fee=card] .facts div{padding:13px 0 12px}
-  [data-fee=card] .facts div+div{border-top:1px solid var(--line)}
-  [data-feel=lesson][data-fee=card] .facts,[data-feel=neutral][data-fee=card] .facts{left:calc(100% + 28px)}
-  [data-feel=neutral][data-fee=card] .facts{border-radius:12px;box-shadow:0 0 0 1px var(--line)}
-  /* 2. tags on the edge of the video */
-  [data-fee=tags] .facts{left:calc(100% - 20px);top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content}
-  [data-fee=tags] .facts div{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;background:var(--paper);box-shadow:0 12px 24px -14px rgba(40,30,110,.6),0 0 0 1px var(--line);white-space:nowrap}
-  [data-fee=tags] .facts dt{font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mid)}
-  [data-fee=tags] .facts dd{margin:0;font-size:13.5px;line-height:18px}
-  [data-feel=neutral][data-fee=tags] .facts div{box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.06)}
-  /* 3. plain type, the fee large */
-  [data-fee=big] .facts{left:calc(100% + 46px);top:4px;width:208px;display:grid;gap:22px}
-  [data-fee=big] .facts dd{margin-top:3px;font-size:17px;line-height:23px}
-  [data-fee=big] .facts div:last-child dd{font-size:40px;line-height:44px;letter-spacing:-.03em;margin-top:1px}
-  [data-feel=lesson][data-fee=big] .facts,[data-feel=neutral][data-fee=big] .facts{left:calc(100% + 32px)}
+  .facts{left:calc(100% + 42px);top:0;width:206px;background:var(--paper);border-radius:16px;box-shadow:0 24px 44px -32px rgba(40,30,110,.55),0 0 0 1px var(--line);padding:3px 16px}
+  .facts div{padding:13px 0 12px}
+  .facts div+div{border-top:1px solid var(--line)}
 }
 @media (max-width:900px){
   :root{--fx:30px}
-  .demo .grp.fx{display:none}
   .facts{left:50%;top:calc(100% + 22px);transform:translateX(-50%);width:auto;display:flex;gap:16px;white-space:nowrap}
-  [data-feel=lesson] .facts,[data-feel=neutral] .facts{top:calc(100% + 10px)}
   .facts div{display:flex;gap:5px;align-items:baseline}
   .facts dt{font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mid)}
   .facts dt::after{content:":"}
@@ -153,7 +134,7 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 @keyframes pop{from{transform:scale(.6)}}
 .picked svg{opacity:.8}
 .picked:hover{background:var(--accent-d)}
-.whyq label,.bar label{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
+.whyq label{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
 .whyrow{display:flex;gap:8px;align-items:flex-end}
 textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:15px;line-height:22px;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 14px;resize:none;height:70px;max-height:92px;display:block;transition:border-color .12s,box-shadow .12s}
 textarea::placeholder{color:var(--soft)}
@@ -189,82 +170,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .ans3 button:active i{transform:scale(.92)}
 .ans3 button[aria-pressed=true] i{background:var(--ink);color:#fff}
 
-/* design 2: lesson. The stepper across the top, four keys in a row, a bar at the bottom that carries the question.
-   Toned down on Dec 15 (Julia: "dial the lesson one back from that very lesson design but keep the rest"):
-   the keys are flat and the bottom bar is plain white. The structure is unchanged. */
-[data-feel=lesson] .play{--vh:clamp(250px,calc(100vh - 334px - var(--fx)),620px);--vh:clamp(250px,calc(100dvh - 334px - var(--fx)),620px);padding-bottom:118px;padding-top:6px}
-[data-feel=lesson] .segs{flex:1;max-width:560px;gap:5px}
-[data-feel=lesson] .segs i{flex:1;width:auto;height:6px;border-radius:3px}
-[data-feel=lesson] .deck{margin-bottom:calc(18px + var(--fx))}
-[data-feel=lesson] .peek{display:none}
-[data-feel=lesson] .card{animation-name:stepin}
-[data-feel=lesson] .ghost,[data-feel=lesson] .nghost{animation-name:stepout}
-@keyframes stepin{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
-@keyframes stepout{to{transform:translateX(-70px);opacity:0}}
-[data-feel=lesson] .ans{max-width:560px;min-height:0}
-[data-feel=lesson] .q{font-size:18px;line-height:24px;font-weight:600;margin-bottom:12px}
-[data-feel=lesson] .rate4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-[data-feel=lesson] .rate4 button,[data-feel=lesson] .ans3 button{width:auto;height:54px;border-radius:14px;flex-direction:row;gap:8px;background:var(--paper);border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(40,30,110,.06);transition:transform .12s,box-shadow .12s,border-color .12s,background .12s,color .12s}
-[data-feel=lesson] .rate4 b,[data-feel=lesson] .ans3 span{font-weight:600;font-size:15px}
-[data-feel=lesson] .rate4 button:hover,[data-feel=lesson] .ans3 button:hover{transform:translateY(-1px);border-color:#cfcbe0;box-shadow:0 8px 16px -10px rgba(40,30,110,.4)}
-[data-feel=lesson] .rate4 button:active,[data-feel=lesson] .ans3 button:active{transform:scale(.97);box-shadow:none}
-[data-feel=lesson] .rate4 kbd,[data-feel=lesson] .ans3 kbd{order:2;display:inline;font:inherit;font-size:11px;font-weight:500;color:var(--soft)}
-[data-feel=lesson] .rate4 button[aria-pressed=true],[data-feel=lesson] .ans3 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 16px -10px rgba(94,65,214,.8);color:#fff}
-[data-feel=lesson] .rate4 button[aria-pressed=true] kbd,[data-feel=lesson] .ans3 button[aria-pressed=true] kbd{color:rgba(255,255,255,.75)}
-[data-feel=lesson] .play.notes{justify-content:center;padding-bottom:30px}
-[data-feel=lesson] .npeek{display:none}
-[data-feel=lesson] .ncard{animation-name:stepin}
-[data-feel=lesson] .ans3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
-[data-feel=lesson] .ans3 button{justify-content:center;align-items:center}
-[data-feel=lesson] .ans3 i,[data-feel=lesson] .ans3 .unsure i{width:auto;height:auto;margin:0;background:none;box-shadow:none;transform:none!important}
-[data-feel=lesson] .ans3 button[aria-pressed=true] i{background:none;color:inherit}
-.bar{position:fixed;left:0;right:0;bottom:var(--demo);z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:12px 22px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 24px -22px rgba(40,30,110,.35)}
-.bar .in{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:14px}
-.bar .l{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:70px}
-.bar label{white-space:nowrap}
-.bar .hintl{font-size:14px;color:var(--mid);align-self:flex-end;height:48px;display:flex;align-items:center}
-.bar .btn{min-width:120px}
 
-/* design 3: neutral. Same flow, the plain way: one video, four buttons, a field, nothing that moves. */
-[data-feel=neutral] .top{background:var(--paper);border-bottom:1px solid var(--line)}
-[data-feel=neutral] .undo{box-shadow:none;border:1px solid var(--line)}
-[data-feel=neutral] .play{--vh:clamp(250px,calc(100vh - 344px - var(--fx)),600px);--vh:clamp(250px,calc(100dvh - 344px - var(--fx)),600px);padding-top:18px}
-[data-feel=neutral] .deck{margin-bottom:calc(20px + var(--fx))}
-[data-feel=neutral] .peek,[data-feel=neutral] .npeek{display:none}
-[data-feel=neutral] .card{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.08);animation:fadein .2s}
-[data-feel=neutral] .ghost,[data-feel=neutral] .nghost{border-radius:14px;animation:fadeout .2s forwards}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-@keyframes fadeout{to{opacity:0}}
-[data-feel=neutral] .ans{min-height:0;align-items:stretch}
-[data-feel=neutral] .q{font-size:14px;line-height:20px;font-weight:600;text-align:left;margin:0 0 8px;letter-spacing:0}
-[data-feel=neutral] .rate4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-[data-feel=neutral] .rate4 button{width:auto;height:50px;border-radius:10px;box-shadow:none;border:1px solid var(--line);transition:background .12s,border-color .12s}
-[data-feel=neutral] .rate4 button:hover{transform:none;border-color:#cfcbe0}
-[data-feel=neutral] .rate4 button:active{transform:none}
-[data-feel=neutral] .rate4 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);box-shadow:none}
-.whyn{margin-top:14px}
-.whyn label{display:block;font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px}
-.whyn.off label{color:var(--soft);font-weight:500}
-[data-feel=neutral] textarea{border-width:1px;border-radius:10px;font-size:14px;line-height:22px;height:66px;padding:10px 12px}
-[data-feel=neutral] textarea:disabled{background:#faf9fd}
-[data-feel=neutral] .btn{height:44px;border-radius:10px;padding:0 20px}
-[data-feel=neutral] .btn:active{transform:none}
-[data-feel=neutral] .fan{display:grid;grid-template-columns:repeat(10,52px);gap:12px 5px;justify-content:center;max-width:none}
-[data-feel=neutral] .fan figure{transform:none;margin:0;width:52px}
-[data-feel=neutral] .fan i{width:52px;height:92px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-[data-feel=neutral] .pile b{border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-[data-feel=neutral] .ndeck{min-height:0;margin-bottom:16px}
-[data-feel=neutral] .ncard{border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:24px 26px 26px;animation:fadein .2s}
-[data-feel=neutral] .ncard h2{font-size:22px;line-height:28px;letter-spacing:-.015em;margin:10px 0 8px}
-[data-feel=neutral] .ncard p{font-size:15px;line-height:22px}
-[data-feel=neutral] .ncard .because{font-size:13px;line-height:19px;margin-top:14px;padding-top:11px}
-[data-feel=neutral] .ans3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-[data-feel=neutral] .ans3 button{flex-direction:row;justify-content:center;align-items:center;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:14px;gap:8px;transition:background .12s,border-color .12s}
-[data-feel=neutral] .ans3 i{display:none}
-[data-feel=neutral] .ans3 kbd{display:inline;font:inherit;font-size:11px;font-weight:500;color:var(--soft);order:2}
-[data-feel=neutral] .ans3 button:hover{border-color:#cfcbe0}
-[data-feel=neutral] .ans3 button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-[data-feel=neutral] .ans3 button[aria-pressed=true] kbd{color:rgba(255,255,255,.7)}
 
 .toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:8px 15px;border-radius:999px;box-shadow:0 12px 24px -12px rgba(0,0,0,.5);animation:toastin .32s cubic-bezier(.2,1.4,.4,1);transition:opacity .3s;white-space:nowrap}
 .toast.bye{opacity:0}
@@ -272,11 +178,6 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 
 .demo{position:fixed;left:0;right:0;bottom:0;z-index:60;height:var(--demo);background:#17151f;color:#cfcbe0;font-size:11px;padding:0 14px;display:flex;gap:13px;align-items:center;justify-content:center;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
 .demo a,.demo button{color:#fff;text-decoration:underline;font:inherit}
-.demo .grp{display:flex;gap:8px;align-items:center;white-space:nowrap}
-.pseg{display:inline-flex;gap:2px;background:#2a2735;border-radius:7px;padding:2px}
-.demo .pseg button{text-decoration:none;color:#cfcbe0;border-radius:5px;padding:2px 9px;white-space:nowrap}
-.demo .pseg button:hover{color:#fff}
-.demo .pseg button[aria-pressed=true]{background:#fff;color:#17151f}
 
 @media (max-width:740px){
   :root{--demo:0px}
@@ -285,7 +186,6 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   #app{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
   .top{padding:0 14px;gap:10px;height:48px}
   .who{display:none}
-  .mid{padding-right:0}
   .play{padding:6px 14px 18px;--vh:clamp(250px,calc(100vh - 264px - var(--fx)),560px);--vh:clamp(250px,calc(100dvh - 264px - var(--fx)),560px)}
   .deck{margin-bottom:calc(24px + var(--fx))}
   .rate4{gap:8px}
@@ -303,32 +203,16 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   .ncard h2{font-size:24px;line-height:30px}
   .ans3{gap:22px}
   .toast{top:41px}
-  [data-feel=lesson] .play{--vh:clamp(230px,calc(100vh - 352px - var(--fx)),540px);--vh:clamp(230px,calc(100dvh - 352px - var(--fx)),540px);padding-bottom:140px}
-  [data-feel=lesson] .rate4{gap:7px}
-  [data-feel=lesson] .rate4 button{height:52px}
-  [data-feel=lesson] .rate4 kbd,[data-feel=lesson] .ans3 kbd{display:none}
-  [data-feel=lesson] .rate4 b,[data-feel=lesson] .ans3 span{font-size:14px}
-  .bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   .segs{gap:2px}
   .segs i{width:11px}
-  [data-feel=lesson] .segs{gap:3px}
-  [data-feel=neutral] .play{--vh:clamp(230px,calc(100vh - 366px - var(--fx)),540px);--vh:clamp(230px,calc(100dvh - 366px - var(--fx)),540px);padding-top:12px}
-  [data-feel=neutral] .fan{grid-template-columns:repeat(5,52px)}
-  [data-feel=neutral] .rate4 button{height:48px}
-  [data-feel=neutral] textarea{font-size:16px}
-  [data-feel=neutral] .ans3 kbd{display:none}
-  .bar .in{gap:10px}
-  .bar .l{flex-direction:column;align-items:stretch;gap:6px}
-  .bar label{font-size:15px}
-  .bar .btn{min-width:92px;height:48px}
 }
 @media (max-height:780px){.pile{--pw:108px;margin-bottom:26px}.center{padding-bottom:36px}}
 @media (max-height:680px){.pile{--pw:84px;margin-bottom:20px}.center{padding-top:8px;padding-bottom:24px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-feel="cards" data-fee="card">
-<div class="demo"><span class="dx">v3</span><span class="grp">feel <span class="pseg" id="pfeel"></span></span><span class="grp dx fx">fee <span class="pseg" id="pfee"></span></span><button class="dx" data-act="jump">skip to our notes</button><button class="dx" data-act="reset">start over</button><a class="dx" href="review-v2.html">version 2</a><a class="dx" href="review.html">version 1</a><a class="dx" href="index.html#calibration">team view</a></div>
+<body>
+<div class="demo"><span>v3</span><button data-act="jump">skip to our notes</button><button data-act="reset">start over</button><a class="dx" href="review-v2.html">version 2</a><a class="dx" href="review.html">version 1</a><a class="dx" href="index.html#calibration">team view</a></div>
 <div id="app"></div>
 
 <script>/*{{DATA}}*/
@@ -345,17 +229,6 @@ var MIN=Math.max(1,Math.min(D.review.order.length,parseInt(qs.get('min')||D.revi
 var Q=D.review.order.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
 var NOTES=X.notes,NN=NOTES.length,WORDS=['bad','decent','good','great'],LBL=D.gradeLabel;
 var KEY='cq-review-'+D.brand.id+'-v3';
-var PREF='cq-review-proto-v3',pref={};try{pref=JSON.parse(localStorage.getItem(PREF)||'{}')||{}}catch(e){}
-/* Three designs for the same flow. Cards: a pile, the card flies off, the rating row turns into the question. Lesson: the stepper across the top, four keys in a row, a bar at the bottom.
-   Neutral: the plain way, nothing moves. */
-var FEELS=[{id:'cards',name:'Cards'},{id:'lesson',name:'Lesson'},{id:'neutral',name:'Neutral'}];
-var FEEL=qs.get('feel')||pref.feel||'cards';if(!FEELS.some(function(f){return f.id===FEEL}))FEEL='cards';
-/* Where Received and Creator fee sit beside the video. Julia, Dec 15: "can it be a bit nicer/placed differently?" */
-var FEES=[{id:'card',name:'Card'},{id:'tags',name:'Tags'},{id:'big',name:'Big $0'}];
-var FEE=qs.get('fee')||pref.fee||'card';if(!FEES.some(function(f){return f.id===FEE}))FEE='card';
-function savePref(){try{localStorage.setItem(PREF,JSON.stringify({feel:FEEL,fee:FEE}))}catch(e){}}
-if(qs.get('feel')||qs.get('fee'))savePref();
-document.body.dataset.feel=FEEL;document.body.dataset.fee=FEE;
 var FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
 var S=load(),editing=false,ghost=null,nghost=null;
 
@@ -389,11 +262,9 @@ function top(){
   var total=onRate?N:NN,at=onRate?S.i:Math.min(S.ni,NN),done=onRate?doneCount():at;
   var label=onRate?(at+1)+' of '+total:(at<NN?'Our notes, '+(at+1)+' of '+total:'Last one');
   var back=(onRate?S.i>0:S.ni>0)?'<button class="undo" data-act="back" aria-label="Go back one" title="Go back one">'+ICON.undo+'</button>':'';
-  /* One stepper for all three designs (Julia, Dec 15: "use that stepper"). It was Neutral's. */
+  /* The stepper (Julia, Dec 15: "use that stepper"): a segment per video. */
   var segs='';for(var k=0;k<total;k++){var on=onRate?(S.ratings[Q[k].id]&&S.ratings[Q[k].id].done):k<at;segs+='<i class="'+(k===at?'now':on?'on':'')+'"></i>'}
   var steps='<div class="segs" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(onRate?done:at)+'">'+segs+'</div>';
-  if(FEEL==='lesson')return h+'<div class="mid">'+back+steps+'<span class="cnt">'+label+'</span></div></header>';
-  if(FEEL==='neutral')return h+'<span class="sp"></span>'+back+'<div class="prog"><span>'+label+'</span>'+steps+'</div></header>';
   return h+'<span class="sp"></span>'+back+'<div class="prog">'+steps+'<span>'+label+'</span></div></header>';
 }
 
@@ -409,27 +280,19 @@ function stage(){
    '<dl class="facts"><div><dt>'+C.rate.sent+'</dt><dd>'+esc(d.product)+'</dd></div><div><dt>'+C.rate.paid+'</dt><dd>$0</dd></div></dl></div>';
 }
 function scale(v){return '<div class="rate4">'+WORDS.map(function(w,k){return '<button type="button" data-act="rate" data-r="'+w+'" aria-pressed="'+(v===w)+'"><b>'+LBL[w]+'</b><kbd>'+(k+1)+'</kbd></button>'}).join('')+'</div>'}
-function field(r){return '<textarea id="note" rows="2" maxlength="400" placeholder="'+esc(C.why.placeholder)+'"'+(r.r?'':' disabled')+'>'+esc(r.note)+'</textarea>'}
+function field(r){return '<textarea id="note" rows="2" maxlength="400" placeholder="'+esc(C.why.placeholder)+'">'+esc(r.note)+'</textarea>'}
 function nextBtn(r){return '<button class="btn" id="next" data-act="next"'+(ok(r)?'':' disabled')+'>'+(S.i===N-1?C.rate.last:C.rate.next)+'</button>'}
-/* Cards: the four buttons, then the same spot turns into the question. Lesson: the four keys stay, the bar below asks. */
+/* The four buttons, then the same spot turns into the question. */
 function answer(){
   var r=rec(Q[S.i].id);
-  /* Neutral: nothing swaps. The four buttons stay, and the field under them wakes up once a rating is in. */
-  if(FEEL==='neutral')return '<p class="q">'+C.rate.q+'</p>'+scale(r.r)+'<div class="whyn'+(r.r?'':' off')+'"><label for="note">'+(r.r?ask(r.r):C.rate.then)+'</label><div class="whyrow">'+field(r)+nextBtn(r)+'</div></div>';
-  if(FEEL==='lesson'||!r.r||editing)return '<p class="q">'+C.rate.q+'</p>'+scale(r.r);
+  if(!r.r||editing)return '<p class="q">'+C.rate.q+'</p>'+scale(r.r);
   return '<div class="why"><div class="whyq"><button class="picked" data-act="edit" title="'+C.rate.change+'" aria-label="'+LBL[r.r]+'. '+C.rate.change+'">'+LBL[r.r]+ICON.pen+'</button><label for="note">'+ask(r.r)+'</label></div><div class="whyrow">'+field(r)+nextBtn(r)+'</div></div>';
 }
-function bar(){
-  if(S.screen!=='rate'||FEEL!=='lesson')return '';
-  var r=rec(Q[S.i].id);
-  return '<footer class="bar'+(r.r?' on':'')+'" id="bar"><div class="in"><div class="l">'+(r.r?'<label for="note">'+ask(r.r)+'</label>'+field(r):'<span class="hintl">'+C.rate.hint+'</span>')+'</div>'+nextBtn(r)+'</div></footer>';
-}
 /* Two lines tall by default (Julia, Dec 15), a third when the text needs it, then it scrolls inside. */
-function grow(t){if(!t)return;var min=FEEL==='neutral'?66:70;t.style.height='auto';t.style.height=Math.max(min,Math.min(t.scrollHeight+2,92))+'px'}
+function grow(t){if(!t)return;t.style.height='auto';t.style.height=Math.max(70,Math.min(t.scrollHeight+2,92))+'px'}
 /* Redraw only the answer, so the video keeps playing. */
 function reAns(focus){
   var a=document.getElementById('ans');if(!a)return;a.innerHTML=answer();
-  var b=document.getElementById('bar');if(b)b.outerHTML=bar();
   var t=document.getElementById('note');if(t){grow(t);if(focus&&FINE){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}}
 }
 
@@ -490,7 +353,7 @@ function sent(){
 function render(){
   var h=top();
   if(S.screen==='start')h+=start();
-  else if(S.screen==='rate')h+='<main class="play">'+stage()+'<div class="ans" id="ans">'+answer()+'</div></main>'+bar();
+  else if(S.screen==='rate')h+='<main class="play">'+stage()+'<div class="ans" id="ans">'+answer()+'</div></main>';
   else if(S.screen==='bridge')h+=bridge();
   else if(S.screen==='notes')h+=notesScreen();
   else h+=sent();
@@ -504,7 +367,7 @@ function go(i,r){var cur=Q[S.i];ghost=(S.screen==='rate'&&i>S.i)?{url:P[cur.id],
 function firstOpen(){for(var k=0;k<N;k++){var r=S.ratings[Q[k].id];if(!r||!r.done)return k}return N-1}
 function toast(txt){var o=document.getElementById('toast');if(o)o.remove();var n=document.createElement('div');n.id='toast';n.className='toast';n.textContent=txt;document.body.appendChild(n);setTimeout(function(){n.classList.add('bye')},1700);setTimeout(function(){n.remove()},2100)}
 function party(count){
-  if(FEEL==='neutral'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=innerWidth,H=c.height=innerHeight,cols=['#7a5cfa','#b9a8ff','#5e41d6','#f2b01e','#1c1c1c'],ps=[],t0=null;
   c.style.cssText='position:fixed;left:0;top:0;z-index:80;pointer-events:none';document.body.appendChild(c);
   for(var k=0;k<(count||120);k++)ps.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.46,vx:(Math.random()-.5)*15,vy:-(9+Math.random()*13),w:6+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,c:cols[k%cols.length]});
@@ -523,7 +386,7 @@ function act(a,t){
     if(!ok(r)){var f=document.getElementById('note')||document.querySelector('.rate4');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');if(f.focus)f.focus()}return}
     r.done=true;r.note=r.note.trim();save();var n=doneCount();
     if(S.i===N-1||n===N){S.screen='bridge';save();render();party()}
-    else{var half=!S.half&&N>=4&&n===Math.floor(N/2)&&FEEL!=='neutral';if(half)S.half=true;go(S.i+1,r.r);if(half)toast(fill(C.rate.half,{left:N-n}))}
+    else{var half=!S.half&&N>=4&&n===Math.floor(N/2);if(half)S.half=true;go(S.i+1,r.r);if(half)toast(fill(C.rate.half,{left:N-n}))}
   }
   else if(a==='back'){
     if(S.screen==='rate'){if(S.i>0)go(S.i-1)}
@@ -573,19 +436,6 @@ document.addEventListener('keydown',function(e){
     if(S.screen==='start')act('start');else if(S.screen==='bridge')act('notes');
   }
 });
-var pf=document.getElementById('pfeel');
-function feelBar(){pf.innerHTML=FEELS.map(function(f){return '<button type="button" data-feel="'+f.id+'" aria-pressed="'+(f.id===FEEL)+'">'+f.name+'</button>'}).join('')}
-feelBar();
-pf.addEventListener('click',function(e){var b=e.target.closest('[data-feel]');if(!b)return;FEEL=b.dataset.feel;savePref();document.body.dataset.feel=FEEL;
-  try{qs.set('feel',FEEL);history.replaceState(null,'','?'+qs.toString()+location.hash)}catch(err){}
-  feelBar();editing=false;render()});
-/* the fee placement is only styling, so switching it never restarts the video */
-var pfe=document.getElementById('pfee');
-function feeBar(){pfe.innerHTML=FEES.map(function(f){return '<button type="button" data-fee="'+f.id+'" aria-pressed="'+(f.id===FEE)+'">'+f.name+'</button>'}).join('')}
-feeBar();
-pfe.addEventListener('click',function(e){var b=e.target.closest('[data-fee]');if(!b)return;FEE=b.dataset.fee;savePref();document.body.dataset.fee=FEE;
-  try{qs.set('fee',FEE);history.replaceState(null,'','?'+qs.toString()+location.hash)}catch(err){}
-  feeBar()});
 render();
 })();
 </script>
