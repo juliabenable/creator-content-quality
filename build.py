@@ -5,6 +5,7 @@
 
 Each src/<page>.html may contain:
   /*{{DATA}}*/   -> src/data.js
+  /*{{DATA3}}*/  -> src/data-v3.js   review link version 3: its copy, its notes, who said what (Dec 15 call)
   /*{{IMG_P}}*/  -> window.IMG_P = { id: dataURI }   one poster per draft (still at 1s, 360px wide)
   /*{{IMG_S}}*/  -> window.IMG_S = { id: [5 dataURIs] }  the five stills, 168px wide
   /*{{IMG_L}}*/  -> window.IMG_L = { id: [5 dataURIs] }  the five stills, 360px wide (review link fallback)
@@ -16,7 +17,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
-PAGES = ['index.html', 'review.html', 'review-v2.html', 'content-tab.html', 'options.html']
+PAGES = ['index.html', 'review.html', 'review-v2.html', 'review-v3.html', 'content-tab.html', 'options.html']
 
 
 def uri(img, quality):
@@ -50,6 +51,7 @@ def images():
 def main():
     posters, strips, large = images()
     data = open(os.path.join(SRC, 'data.js')).read()
+    data3 = open(os.path.join(SRC, 'data-v3.js')).read()
     for page in PAGES:
         path = os.path.join(SRC, page)
         if not os.path.exists(path):
@@ -57,6 +59,7 @@ def main():
             continue
         html = open(path).read()
         html = html.replace('/*{{DATA}}*/', data)
+        html = html.replace('/*{{DATA3}}*/', data3)
         html = html.replace('/*{{SCALE_CSS}}*/', open(os.path.join(SRC, 'scales.css')).read())
         html = html.replace('/*{{SCALE_JS}}*/', open(os.path.join(SRC, 'scales.js')).read())
         html = html.replace('/*{{IMG_P}}*/', 'window.IMG_P=' + json.dumps(posters) + ';')

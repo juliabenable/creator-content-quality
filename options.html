@@ -169,19 +169,20 @@ ul.ship li{margin:0 0 8px}
   <a class="kicker" href="index.html">← Creator content quality</a>
   <h1>Rate this video: how it could look, and what to ask next</h1>
   <p class="lede">Twelve ways the Bad, Decent, Good, Great control could look, then six ways to ask why, built on a new set of 8 categories. Every one is clickable here. "Try it in the review link" opens the real flow with that option switched on.</p>
+  <div class="shortline"><span class="tag short">Decided on the Dec 15 call</span><span>Rating: A, the four words with 1 to 4 (Julia and Katie). Why: a line of text, no categories (Tony and Julia). Version 3 of the review link is built that way. This board stays as the record of what was considered.</span><span class="sp"></span><a href="review-v3.html">Open version 3 →</a></div>
 
   <section>
     <span class="sec-n">1</span>
     <h2>The rating</h2>
     <p class="sub">The four words stay in every version, because they are the same four Katie's team grades with. What changes is how they look and feel.</p>
-    <div class="shortline"><span class="tag short">In the prototype</span><span>Julia, Dec 15: A, H, G and F. They are outlined below, and they are the four choices in the bottom bar of the review link.</span><span class="sp"></span><a href="review.html?look=words">Open the review link →</a></div>
+    <div class="shortline"><span class="tag short">In the prototype</span><span>Julia, Dec 15, before the call: A, H, G and F, outlined below. On the call Julia and Katie kept A. Katie: "I'm fine with the 1, 2, 3, 4." Versions 1 and 2 still offer all four in their bottom bar.</span><span class="sp"></span><a href="review.html?look=words">Open version 1 →</a></div>
     <div class="grid" id="looks"></div>
   </section>
 
   <section>
     <span class="sec-n">2</span>
     <h2>The categories</h2>
-    <p class="sub">The first version had two different lists (8 reasons it works, 10 reasons it is held back), so a Good video showed 18 chips. This is one list of 8, worded so it fits under any question. Each one points at exactly one thing we can change.</p>
+    <p class="sub">The first version had two different lists (8 reasons it works, 10 reasons it is held back), so a Good video showed 18 chips. This is one list of 8, worded so it fits under any question. Each one points at exactly one thing we can change. Dec 15: PMD no longer taps these (Tony: "take out the crutches there."). They stay here as a way for the team to sort what PMD writes.</p>
     <div class="card">
       <table id="cats"></table>
       <p class="note">Ordered on purpose: the first three are things only the brand can tell us (their taste, their message). The opening sits in between. The last four are craft, which Katie's team can already judge. Left out: "How real it feels". It overlaps the creator and what they say, so it goes in the free line. "Video file" stays a team-only reason, since a brand cannot see it.</p>
@@ -191,7 +192,7 @@ ul.ship li{margin:0 0 8px}
   <section>
     <span class="sec-n">3</span>
     <h2>How to ask why</h2>
-    <p class="sub">Same 8 categories, six structurally different ways to ask. Use the small switch on each card to see how it changes with the rating.</p>
+    <p class="sub">Same 8 categories, six structurally different ways to ask. Use the small switch on each card to see how it changes with the rating. Dec 15: Tony and Julia chose E, a line of text, with two questions in Tony's words.</p>
     <div class="grid" id="whys"></div>
   </section>
 
@@ -207,12 +208,13 @@ ul.ship li{margin:0 0 8px}
 
   <section>
     <span class="sec-n">5</span>
-    <h2>What I would ship</h2>
+    <h2>What was decided on Dec 15</h2>
     <div class="card">
       <ul class="ship">
-        <li><b>Rating: down to four.</b> Julia, Dec 15: A Words, H Dashboard emoji, G Thumbs and F Faces go in the prototype. Of the four I would ship G Thumbs: a thumb judges the video while a face describes a mood, and it is drawn, not an emoji, so it looks the same on every phone. A Words is the quiet fallback. With H, PMD reads "Good!" and "GRREAT!", which is the Dashboard's own voice. My earlier pick, Bars + meaning (L), is not one of the four.</li>
-        <li><b>Why: One question (A)</b> with the 8 categories and the free line. Eight chips and one decision per video is what people will still do on video 10.</li>
-        <li><b>One thing that changes with the four:</b> none of them shows what each word means, so there are no meanings on PMD's screen for Katie to sign off. The trade-off is that PMD's Decent may not match hers. If the first ratings show that, one line under the control fixes it.</li>
+        <li><b>Rating: A, the four words with 1 to 4.</b> Julia and Katie on the call. Katie: "I'm fine with the 1, 2, 3, 4. Yeah, that looks good to me." My pick among the four had been G Thumbs.</li>
+        <li><b>Why: a line of text, no categories (E).</b> Tony: "If it's great, it's like, what made this one really great? And if it's anything else, it's like, what could have been better?" Then: "take out the crutches there." My pick had been One question with the 8 chips. The risk on card E still holds, typing is the first thing people skip, so in version 3 Next waits until something is written.</li>
+        <li><b>Still true with A:</b> the control does not say what each word means, so PMD's Decent may not match Katie's. If the first ratings show that, one line under the control fixes it.</li>
+        <li><b>Where it is built:</b> <a href="review-v3.html">version 3 of the review link</a>, in three designs: Cards, Lesson and Neutral.</li>
       </ul>
     </div>
   </section>
@@ -457,7 +459,7 @@ function mmss(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
 
 /* ---------- 1. looks ---------- */
 var LOOKS=[
- {id:'words',n:'Words',tag:['second','As built'],good:'Nothing to learn. The word is the answer.',watch:'Plain. Bad and Great carry the same weight on screen.'},
+ {id:'words',n:'Words',tag:['pick','Decided Dec 15'],good:'Nothing to learn. The word is the answer.',watch:'Plain. Bad and Great carry the same weight on screen.'},
  {id:'numbers',n:'Big numbers',tag:['yours','Your idea'],good:'Fast, and the 1 to 4 keys are obvious on a laptop.',watch:'A 2 reads harsher than Decent. Tony\'s own words were "only getting a 2 out of 4".'},
  {id:'stars',n:'Stars',tag:['yours','Your idea'],good:'Everyone knows what stars are.',watch:'People expect five. Two stars reads as bad, while our Decent means fine, so PMD\'s ratings would drift from Katie\'s.'},
  {id:'bars',n:'Bars',tag:['move','Other domain: signal strength'],good:'Reads low to high at a glance. Light and quick.',watch:'The word has to stay under each bar, or it turns into a guess.'},
@@ -502,11 +504,11 @@ $('cats').innerHTML='<tr><th>PMD taps</th><th>What it tells us</th><th>What we c
 
 /* ---------- 3. ways to ask why ---------- */
 var WHYS=[
- {id:'one',n:'One question',tag:['pick','My pick'],good:'Eight chips, one decision. Great tells us what to repeat, everything else tells us what to fix.',watch:'On a Good video we hear what is missing, not what they liked.'},
+ {id:'one',n:'One question',tag:['second','My earlier pick'],good:'Eight chips, one decision. Great tells us what to repeat, everything else tells us what to fix.',watch:'On a Good video we hear what is missing, not what they liked.'},
  {id:'both',n:'Liked and would change',tag:['move','Both sides, every time'],good:'Hears the good and the bad on every video.',watch:'Sixteen chips to scan each time. People stop by video 4.'},
  {id:'tap',n:'Tap once, tap twice',tag:['move','One row, two meanings'],good:'Both sides from a single row of 8.',watch:'It has to be learned. Some people will never find the second tap.'},
  {id:'top',n:'The one thing',tag:['move','Force a single answer'],good:'One top reason per video. The easiest to count across 10 videos.',watch:'Loses the second and third reasons.'},
- {id:'line',n:'Just a line',tag:['move','No categories'],good:'Closest to Tony\'s "write a quick blurb". The richest answer when people do write.',watch:'The optional note on Katie\'s grades got 0 entries out of 19. Typing is the first thing people skip.'},
+ {id:'line',n:'Just a line',tag:['pick','Decided Dec 15'],good:'Closest to Tony\'s "write a quick blurb". The richest answer when people do write.',watch:'The optional note on Katie\'s grades got 0 entries out of 19. Typing is the first thing people skip.'},
  {id:'ours',n:'Our read first',tag:['move','Done for them'],good:'One look and they are done when we are right. They react to our read, not a blank row.',watch:'It steers them, the same reason we do not show our grade. It also needs a reason on every grade, which we do not have yet. Demo here only.'}
 ];
 var R={};WHYS.forEach(function(w){R[w.id]={r:'good',up:[],down:[],note:''}});
