@@ -13,10 +13,12 @@ window.CQ3 = {
   call: 'Dec 15, 2026',
   copy: {
     start: {
-      h1: 'Your first {brand} videos are in',
-      lede: 'Rate {n} of them and tell us why in a few words. It helps us set up your next campaign.',
+      h1: 'Give us your honest rating on your first {brand} videos',
+      lede: 'Rate {n} of them and tell us why in a few words.',
+      lede2: 'It helps us set up your next campaign.',
       cta: 'Start',
-      fine: 'About {mins} minutes. We mixed stronger and weaker videos on purpose, so tell us what you really think. Your answers go to our team, not to the creators.'
+      fine: 'About {mins} minutes.',
+      fine2: 'We mixed stronger and weaker videos on purpose, so tell us what you really think. Your answers go to our team, not to the creators.'
     },
     rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', hint: 'Pick a rating', then: 'Then tell us why', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },

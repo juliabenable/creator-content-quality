@@ -37,14 +37,16 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* start, pause and end screens */
 .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 22px 70px;max-width:620px;margin:0 auto;width:100%}
-.pile{position:relative;height:250px;width:300px;margin:0 auto 34px;flex:none}
-.pile b{position:absolute;top:10px;left:50%;width:132px;height:234px;margin-left:-66px;border-radius:16px;background:#ddd center/cover;box-shadow:0 14px 30px -14px rgba(40,30,110,.45),0 0 0 1px rgba(0,0,0,.05)}
-.pile b:nth-child(1){transform:translateX(-86px) rotate(-8deg)}
-.pile b:nth-child(2){transform:translateX(86px) rotate(8deg)}
+/* the three posters scale from one number, so the first screen can shrink them when the window is short */
+.pile{--pw:132px;position:relative;height:calc(var(--pw)*1.9);width:calc(var(--pw)*2.3);margin:0 auto 34px;flex:none}
+.pile b{position:absolute;top:10px;left:50%;width:var(--pw);height:calc(var(--pw)*1.773);margin-left:calc(var(--pw)/-2);border-radius:16px;background:#ddd center/cover;box-shadow:0 14px 30px -14px rgba(40,30,110,.45),0 0 0 1px rgba(0,0,0,.05)}
+.pile b:nth-child(1){transform:translateX(calc(var(--pw)*-.65)) rotate(-8deg)}
+.pile b:nth-child(2){transform:translateX(calc(var(--pw)*.65)) rotate(8deg)}
 .pile b:nth-child(3){top:0;z-index:2}
 h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin:0 0 10px}
 .lede{font-size:17px;line-height:26px;color:var(--mid);margin:0 auto 26px;max-width:470px}
 .fine{font-size:13px;line-height:19px;color:var(--mid);margin:18px auto 0;max-width:400px}
+.fine+.fine{margin-top:19px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
 .btn:hover{background:var(--accent-d)}
 .btn:active{transform:scale(.97)}
@@ -295,7 +297,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   h1{font-size:26px;line-height:32px}
   .lede{font-size:16px;line-height:24px}
   .center{padding:12px 20px 40px}
-  .pile{transform:scale(.86);margin-bottom:18px}
+  .pile{--pw:112px;margin-bottom:22px}
   .fan{max-width:280px}
   .ncard{padding:24px 22px 26px}
   .ncard h2{font-size:24px;line-height:30px}
@@ -320,6 +322,8 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   .bar label{font-size:15px}
   .bar .btn{min-width:92px;height:48px}
 }
+@media (max-height:780px){.pile{--pw:108px;margin-bottom:26px}.center{padding-bottom:36px}}
+@media (max-height:680px){.pile{--pw:84px;margin-bottom:20px}.center{padding-top:8px;padding-bottom:24px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -455,10 +459,12 @@ window.CQ3 = {
   call: 'Dec 15, 2026',
   copy: {
     start: {
-      h1: 'Your first {brand} videos are in',
-      lede: 'Rate {n} of them and tell us why in a few words. It helps us set up your next campaign.',
+      h1: 'Give us your honest rating on your first {brand} videos',
+      lede: 'Rate {n} of them and tell us why in a few words.',
+      lede2: 'It helps us set up your next campaign.',
       cta: 'Start',
-      fine: 'About {mins} minutes. We mixed stronger and weaker videos on purpose, so tell us what you really think. Your answers go to our team, not to the creators.'
+      fine: 'About {mins} minutes.',
+      fine2: 'We mixed stronger and weaker videos on purpose, so tell us what you really think. Your answers go to our team, not to the creators.'
     },
     rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', hint: 'Pick a rating', then: 'Then tell us why', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
@@ -653,7 +659,7 @@ function start(){
   var a=Q[0],b=Q[1]||Q[0],c=Q[N-1],secs=0;Q.forEach(function(d){secs+=d.dur+20});
   var m={brand:esc(D.brand.name),n:N,mins:Math.max(1,Math.round(secs/60))};
   return '<main class="center"><div class="pile"><b style="background-image:url('+P[a.id]+')"></b><b style="background-image:url('+P[b.id]+')"></b><b style="background-image:url('+P[c.id]+')"></b></div>'+
-   '<h1>'+fill(C.start.h1,m)+'</h1><p class="lede">'+fill(C.start.lede,m)+'</p><button class="btn wide" data-act="start">'+C.start.cta+'</button><p class="fine">'+fill(C.start.fine,m)+'</p></main>';
+   '<h1>'+fill(C.start.h1,m)+'</h1><p class="lede">'+fill(C.start.lede,m)+'</p><p class="lede">'+fill(C.start.lede2,m)+'</p><button class="btn wide" data-act="start">'+C.start.cta+'</button><p class="fine">'+fill(C.start.fine,m)+'</p><p class="fine">'+fill(C.start.fine2,m)+'</p></main>';
 }
 /* The ten are done. A pause, then our notes. Tony, Dec 15: keep them for the end of the ten. */
 function bridge(){
