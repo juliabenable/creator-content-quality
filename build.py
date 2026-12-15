@@ -16,7 +16,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
-PAGES = ['index.html', 'review.html', 'content-tab.html', 'options.html']
+PAGES = ['index.html', 'review.html', 'review-v2.html', 'content-tab.html', 'options.html']
 
 
 def uri(img, quality):
