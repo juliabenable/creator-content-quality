@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Creator content quality · Benable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1c1c;--mid:#5f5d6b;--soft:#8d8b98;--line:#e6e5ec;--bg:#f6f5fa;--paper:#fff;--accent:#7a5cfa;--accent-d:#5e41d6;--wash:#f1eefe}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:23px}
+a{color:var(--accent-d)}
+button{font:inherit;color:inherit;cursor:pointer}
+.page{max-width:1040px;margin:0 auto;padding:44px 24px 120px}
+.kicker{font-size:12px;font-weight:600;color:var(--accent-d);letter-spacing:.03em;text-transform:uppercase}
+h1{font-size:38px;line-height:44px;letter-spacing:-.025em;font-weight:600;margin:8px 0 12px}
+.lede{font-size:18px;line-height:28px;color:var(--mid);max-width:780px;margin:0 0 26px}
+h2{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+h3{font-size:16px;line-height:22px;font-weight:600;margin:0 0 6px}
+section{margin-top:56px;scroll-margin-top:20px}
+.sec-n{font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.sub{color:var(--mid);margin:0 0 20px;max-width:780px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 6px;vertical-align:1px;white-space:nowrap}
+.tag.agreed{background:#e4f5ec;color:#167245}.tag.proposed{background:var(--wash);color:var(--accent-d)}.tag.open{background:#fff0ce;color:#a85321}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.builds{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.build{display:block;text-decoration:none;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px 20px;transition:transform .15s,box-shadow .15s}
+a.build:hover{transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(40,30,110,.4)}
+.build small{font-size:12px;font-weight:600;color:var(--accent-d)}
+.build b{display:block;font-size:17px;line-height:23px;margin:4px 0 6px}
+.build p{margin:0;font-size:14px;line-height:20px;color:var(--mid)}
+.build .go{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;color:var(--accent-d)}
+.src{font-size:13px;line-height:19px;color:var(--soft);margin-top:14px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0;padding-top:2px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:28px;height:28px;border-radius:50%;background:var(--wash);color:var(--accent-d);font-weight:600;font-size:13px;display:grid;place-items:center}
+ol.steps li:first-child::before{top:2px}
+ol.steps b{font-weight:600}
+ol.steps p{margin:2px 0 0;color:var(--mid);font-size:14px;line-height:21px}
+.copy{background:#faf9fd;border:1px solid var(--line);border-radius:10px;padding:12px 78px 12px 14px;font-size:14px;line-height:21px;margin-top:8px;white-space:pre-wrap;position:relative}
+.copy button{position:absolute;right:8px;top:8px;font-size:12px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 9px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;border:1px solid var(--line);border-radius:16px;background:var(--line);overflow:hidden}
+.stats div{padding:16px 18px;background:var(--paper)}
+.stats b{display:block;font-size:28px;line-height:32px;letter-spacing:-.02em;font-weight:600;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;line-height:18px;color:var(--mid);display:block;margin-top:2px}
+.bar{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:18px 0 6px;font-size:13px;font-weight:600}
+.bar div{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.g-great{background:#167245;color:#fff}.g-good{background:#bfe5cd;color:#0f5132}.g-decent{background:#fff0ce;color:#8a4b12}.g-none{background:#eceaf2;color:var(--mid)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px;line-height:20px}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;font-weight:600;font-size:17px;white-space:nowrap}
+td small,li small{color:var(--soft);font-size:13px}
+.caveat{font-size:13px;line-height:19px;color:var(--mid);margin-top:14px}
+.grp{font-size:13px;font-weight:600;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+.grp i{width:10px;height:10px;border-radius:3px;display:block}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.ev .st{display:flex;gap:4px}
+.ev .st img{width:74px;height:132px;object-fit:cover;border-radius:7px;display:block;background:#eee}
+.ev .st img.wide{object-fit:contain;background:#111}
+.ev h4{margin:2px 0 2px;font-size:15px;line-height:20px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ev .len{font-variant-numeric:tabular-nums;font-weight:600}
+.ev .len.over{color:#b42318}
+.ev dl{display:grid;grid-template-columns:86px 1fr;gap:2px 10px;margin:8px 0 0;font-size:13px;line-height:19px}
+.ev dt{color:var(--soft)}.ev dd{margin:0}
+.flag{display:inline-block;font-size:11.5px;font-weight:600;border:1px solid #f3c9c4;color:#b42318;border-radius:999px;padding:1px 8px;margin:0 4px 0 0}
+.plus{display:inline-block;font-size:11.5px;font-weight:600;border:1px solid #bfe5cd;color:#167245;border-radius:999px;padding:1px 8px;margin:0 4px 0 0}
+.ev .call{font-size:13px;line-height:19px;color:var(--mid);margin:8px 0 0;padding-left:10px;border-left:2px solid var(--line)}
+.ev .lnk{font-size:12.5px;font-weight:600;margin-top:8px;display:inline-block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mock{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
+.mock .th{width:150px;height:266px;border-radius:12px;background:#ddd center/cover;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.pick{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:16px}
+.pick button{width:34px;height:60px;border-radius:6px;border:2px solid transparent;background:#ddd center/cover;padding:0}
+.pick button[aria-pressed=true]{border-color:var(--accent)}
+.gr{display:flex;gap:8px;margin:8px 0 14px}
+.gr button{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:13px}
+.gr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.chips button{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:500}
+.chips button[aria-pressed=true]{background:#1f2937;border-color:#1f2937;color:#fff}
+.chips button.auto{border-style:dashed;border-color:#b9b5cc}
+.lbl{font-size:12px;font-weight:600;color:var(--mid)}
+.fileline{font-size:13px;color:var(--mid);margin:0 0 4px}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.loop div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 14px 16px;position:relative}
+.loop em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent-d)}
+.loop b{display:block;font-size:14.5px;line-height:20px;margin:3px 0 4px}
+.loop p{margin:0;font-size:13px;line-height:19px;color:var(--mid)}
+.cal td .t{display:inline-block;width:30px;height:53px;border-radius:5px;background:#ddd center/cover;vertical-align:middle;margin-right:10px}
+.empty{color:var(--mid);background:#faf9fd;border:1px dashed #cfcbe0;border-radius:12px;padding:18px 20px}
+.dec{counter-reset:d;list-style:none;padding:0;margin:0}
+.dec li{counter-increment:d;display:grid;grid-template-columns:34px 1fr;gap:0 6px;padding:14px 0;border-top:1px solid var(--line)}
+.dec li:first-child{border-top:0}
+.dec li::before{content:counter(d);font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.dec b{font-weight:600}
+.dec p{margin:2px 0 0;color:var(--mid);font-size:14px;line-height:21px}
+.dec .mine{color:var(--ink)}
+blockquote{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:23px}
+blockquote:first-of-type{border-top:0}
+blockquote cite{display:block;font-style:normal;font-size:12.5px;color:var(--soft);margin-top:2px}
+@media (max-width:900px){.builds,.two,.loop{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr!important}.stats div:last-child:nth-child(odd){grid-column:1/-1}.card{overflow-x:auto;padding:18px 16px}.card table{min-width:600px}.bar{height:auto;flex-wrap:wrap}.bar div{flex-basis:auto!important;height:36px}.gr{flex-wrap:wrap}.ev{grid-template-columns:1fr}.ev .st img{width:19%;height:auto;aspect-ratio:9/16}.mock{grid-template-columns:1fr}h1{font-size:30px;line-height:36px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <span class="kicker">Benable · from the Dec 11, 2026 call with Tony</span>
+  <h1>Creator content quality</h1>
+  <p class="lede">Half of the PMD Beauty videos we graded are only Decent, and one is Great. This page finds what holds the others back, using the real drafts, and sets up the loop Tony described: we score, the brand scores, and both go into the next brief.</p>
+
+  <div class="builds">
+    <div class="build"><small>Build 1 · this page</small><b>Creator content quality</b><p>The numbers, the 12 graded drafts side by side, what separates Decent from Good from Great, and reasons on every grade.</p></div>
+    <a class="build" href="content-tab.html"><small>Build 2</small><b>Content tab: default ranking + most recent</b><p>The PMD Content tab with a sort: best first by default, most recent or oldest on request. Real videos, real grades.</p><span class="go">Open the Content tab →</span></a>
+    <a class="build" href="review.html"><small>Build 3</small><b>Brand video review + our notes for the brief</b><p>The link Tony sends PMD: one video at a time, Bad to Great, a reason, with our notes for campaign 2 beside it.</p><span class="go">Open the review link →</span></a>
+  </div>
+  <p class="src" style="color:var(--ink)">New, Dec 14: <a href="options.html">ways the rating could look, and what to ask after it</a>. The review link now asks for 10 videos, a mix of good and bad.</p>
+  <p class="src">Sources: the last 40 minutes of the Dec 11 Friday Feels recording (Julia and Tony, 5:16 to 5:54 PM ET), the Benable Dashboards answers in #benny-shared (5:12 to 5:40 PM), Tony's messages in #proj-brand-portal (5:28 to 5:34 PM), the draft files themselves (length and resolution), and 5 stills from each draft. Numbers are as of Dec 11, 5:40 PM ET.</p>
+
+  <section id="monday">
+    <span class="sec-n">Start here</span>
+    <h2>What can happen this week with no engineering</h2>
+    <p class="sub">Four moves that need no build. They also improve this PMD campaign, because 21 creators have not sent a draft yet.</p>
+    <div class="card">
+      <ol class="steps">
+        <li><b>Katie and Amy add a reason to each of the 12 PMD grades, and grade the 10 approved drafts that have none.</b> <span class="tag open">Open ask</span>
+          <p>Tony asked for this in #benny-shared at 5:23 PM. Today no grade on any campaign has a note. Until the reasons are one tap in the dashboard (section 4), a line in the existing note field is enough. Section 2 is a first pass they can correct.</p></li>
+        <li><b>Text the 21 PMD creators who are still filming: three rules and one example.</b> <span class="tag proposed">Proposed</span>
+          <p>Their drafts are due Dec 10 to 21. The three rules are the ones that separate every Decent draft from every Good one in section 2.</p>
+          <div class="copy" id="sms">Hi {first_name}! Three quick tips from the PMD videos doing best so far: film next to a window (not in the bathroom), keep it under 60 seconds, and upload the original video from your camera roll, not a screen recording or a TikTok download. Here is one we love: {link to Summer's post}. Can't wait to see yours!<button data-copy="sms">Copy</button></div></li>
+        <li><b>Ask Dreyes, Tricia and Lisa for their original files.</b> <span class="tag proposed">Proposed</span>
+          <p>Dreyes uploaded a screen recording of her editing app. Tricia's file carries the TikTok logo and Lisa's an Instagram sticker and end card. PMD cannot reuse any of the three as they are.</p></li>
+        <li><b>Hold the session Tony proposed with Katie, Julia and Logan, using section 2 as the agenda.</b> <span class="tag open">Open</span>
+          <p>Tony, #proj-brand-portal, 5:28 PM: "discuss why the videos that aren't great aren't great and how we improve it. a mix of matching, instructions, and feedback. Should we set that up for next week?" No date yet.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <span class="sec-n">1</span>
+    <h2>Where PMD stands</h2>
+    <p class="sub">PMD Beauty Skincare Devices, the only PMD campaign. Fifty creators promised.</p>
+    <div class="stats">
+      <div><b>30</b><span>drafts in, from 29 creators</span></div>
+      <div><b>22</b><span>approved</span></div>
+      <div><b>12</b><span>graded, all by Katie</span></div>
+      <div><b>50%</b><span>Decent<br>= 6 ÷ 12</span></div>
+      <div><b>8%</b><span>Great<br>= 1 ÷ 12</span></div>
+    </div>
+    <div class="bar"><div class="g-great" style="flex:1">1 Great</div><div class="g-good" style="flex:5">5 Good</div><div class="g-decent" style="flex:6">6 Decent</div><div class="g-none" style="flex:10">10 approved, not graded</div></div>
+    <p class="caveat">Across all campaigns 19 drafts are graded: 4 Great, 7 Good, 8 Decent, 0 Bad. Taking PMD out leaves 7 (= 19 minus 12): 3 Great, 2 Good, 2 Decent. So PMD's share of Great is 8% against 43% (= 3 ÷ 7) everywhere else, on very small numbers. Still to come: 4 drafts sent back, 4 waiting for review, 21 creators yet to submit.</p>
+    <div class="card" style="margin-top:18px">
+      <blockquote>"I care less about getting more brand feedback on the matching right away, cuz we get it, and more on how do we get these numbers so it's 6, 5, 1"<cite>Tony, 5:21 PM. The grades read 1 Great, 5 Good, 6 Decent. He wants that flipped.</cite></blockquote>
+      <blockquote>"we're getting like 50% videos that like are not great. That's not going to work out well for us."<cite>Tony, 5:23 PM</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <span class="sec-n">2</span>
+    <h2>What separates Decent from Good</h2>
+    <p class="sub">I pulled 5 stills from each graded draft and read the length and resolution from the file. Three plain checks split the grades cleanly.</p>
+    <div class="card">
+      <table>
+        <tr><th>Check</th><th>Decent (6 drafts)</th><th>Good and Great (6 drafts)</th><th>Who</th></tr>
+        <tr><td>Filmed in a bathroom</td><td class="n">4 of 6</td><td class="n">0 of 6</td><td><small>Tricia, Tiffanie, Lisa, Dreyes</small></td></tr>
+        <tr><td>Longer than 60 seconds</td><td class="n">3 of 6</td><td class="n">0 of 6</td><td><small>Chidimma 1:06, Dreyes 2:00, Abby 3:15. Longest Good: Candela 0:56.</small></td></tr>
+        <tr><td>File problem</td><td class="n">3 of 6</td><td class="n">0 of 6</td><td><small>Dreyes (screen recording), Tricia (TikTok logo), Lisa (Instagram sticker, 720p)</small></td></tr>
+        <tr><td><b>At least one of the three</b></td><td class="n">6 of 6</td><td class="n">0 of 6</td><td><small>Every Decent draft fails one. No Good or Great draft does.</small></td></tr>
+      </table>
+      <p class="caveat"><b>How far to trust this.</b> Twelve drafts. Five stills each, not the full video. I could not check sound, which Tony raised twice ("the audio seems echoey", "the audio quality is just so much better here"). I knew the grades when I looked, so it is not a blind read. Taylor's first shots are in front of a white door that could be a bathroom; I counted it as not. Katie and Amy should correct this table, not take it as given.</p>
+    </div>
+    <p class="caveat">Median length: Good and Great 0:37 (0:23, 0:31, 0:36, 0:38, 0:50, 0:56, middle two 0:36 and 0:38). Decent 0:58 (0:29, 0:42, 0:49, 1:06, 2:00, 3:15, middle two 0:49 and 1:06).</p>
+    <div id="wall"></div>
+  </section>
+
+  <section id="great">
+    <span class="sec-n">3</span>
+    <h2>What separates Good from Great</h2>
+    <p class="sub">Tony in Slack: "what's holding the 11 from being GREAT!?" The five Good drafts pass the three checks. What they lack is craft. Summer's is the only draft with all four of these.</p>
+    <div class="card">
+      <table>
+        <tr><th>In the stills</th><th>Summer (Great)</th><th>The five Good drafts</th></tr>
+        <tr><td>Text on screen past the first second</td><td>Yes, the whole way</td><td class="n">0 of 5 <small>Ezera and Chrisk have a line at the start only</small></td></tr>
+        <tr><td>Product in frame in the first second</td><td>Yes, the PMD pouch with the logo</td><td class="n">2 of 5 <small>Candela, Ezera</small></td></tr>
+        <tr><td>A new framing in each of the 5 stills (my count)</td><td>Yes, 5 of 5</td><td class="n">1 of 5 <small>Taylor</small></td></tr>
+        <tr><td>31 seconds or less</td><td>Yes, 0:31</td><td class="n">1 of 5 <small>Ezera, 0:23</small></td></tr>
+      </table>
+      <p class="caveat">So there are two different jobs. <b>Decent to Good is rules</b>: where you film, how long, which file. A brief line and an upload check can fix it. <b>Good to Great is craft</b>: the opening, text, cuts, sound. That is what examples and editing fix, which is exactly where Tony's editor pilot aims ("better sound, better music?, faster cuts, better text/on screen if needed").</p>
+    </div>
+  </section>
+
+  <section id="reasons">
+    <span class="sec-n">4</span>
+    <h2>A reason on every grade</h2>
+    <p class="sub"><span class="tag open">Open ask</span> Tony, 5:23 PM: "we'll need notes on what the issues are or maybe even flags of common issues? e.g. low quality audio, bad lighting, etc etc?" The note field has been optional and nobody has used it, on any campaign. So the reason becomes one tap, in the same step as the grade. Try it on the real drafts.</p>
+    <div class="card">
+      <div class="pick" id="pick"></div>
+      <div class="mock">
+        <div class="th" id="mth"></div>
+        <div>
+          <h3 id="mname"></h3>
+          <p class="fileline" id="mfile"></p>
+          <div class="gr" id="mgr"></div>
+          <div id="mwhy"></div>
+        </div>
+      </div>
+      <p class="caveat"><span class="tag proposed">Proposed</span> Dashed chips are filled in from the file before anyone watches: length over 60 seconds and a screen-recording size are both readable the moment a creator uploads. PMD taps 8 broader categories in the review link (The creator, What they say, How the product is shown, The opening, Light and setting, Sound, Length, Cuts, text and music). Each reason here sits under one of them, so the team's reasons and the brand's can be counted side by side.</p>
+    </div>
+  </section>
+
+  <section id="loop">
+    <span class="sec-n">5</span>
+    <h2>The loop</h2>
+    <p class="sub"><span class="tag agreed">Agreed</span> Tony, 5:37 PM: "we get the first content back, we score it, the client scores the videos, we make suggestions for the next round, and we you know, we bake that into, to the brief."</p>
+    <div class="loop">
+      <div><em>1</em><b>Creators film</b><p>From the brief, its rules and one example of the bar.</p></div>
+      <div><em>2</em><b>We grade, with a reason</b><p>Katie's team, Bad to Great, one tap for why. Section 4.</p></div>
+      <div><em>3</em><b>The brand rates a few</b><p>The review link. Same four words, same reasons. <a href="review.html">Build 3</a>.</p></div>
+      <div><em>4</em><b>We write the changes</b><p>Our notes for campaign 2, with the brand's yes or no on each.</p></div>
+      <div><em>5</em><b>The next campaign</b><p>New brief lines, who we invite, and the order of the <a href="content-tab.html">Content tab</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="calibration">
+    <span class="sec-n">6</span>
+    <h2>What the team sees after PMD rates</h2>
+    <p class="sub">This reads whatever was rated in the review link on this computer. Rate a few as PMD, come back, and the comparison with Katie's grades fills in.</p>
+    <div id="cal"></div>
+  </section>
+
+  <section id="levers">
+    <span class="sec-n">7</span>
+    <h2>Every lever, and where it stands</h2>
+    <div class="card">
+      <table>
+        <tr><th>Lever</th><th>Fixes</th><th>Status</th><th>Who, when</th></tr>
+        <tr><td><b>Reasons on every grade</b><br><small>Section 4</small></td><td>Lets us see causes at all</td><td><span class="tag open">Open ask</span><br><small>Tony, Slack 5:23 PM</small></td><td>Katie, Amy now. Julia builds the one-tap version in the Dashboard.</td></tr>
+        <tr><td><b>Group review of the graded videos</b></td><td>Shared view on matching, instructions, feedback</td><td><span class="tag open">Open</span><br><small>Tony proposed, Slack 5:28 PM</small></td><td>Tony, Katie, Julia, Logan. The week of Dec 14, no date.</td></tr>
+        <tr><td><b>Brief rules</b><br><small>By a window, not the bathroom. Under 60 seconds.</small></td><td>Decent to Good</td><td><span class="tag agreed">Agreed</span> as the first two notes<br><small>Julia 5:36 PM, Tony "Probably a good idea"; Tony 5:45 PM</small></td><td>Julia and Katie, PMD campaign 2 brief. By text to the 21 now.</td></tr>
+        <tr><td><b>Brief rules</b><br><small>Original file only. Open on the product with text.</small></td><td>Decent to Good, and reuse</td><td><span class="tag proposed">Proposed</span><br><small>From the stills</small></td><td>Julia to rule.</td></tr>
+        <tr><td><b>Brand review link</b><br><small>Build 3</small></td><td>Whose taste we grade to</td><td><span class="tag agreed">Agreed</span><br><small>PMD and Crocs, not Pair</small></td><td>Julia builds. Tony emails PMD the week of Dec 14.</td></tr>
+        <tr><td><b>Content tab, best first</b><br><small>Build 2</small></td><td>What the brand sees first</td><td><span class="tag agreed">Agreed</span></td><td>Nisarg, the week of Dec 14.</td></tr>
+        <tr><td><b>Checks at upload</b><br><small>Length, screen-recording size, app logo</small></td><td>Decent to Good, before a person looks</td><td><span class="tag proposed">Proposed</span></td><td>Later. Length and size need no AI.</td></tr>
+        <tr><td><b>Show the bar</b><br><small>Send the Great video with the brief</small></td><td>Good to Great</td><td><span class="tag proposed">Proposed</span></td><td>Katie, now, with the text above.</td></tr>
+        <tr><td><b>Editing pilot</b><br><small>An editor recuts 10 good videos</small></td><td>Good to Great</td><td><span class="tag agreed">Agreed to try</span><br><small>Tony, Slack 5:32 PM</small></td><td>Katie names who recruits. <span class="tag proposed">Proposed</span> start with the 5 Good PMD drafts and let PMD rate the edit against the original in the review link.</td></tr>
+        <tr><td><b>Matching</b><br><small>Grades feed who we invite</small></td><td>All of it</td><td><span class="tag open">Open</span></td><td>Logan. For the group session.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <span class="sec-n">8</span>
+    <h2>Calls for you</h2>
+    <p class="sub">Everything I decided on my own to get these built. Answer in one go and I will lock the builds and write the Nisarg and Dashboard handoffs with decided items only.</p>
+    <div class="card">
+      <ol class="dec">
+        <li><div><b>How many videos must PMD rate?</b> <span class="tag agreed">Decided</span><p>Julia, Dec 14: 10. <span class="mine">Built: 10 to finish, 1 more offered after. The ten run 7:00 in total, so about 10 minutes with the rating.</span></p></div></li>
+        <li><div><b>Which videos, in what order?</b> <span class="tag agreed">Decided</span><p>Julia, Dec 14: a mix of good and bad. <span class="mine">Built: Good and Decent alternate (5 Good, 4 Decent) and the Great one closes the ten. The extra one is Abby's 3:15 video. Leaving Dreyes out is still my call: her file is a screen recording.</span></p></div></li>
+        <li><div><b>Is a reason required before the next video?</b><p><span class="mine">Built as yes, one tap or one line.</span> Optional notes got zero use on 19 grades.</p></div></li>
+        <li><div><b>Can PMD answer our notes?</b><p>Tony asked to show them. <span class="mine">Built with Agree, Not for us, and a field to add their own, so the notes come back as agreed brief changes.</span></p></div></li>
+        <li><div><b>The five notes PMD sees.</b><p>Notes 1 and 2 are Tony's examples from the call. <span class="mine">Notes 3 (open on the product, text on screen), 4 (original file) and 5 (invite more creators like their favorites) are mine. Katie should confirm all five before anything goes out.</span></p></div></li>
+        <li><div><b>Does PMD see our grade after rating?</b><p><span class="mine">Built as no.</span> Julia, 5:38 PM: "sometimes the brands really like different things than what we see". Showing our grade would steer them.</p></div></li>
+        <li><div><b>What the brand reads about cost.</b><p>Tony: "you didn't pay this person anything to make this content". <span class="mine">Built as two cells under the creator's name: "You sent: Personal Microderm" and "You paid the creator: $0".</span></p></div></li>
+        <li><div><b>The name of the default sort.</b><p>Tony said "Default". <span class="mine">The prototype lets you try Default, Featured and Our picks first. My pick is Featured: it says the order is chosen without saying the rest is worse.</span></p></div></li>
+        <li><div><b>Where do videos with no grade go?</b><p><span class="mine">Built: after Good, before Decent, newest first.</span> The other option is last, which buries every new post until someone grades it.</p></div></li>
+        <li><div><b>Does PMD's own rating change the tab order?</b><p><span class="mine">Built as yes: once they rate a video, their rating replaces ours for it.</span></p></div></li>
+        <li><div><b>Where does the review link live?</b><p>Tony: "I don't even know if it has to go in the portal". <span class="mine">Open question for Nisarg: can a Dashboard page be opened by a brand with a link and no Benable login? If yes, build it there this week. If not, a Brand Portal page.</span></p></div></li>
+        <li><div><b>How the rating looks, and how we ask why.</b><p>Julia, Dec 14: the prompt is "Rate this video". <span class="mine">Twelve looks for the rating and six ways to ask why are on the <a href="options.html">options board</a>, with a new set of 8 categories. Each can be switched on in the review link.</span></p></div></li>
+        <li><div><b>Crocs.</b><p>Same link, its own list. <span class="mine">Needs the graded Crocs drafts from the Dashboard and the right cost line, since Crocs creators can also earn commission.</span></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="asks">
+    <span class="sec-n">9</span>
+    <h2>Ready to paste</h2>
+    <div class="two">
+      <div class="card"><h3>To Katie and Amy</h3><div class="copy" id="a1">Following Tony's ask on grade reasons: I went through the 12 graded PMD drafts and made a first pass at what holds each one back (link). Could you correct it where I am wrong, especially on sound, which I could not check? Three things I would love this week: 1) a one line reason on each of the 12 grades, 2) grades for the 10 approved PMD drafts that have none, 3) a yes or no on the five notes we plan to show PMD before Tony sends them the review link.<button data-copy="a1">Copy</button></div></div>
+      <div class="card"><h3>To the Benable Dashboards bot</h3><div class="copy" id="a2">In Campaign Ops V1 content review, when a draft is graded, add a required "why" step right under the grade. For Bad, Decent or Good show these reasons as chips (pick any): Dim or harsh light, Echo or noisy sound, Too long, Slow start no hook, Bathroom or busy background, One long take feels unedited, Product not shown clearly, File problem (logo or screen recording), Not the right creator for the brand, Off brief or wrong claim. For Good or GRREAT also show: Strong first 3 seconds, Bright natural light, Clear sound, Fast cuts good pace, Text on screen, Product shown in use, Right creator on brand, Feels real not scripted. Pre-select "Too long" when the file is over 60 seconds and "File problem" when the video is 1180 x 2556 or similar screen-recording size. Keep the existing notes. Then add a per campaign view: count of each grade, count of each reason, and the list of drafts under each reason.<button data-copy="a2">Copy</button></div></div>
+      <div class="card"><h3>To the Benable Dashboards bot, for Crocs</h3><div class="copy" id="a3">List every graded Crocs Holiday Gifting draft with its grade, the creator, a link to the file and a link to its review page, the same way you listed the PMD ones on Dec 11.<button data-copy="a3">Copy</button></div></div>
+      <div class="card"><h3>To Nisarg, questions only</h3><div class="copy" id="a4">Two questions before I spec anything. 1) Can a page in the Dashboard be opened by someone at a brand with a link and no Benable login? We want PMD to rate their videos one by one this week. 2) The video grades live in Campaign Ops V1. If the Brand Portal Content tab sorted by that grade, where should it read it from?<button data-copy="a4">Copy</button></div></div>
+    </div>
+  </section>
+
+  <section id="said">
+    <span class="sec-n">10</span>
+    <h2>What was said, word for word</h2>
+    <div class="card">
+      <blockquote>"half of those are only getting a 2 out of 4, and only one of them is great."<cite>Tony, 5:20 PM</cite></blockquote>
+      <blockquote>"does it boil down to creator selection? Does it boil down to instructions, feedback?"<cite>Tony, 5:20 PM</cite></blockquote>
+      <blockquote>"it's 30 seconds. It's made for UGC. It's fast cuts. Like, that's what we should go for."<cite>Tony, 5:29 PM, on the video he called a great one</cite></blockquote>
+      <blockquote>"One of the things that I'm thinking we should require for people for PMD is to not film in their bathrooms."<cite>Julia, 5:36 PM. Tony: "Probably a good idea."</cite></blockquote>
+      <blockquote>"you see the really ugly ones first, like the, the blurry videos or the not great stuff that, that can't make him feel good as opposed to the best ones."<cite>Tony, 5:42 PM, on the Content tab</cite></blockquote>
+      <blockquote>"Default ranking, which behind the scenes is the best first, and then he can switch to most recent or oldest"<cite>Tony, 5:43 PM</cite></blockquote>
+      <blockquote>"it's its own little UI that like we just send them a link."<cite>Tony, 5:43 PM. He also called it "a Tinder for reviewing videos".</cite></blockquote>
+      <blockquote>"some of the Benable team's notes on how to improve campaign 2"<cite>Tony, 5:45 PM, for the right side of the review. His examples: "add a rule or forbid creators from filming in their bathroom. Natural light works best" and "limit videos to a minute to avoid longer length videos".</cite></blockquote>
+      <blockquote>"It just is a good reminder of like, you didn't pay this person anything to make this content."<cite>Tony, 5:48 PM, on showing $0 in the review</cite></blockquote>
+      <blockquote>"I wouldn't do it for Pair."<cite>Julia, 5:47 PM. Tony agreed: PMD and Crocs get the review, Pair does not.</cite></blockquote>
+    </div>
+  </section>
+</div>
+
+<script>/*{{DATA}}*/
+/*{{IMG_P}}*/
+/*{{IMG_S}}*/</script>
+<script>
+(function(){
+var D=window.CQ,P=window.IMG_P,ST=window.IMG_S,$=function(i){return document.getElementById(i)};
+function mmss(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var PLUS={short:'Short',text:'Text on screen',product:'Product clear',cuts:'Varied shots',light:'Good light'};
+
+/* evidence wall */
+var h='';
+D.gradeOrder.forEach(function(g){
+  var list=D.drafts.filter(function(d){return d.grade===g});if(!list.length)return;
+  h+='<div class="grp"><i class="g-'+g+'"></i>'+D.gradeLabel[g]+' · '+list.length+'</div>';
+  list.forEach(function(d){
+    h+='<div class="ev"><div class="st">'+ST[d.id].map(function(u){return '<img loading="lazy" alt="" class="'+(d.id==='dreyes'?'wide':'')+'" src="'+u+'">'}).join('')+'</div><div>'+
+     '<h4>'+esc(d.name)+' <span class="len'+(d.dur>60?' over':'')+'">'+mmss(d.dur)+'</span></h4>'+
+     '<div>'+d.issues.map(function(i){return '<span class="flag">'+D.checks[i].short+'</span>'}).join('')+d.pluses.map(function(p){return '<span class="plus">'+PLUS[p]+'</span>'}).join('')+'</div>'+
+     '<dl><dt>Product</dt><dd>'+esc(d.product)+'</dd><dt>Where</dt><dd>'+esc(d.place)+'</dd><dt>Text</dt><dd>'+esc(d.text)+'</dd><dt>File</dt><dd>'+esc(d.file)+'</dd></dl>'+
+     (d.call?'<p class="call">'+esc(d.call)+'</p>':'')+
+     '<a class="lnk" href="'+D.REVIEW+d.draft+'" target="_blank" rel="noopener">Draft '+d.draft+' in the dashboard</a></div></div>';
+  });
+});
+$('wall').innerHTML=h;
+
+/* grade step mock */
+var cur=D.drafts[11],M={};
+function autoFlags(d){var a=[];if(d.dur>60)a.push('long');if(d.issues.indexOf('file')>-1&&d.id==='dreyes')a.push('file');return a}
+function m(d){return M[d.id]||(M[d.id]={g:d.grade,down:autoFlags(d),up:[]})}
+function drawMock(){
+  var d=cur,s=m(d),auto=autoFlags(d);
+  $('pick').innerHTML=D.drafts.map(function(x){return '<button title="'+esc(x.name)+'" data-pick="'+x.id+'" aria-pressed="'+(x.id===d.id)+'" style="background-image:url('+P[x.id]+')"></button>'}).join('');
+  $('mth').style.backgroundImage='url('+P[d.id]+')';
+  $('mname').textContent=d.name+' · '+d.product;
+  $('mfile').textContent='From the file: '+mmss(d.dur)+(d.dur>60?' (over 60 seconds)':'')+' · '+d.file;
+  var names={bad:'Bad',decent:'Decent',good:'Good!',great:'GRREAT!'};
+  $('mgr').innerHTML=['bad','decent','good','great'].map(function(g){return '<button data-g="'+g+'" aria-pressed="'+(s.g===g)+'">'+names[g]+'</button>'}).join('');
+  var w='';
+  if(s.g!=='great'){w+='<span class="lbl">'+(s.g==='good'?'What keeps it from great?':'What holds it back?')+'</span><div class="chips">'+D.flagsDown.map(function(f){return '<button data-f="down" data-id="'+f.id+'" class="'+(auto.indexOf(f.id)>-1?'auto':'')+'" aria-pressed="'+(s.down.indexOf(f.id)>-1)+'">'+esc(f.team)+'</button>'}).join('')+'</div>'}
+  if(s.g==='good'||s.g==='great'){w+='<span class="lbl">What works?</span><div class="chips">'+D.flagsUp.map(function(f){return '<button data-f="up" data-id="'+f.id+'" aria-pressed="'+(s.up.indexOf(f.id)>-1)+'">'+esc(f.team)+'</button>'}).join('')+'</div>'}
+  $('mwhy').innerHTML=w;
+}
+drawMock();
+
+/* calibration, live from the review prototype */
+function drawCal(){
+  var s=null;try{s=JSON.parse(localStorage.getItem('cq-review-pmd-v2')||'null')}catch(e){}
+  var rated=s?D.drafts.filter(function(d){return s.ratings&&s.ratings[d.id]&&s.ratings[d.id].done}):[];
+  if(!rated.length){$('cal').innerHTML='<div class="empty">Nothing rated yet. <a href="review.html">Open the review link</a>, rate a few videos as PMD would, then come back here.</div>';return}
+  var same=0,hi=0,lo=0,down={},up={},byF={};
+  D.aspects.forEach(function(a){byF['d'+a.id]=a.label;byF['u'+a.id]=a.label});
+  var rows=rated.map(function(d){var r=s.ratings[d.id],a=D.gradeScore[d.grade],b=D.gradeScore[r.r],gap=b===a?'Same':b>a?'PMD higher':'PMD lower';
+    if(b===a)same++;else if(b>a)hi++;else lo++;
+    r.down.forEach(function(x){down[x]=(down[x]||0)+1});r.up.forEach(function(x){up[x]=(up[x]||0)+1});
+    var why=r.up.map(function(x){return '<span class="plus">'+byF['u'+x]+'</span>'}).join('')+r.down.map(function(x){return '<span class="flag">'+byF['d'+x]+'</span>'}).join('');
+    return '<tr><td><span class="t" style="background-image:url('+P[d.id]+')"></span>'+esc(d.name)+'</td><td>'+D.gradeLabel[d.grade]+'</td><td><b>'+D.gradeLabel[r.r]+'</b></td><td>'+gap+'</td><td>'+why+(r.note?'<div><small>"'+esc(r.note)+'"</small></div>':'')+'</td></tr>'}).join('');
+  var topDown=Object.keys(down).sort(function(a,b){return down[b]-down[a]}).slice(0,3).map(function(k){return byF['d'+k]+' ('+down[k]+')'}).join(', ');
+  var notes=D.review.notes.map(function(n){var v=s.notes&&s.notes[n.id];return '<tr><td>'+esc(n.title)+'</td><td>'+(v==='agree'?'<span class="tag agreed">Agreed</span>':v==='no'?'<span class="tag open">Not for us</span>':'<small>No answer</small>')+'</td></tr>'}).join('');
+  var own=(s.own||[]).map(function(t){return '<tr><td>'+esc(t)+'</td><td><span class="tag proposed">Added by PMD</span></td></tr>'}).join('');
+  $('cal').innerHTML='<div class="stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px"><div><b>'+rated.length+'</b><span>rated by PMD'+(s.sentAt?', sent':', not sent yet')+'</span></div><div><b>'+same+'</b><span>same as Katie</span></div><div><b>'+hi+'</b><span>PMD rated higher</span></div><div><b>'+lo+'</b><span>PMD rated lower</span></div></div>'+
+   '<div class="card cal"><table><tr><th>Video</th><th>Katie</th><th>PMD</th><th>Gap</th><th>PMD\'s reasons</th></tr>'+rows+'</table>'+(topDown?'<p class="caveat">PMD\'s most tapped reasons a video is held back: '+topDown+'.</p>':'')+'</div>'+
+   '<div class="card" style="margin-top:14px"><h3>Changes for the campaign 2 brief</h3><table><tr><th>Note</th><th>PMD said</th></tr>'+notes+own+'</table></div>';
+}
+drawCal();
+window.addEventListener('focus',drawCal);
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.copy){var el=$(t.dataset.copy),txt=el.firstChild.textContent.trim();if(navigator.clipboard)navigator.clipboard.writeText(txt);t.textContent='Copied';setTimeout(function(){t.textContent='Copy'},1200);return}
+  if(t.dataset.pick){cur=D.drafts.filter(function(d){return d.id===t.dataset.pick})[0];drawMock();return}
+  var s=m(cur);
+  if(t.dataset.g){s.g=t.dataset.g;if(s.g==='great')s.down=[];if(s.g==='bad'||s.g==='decent')s.up=[];drawMock();return}
+  if(t.dataset.f){var l=s[t.dataset.f],k=l.indexOf(t.dataset.id);if(k>-1)l.splice(k,1);else l.push(t.dataset.id);drawMock()}
+});
+})();
+</script>
+</body>
+</html>

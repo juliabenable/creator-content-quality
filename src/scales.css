@@ -1,0 +1,93 @@
+/* Shared by review.html and options.html: the rating control (11 looks) and the reason step. */
+.sc{--a:#7a5cfa;--ln:#e6e5ec}
+.sc button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sc-words,.sc-numbers,.sc-faces,.sc-thumbs,.sc-emoji{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sc-words button,.sc-numbers button,.sc-faces button,.sc-thumbs button,.sc-emoji button{border:1px solid var(--ln);background:#fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,background .12s,border-color .12s}
+.sc-words button:hover,.sc-numbers button:hover,.sc-faces button:hover,.sc-thumbs button:hover,.sc-emoji button:hover,.sc-rows button:hover{border-color:#cfcbe0}
+/* A · words */
+.sc-words button{height:54px;font-weight:600;font-size:14px;gap:1px}
+.sc-words kbd{font:inherit;font-size:10px;font-weight:500;color:#9a9aa3}
+.sc-words [aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.sc-words [aria-pressed=true] kbd{color:rgba(255,255,255,.7)}
+/* B · big numbers */
+.sc-numbers button{height:80px;gap:0}
+.sc-numbers b{font-size:32px;line-height:36px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sc-numbers span{font-size:12px;font-weight:500;color:#717171}
+.sc-numbers [aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+.sc-numbers [aria-pressed=true] span{color:rgba(255,255,255,.8)}
+/* C · stars */
+.sc-stars{display:flex;align-items:center;gap:14px;min-height:46px}
+.sc-stars .st{display:flex;flex-direction:row-reverse}
+.sc-stars button{border:0;background:none;padding:2px 3px;line-height:0}
+.sc-stars svg{fill:none;stroke:#c9c6d6;stroke-width:1.6}
+.sc-stars button.on svg{fill:#f2b01e;stroke:#f2b01e}
+.sc-stars .st:hover button svg{fill:none;stroke:#c9c6d6}
+.sc-stars .st:hover button:hover svg,.sc-stars .st:hover button:hover~button svg{fill:#f7c95c;stroke:#f2b01e}
+.sc-stars .lab{font-size:17px;font-weight:600}
+.sc-stars .lab.off{font-size:13px;font-weight:500;color:#9a9aa3}
+/* D · bars */
+.sc-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end}
+.sc-bars button{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:86px}
+.sc-bars i{display:block;border-radius:8px;background:#eceaf2;transition:background .15s}
+.sc-bars button:hover i{background:#d9d2fb}
+.sc-bars button.on i,.sc-bars button.on:hover i{background:var(--a)}
+.sc-bars span{font-size:13px;font-weight:500;color:#717171}
+.sc-bars [aria-pressed=true] span{color:#1c1c1c;font-weight:600}
+.sc-mean{margin:12px 0 0;font-size:13px;line-height:19px;color:#55535f;min-height:19px}
+.sc-mean b{color:#1c1c1c}
+.sc-mean.off{color:#9a9aa3}
+/* E · slider */
+.sc-slider{padding:0 26px}
+.sc-slider .val{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.01em;text-align:center;height:26px}
+.sc-slider .val.off{font-size:13px;font-weight:500;color:#9a9aa3}
+.sc-slider .tr{position:relative;height:4px;border-radius:2px;background:#e6e5ec;margin:24px 0 40px}
+.sc-slider .tr em{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:var(--a);transition:width .18s}
+.sc-slider button{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;display:grid;place-items:center}
+.sc-slider button:nth-of-type(1){left:0}.sc-slider button:nth-of-type(2){left:33.333%}.sc-slider button:nth-of-type(3){left:66.666%}.sc-slider button:nth-of-type(4){left:100%}
+.sc-slider button i{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #cfcbe0;display:block;transition:transform .15s}
+.sc-slider button.on i{border-color:var(--a);background:var(--a)}
+.sc-slider button[aria-pressed=true] i{transform:scale(1.7);box-shadow:0 0 0 2px #fff,0 2px 8px rgba(94,65,214,.5)}
+.sc-slider button span{position:absolute;top:38px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;color:#717171;white-space:nowrap}
+.sc-slider button[aria-pressed=true] span{color:#1c1c1c;font-weight:600}
+/* F · faces, G · thumbs */
+.sc-faces button,.sc-thumbs button{height:80px;gap:5px;color:#6b6976}
+.sc-faces span,.sc-thumbs span{font-size:12.5px;font-weight:600;color:#1c1c1c}
+.sc-thumbs em{font-style:normal;display:flex;height:28px;align-items:center}
+.sc-thumbs svg{transition:transform .15s}
+.sc-faces [aria-pressed=true],.sc-thumbs [aria-pressed=true]{border-color:var(--a);background:#f6f3ff;color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+/* H · what it means */
+.sc-rows{display:flex;flex-direction:column;gap:8px}
+.sc-rows button{display:flex;align-items:center;gap:12px;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid var(--ln);background:#fff;transition:border-color .12s,background .12s}
+.sc-rows button>span{flex:1;display:block;min-width:0}
+.sc-rows b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.sc-rows small{display:block;font-size:13px;color:#717171;line-height:18px}
+.sc-rows i{width:18px;height:18px;border-radius:50%;border:1.5px solid #cfcbe0;flex:none}
+.sc-rows [aria-pressed=true]{border-color:var(--a);background:#f6f3ff;box-shadow:inset 0 0 0 1px var(--a)}
+.sc-rows [aria-pressed=true] i{border-color:var(--a);background:radial-gradient(circle,var(--a) 0 44%,#fff 50%)}
+/* two sides */
+.sc-sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sc-sides small{display:block;font-size:12px;font-weight:500;color:#717171;margin:0 0 6px}
+.sc-sides .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sc-sides button{height:54px;border:1px solid var(--ln);background:#fff;border-radius:12px;font-weight:600;font-size:14px;transition:background .12s,border-color .12s}
+.sc-sides button:hover{border-color:#cfcbe0}
+.sc-sides [aria-pressed=true]{background:var(--a);border-color:var(--a);color:#fff}
+/* I · the dashboard's own */
+.sc-emoji button{height:72px;gap:2px;font-weight:600;font-size:13px}
+.sc-emoji em{font-style:normal;font-size:22px;line-height:26px}
+.sc-emoji [aria-pressed=true]{background:#1c1c1c;border-color:#1c1c1c;color:#fff}
+
+/* the reason step */
+.wy{margin-top:22px;animation:wyfade .2s}
+@keyframes wyfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.wy-q{font-size:14px;line-height:20px;font-weight:600;margin:0 0 10px}
+.wy-help{font-size:12.5px;line-height:18px;color:#717171;margin:-6px 0 10px}
+.wy-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.wy-chip{height:34px;padding:0 14px;border-radius:999px;border:1px solid #e6e5ec;background:#fff;font:inherit;font-size:13px;font-weight:500;color:#374151;cursor:pointer;transition:background .12s,border-color .12s;-webkit-tap-highlight-color:transparent}
+.wy-chip:hover{border-color:#cfcbe0}
+.wy-chip[aria-pressed=true]{background:#1f2937;border-color:#1f2937;color:#fff}
+.wy-chip[data-s=up],.wy-chip[data-s=down]{background:#fff;border-color:#1f2937;color:#1c1c1c}
+.wy-chip[data-s=up]::before{content:"\2713\00a0";font-weight:700;color:#167245}
+.wy-chip[data-s=down]::before{content:"\2715\00a0";font-weight:700;color:#b42318}
+.wy textarea{width:100%;height:66px;display:block;font:inherit;color:#1c1c1c;border:1px solid #e6e5ec;border-radius:10px;background:#fff;padding:10px 12px;resize:none}
+.wy textarea::placeholder{color:#9a9aa3}
+@media (max-width:740px){.sc-words kbd{display:none}.sc-words button{height:48px}.sc-numbers button,.sc-faces button,.sc-thumbs button{height:72px}}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rate this video: options · Benable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1c1c;--mid:#5f5d6b;--soft:#8d8b98;--line:#e6e5ec;--bg:#f6f5fa;--paper:#fff;--accent:#7a5cfa;--accent-d:#5e41d6;--wash:#f1eefe}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:15px;line-height:23px}
+a{color:var(--accent-d)}
+button{font:inherit;color:inherit;cursor:pointer}
+.page{max-width:1180px;margin:0 auto;padding:40px 24px 120px}
+.kicker{font-size:12px;font-weight:600;color:var(--accent-d);letter-spacing:.03em;text-transform:uppercase;text-decoration:none}
+h1{font-size:34px;line-height:40px;letter-spacing:-.025em;font-weight:600;margin:8px 0 10px}
+.lede{font-size:17px;line-height:26px;color:var(--mid);max-width:800px;margin:0}
+h2{font-size:24px;line-height:30px;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+section{margin-top:52px}
+.sec-n{font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
+.sub{color:var(--mid);margin:0 0 20px;max-width:800px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 6px;vertical-align:1px;white-space:nowrap}
+.tag.pick{background:#1c1c1c;color:#fff}.tag.yours{background:#e4f5ec;color:#167245}.tag.move{background:var(--wash);color:var(--accent-d)}.tag.second{background:#eceaf2;color:#55535f}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.opt{background:#ecebf2;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.opt.pick{box-shadow:0 0 0 2px #1c1c1c}
+.opt header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.opt header b{font-size:16px;font-weight:600}
+.opt header em{font-style:normal;font-weight:600;color:var(--soft);font-size:13px;width:16px}
+.mockp{background:var(--paper);border-radius:14px;padding:20px 20px 22px;box-shadow:0 0 0 1px rgba(0,0,0,.04);flex:1}
+.mockp .q{font-size:14px;font-weight:600;margin:0 0 10px;line-height:20px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:13px;line-height:19px;color:var(--mid);padding:0 4px}
+.pc b{display:block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.opt .try{font-size:13px;font-weight:600;padding:0 4px}
+.opt .ifr{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mid);padding:0 4px}
+.seg{display:inline-flex;background:#dcdae6;border-radius:8px;padding:2px}
+.seg button{border:0;background:none;font-size:12px;font-weight:500;padding:4px 9px;border-radius:6px;color:#55535f}
+.seg button[aria-pressed=true]{background:#fff;color:#1c1c1c}
+/* swipe demo */
+.sw{display:flex;flex-direction:column;align-items:center;gap:10px;user-select:none}
+.swstage{position:relative;width:100%;height:236px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:linear-gradient(90deg,#f7ecec 0,#faf6ee 33%,#f1f7f2 66%,#e6f4ec 100%)}
+.swcard{width:118px;height:210px;border-radius:12px;background:#ccc center/cover;box-shadow:0 12px 24px -12px rgba(40,30,110,.5),0 0 0 1px rgba(0,0,0,.06);cursor:grab;touch-action:none;position:relative}
+.swcard.drag{cursor:grabbing}
+.swcard:not(.drag){transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.stamp{position:absolute;left:50%;top:18px;transform:translateX(-50%) rotate(-8deg);border:2px solid #fff;color:#fff;border-radius:6px;padding:2px 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.35);opacity:0;white-space:nowrap}
+.swlab{display:grid;grid-template-columns:repeat(4,1fr);width:100%;text-align:center;font-size:12px;font-weight:500;color:var(--soft)}
+.swlab span.on{color:var(--ink);font-weight:600}
+.swhint{font-size:12.5px;color:var(--mid)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px;line-height:20px}
+th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600}
+td small{color:var(--soft);font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.note{font-size:13px;line-height:19px;color:var(--mid);margin-top:12px}
+.orderrow{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.orderrow figure{margin:0;width:66px}
+.orderrow i{display:block;width:66px;height:117px;border-radius:8px;background:#ddd center/cover;box-shadow:0 0 0 1px rgba(0,0,0,.06);position:relative}
+.orderrow i u{position:absolute;left:4px;bottom:4px;text-decoration:none;font-style:normal;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;background:#fff}
+.orderrow i u.great{background:#167245;color:#fff}.orderrow i u.good{background:#bfe5cd;color:#0f5132}.orderrow i u.decent{background:#fff0ce;color:#a85321}
+.orderrow figcaption{font-size:11.5px;line-height:15px;color:var(--mid);margin-top:5px;text-align:center}
+.orderrow figure.extra{opacity:.55}
+ul.ship{margin:0;padding-left:20px}
+ul.ship li{margin:0 0 8px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:28px;line-height:34px}}
+/*{{SCALE_CSS}}*/
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="kicker" href="index.html">← Creator content quality</a>
+  <h1>Rate this video: how it could look, and what to ask next</h1>
+  <p class="lede">Twelve ways the Bad, Decent, Good, Great control could look, then six ways to ask why, built on a new set of 8 categories. Every one is clickable here. "Try it in the review link" opens the real flow with that option switched on.</p>
+
+  <section>
+    <span class="sec-n">1</span>
+    <h2>The rating</h2>
+    <p class="sub">The four words stay in every version, because they are the same four Katie's team grades with. What changes is how they look and feel.</p>
+    <div class="grid" id="looks"></div>
+  </section>
+
+  <section>
+    <span class="sec-n">2</span>
+    <h2>The categories</h2>
+    <p class="sub">The first version had two different lists (8 reasons it works, 10 reasons it is held back), so a Good video showed 18 chips. This is one list of 8, worded so it fits under any question. Each one points at exactly one thing we can change.</p>
+    <div class="card">
+      <table id="cats"></table>
+      <p class="note">Ordered on purpose: the first three are things only the brand can tell us (their taste, their message). The opening sits in between. The last four are craft, which Katie's team can already judge. Left out: "How real it feels". It overlaps the creator and what they say, so it goes in the free line. "Video file" stays a team-only reason, since a brand cannot see it.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-n">3</span>
+    <h2>How to ask why</h2>
+    <p class="sub">Same 8 categories, six structurally different ways to ask. Use the small switch on each card to see how it changes with the rating.</p>
+    <div class="grid" id="whys"></div>
+  </section>
+
+  <section>
+    <span class="sec-n">4</span>
+    <h2>The ten videos</h2>
+    <p class="sub">Decided Dec 14: PMD rates 10, a mix of good and bad.</p>
+    <div class="card">
+      <div class="orderrow" id="order"></div>
+      <p class="note" id="ordernote"></p>
+    </div>
+  </section>
+
+  <section>
+    <span class="sec-n">5</span>
+    <h2>What I would ship</h2>
+    <div class="card">
+      <ul class="ship">
+        <li><b>Rating: Bars + meaning (L).</b> It reads low to high at a glance, it is one tap, and the line under it tells PMD what Decent means, so their Decent and Katie's are the same thing. If you want it calmer, What it means (I) or Two sides (K). I would avoid stars: people expect five, and two stars reads as bad when our Decent means fine.</li>
+        <li><b>Why: One question (A)</b> with the 8 categories and the free line. Eight chips and one decision per video is what people will still do on video 10.</li>
+        <li><b>One thing to settle with Katie:</b> the four meanings (what Great, Good, Decent and Bad stand for). They are my wording. Whatever you pick, her team should grade to the same sentences.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<script>/*{{DATA}}*/
+/*{{IMG_P}}*/
+/*{{SCALE_JS}}*/</script>
+<script>
+(function(){
+var D=window.CQ,P=window.IMG_P,$=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function mmss(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+
+/* ---------- 1. looks ---------- */
+var LOOKS=[
+ {id:'words',n:'Words',tag:['second','As built'],good:'Nothing to learn. The word is the answer.',watch:'Plain. Bad and Great carry the same weight on screen.'},
+ {id:'numbers',n:'Big numbers',tag:['yours','Your idea'],good:'Fast, and the 1 to 4 keys are obvious on a laptop.',watch:'A 2 reads harsher than Decent. Tony\'s own words were "only getting a 2 out of 4".'},
+ {id:'stars',n:'Stars',tag:['yours','Your idea'],good:'Everyone knows what stars are.',watch:'People expect five. Two stars reads as bad, while our Decent means fine, so PMD\'s ratings would drift from Katie\'s.'},
+ {id:'bars',n:'Bars',tag:['move','Other domain: signal strength'],good:'Reads low to high at a glance. Light and quick.',watch:'The word has to stay under each bar, or it turns into a guess.'},
+ {id:'slider',n:'Slider',tag:['move','One line, not four boxes'],good:'Feels like one judgment. Pleasant on a phone.',watch:'Slower than a tap, and it invites in-between answers we cannot store.'},
+ {id:'faces',n:'Faces',tag:['move','Other domain: surveys'],good:'No reading at all.',watch:'Feels like a satisfaction survey. A sad face on a real creator\'s video is harsh.'},
+ {id:'thumbs',n:'Thumbs',tag:['move','Other domain: social'],good:'Closest to how people already react to video.',watch:'The sideways thumb for Decent is weak, and two thumbs for Great has to be learned.'},
+ {id:'emoji',n:'Dashboard emoji',tag:['move','What the team already uses'],good:'One scale and one look for the team and the brand.',watch:'GRREAT! with a flame is our inside voice. The thumbs-down for Bad is my guess, the Dashboard message showed the other three.'},
+ {id:'rows',n:'What it means',tag:['move','Defines the scale'],good:'Says what each word means, so PMD and Katie grade to the same thing.',watch:'Taller, and a few more words to read on the first video.'},
+ {id:'swipe',n:'Swipe the card',tag:['move','Gesture'],good:'The fun one, and the literal version of Tony\'s "Tinder for reviewing videos".',watch:'Four answers on one drag is fiddly. A drag is natural for yes or no, not for four. Demo here only.'},
+ {id:'sides',n:'Two sides',tag:['move','Draws the line that matters'],good:'Two short headings do the defining. The real question is whether they would reuse it.',watch:'It fixes Decent as "would not reuse". That is my reading and needs your yes.'},
+ {id:'barsm',n:'Bars + meaning',tag:['pick','My pick'],good:'Bars for speed, plus one line that says what the word means once you tap.',watch:'The four meanings are my wording and need Katie\'s yes.'}
+];
+var LETTERS='ABCDEFGHIJKL',V={};
+function lookCard(o,k){
+  var body=o.id==='swipe'
+   ?'<div class="sw" data-sw><div class="swstage"><div class="swcard" style="background-image:url('+P.summer+')"><span class="stamp"></span></div></div><div class="swlab">'+Scale.W.map(function(w){return '<span data-w="'+w+'">'+Scale.L[w]+'</span>'}).join('')+'</div><span class="swhint">Drag the video left or right</span></div>'
+   :'<div data-scale="'+o.id+'">'+Scale.html(o.id,V[o.id]||null)+'</div>';
+  return '<article class="opt'+(o.tag[0]==='pick'?' pick':'')+'"><header><em>'+LETTERS[k]+'</em><b>'+o.n+'</b><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span></header>'+
+   '<div class="mockp"><p class="q">Rate this video</p>'+body+'</div>'+
+   '<div class="pc"><div><b>Good at</b>'+esc(o.good)+'</div><div><b>Watch out</b>'+esc(o.watch)+'</div></div>'+
+   (o.id==='swipe'?'':'<a class="try" href="review.html?look='+o.id+'">Try it in the review link →</a>')+'</article>';
+}
+$('looks').innerHTML=LOOKS.map(lookCard).join('');
+
+/* swipe demo */
+document.querySelectorAll('[data-sw]').forEach(function(sw){
+  var card=sw.querySelector('.swcard'),stamp=sw.querySelector('.stamp'),x0=null,dx=0;
+  function zone(d){return d<-70?'bad':d<0?'decent':d<70?'good':'great'}
+  function show(w){sw.querySelectorAll('.swlab span').forEach(function(s){s.classList.toggle('on',s.dataset.w===w)})}
+  card.addEventListener('pointerdown',function(e){x0=e.clientX;dx=0;card.classList.add('drag');card.setPointerCapture(e.pointerId)});
+  card.addEventListener('pointermove',function(e){if(x0===null)return;dx=Math.max(-130,Math.min(130,e.clientX-x0));card.style.transform='translateX('+dx+'px) rotate('+(dx/16)+'deg)';
+    if(Math.abs(dx)>10){var w=zone(dx);stamp.textContent=Scale.L[w];stamp.style.opacity=1;show(w)}});
+  function end(){if(x0===null)return;x0=null;card.classList.remove('drag');card.style.transform='';if(Math.abs(dx)>10){show(zone(dx))}else{stamp.style.opacity=0}}
+  card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+});
+
+/* ---------- 2. categories ---------- */
+var under={};D.flagsDown.concat(D.flagsUp).forEach(function(f){if(f.aspect){(under[f.aspect]=under[f.aspect]||[]).push(f.team)}});
+$('cats').innerHTML='<tr><th>PMD taps</th><th>What it tells us</th><th>What we change</th><th>Katie\'s reasons under it</th></tr>'+D.aspects.map(function(a){
+  return '<tr><td><b>'+esc(a.label)+'</b></td><td>'+esc(a.tells)+'</td><td>'+esc(a.lever)+'</td><td><small>'+esc((under[a.id]||[]).join(' · '))+'</small></td></tr>'}).join('');
+
+/* ---------- 3. ways to ask why ---------- */
+var WHYS=[
+ {id:'one',n:'One question',tag:['pick','My pick'],good:'Eight chips, one decision. Great tells us what to repeat, everything else tells us what to fix.',watch:'On a Good video we hear what is missing, not what they liked.'},
+ {id:'both',n:'Liked and would change',tag:['move','Both sides, every time'],good:'Hears the good and the bad on every video.',watch:'Sixteen chips to scan each time. People stop by video 4.'},
+ {id:'tap',n:'Tap once, tap twice',tag:['move','One row, two meanings'],good:'Both sides from a single row of 8.',watch:'It has to be learned. Some people will never find the second tap.'},
+ {id:'top',n:'The one thing',tag:['move','Force a single answer'],good:'One top reason per video. The easiest to count across 10 videos.',watch:'Loses the second and third reasons.'},
+ {id:'line',n:'Just a line',tag:['move','No categories'],good:'Closest to Tony\'s "write a quick blurb". The richest answer when people do write.',watch:'The optional note on Katie\'s grades got 0 entries out of 19. Typing is the first thing people skip.'},
+ {id:'ours',n:'Our read first',tag:['move','Done for them'],good:'One look and they are done when we are right. They react to our read, not a blank row.',watch:'It steers them, the same reason we do not show our grade. It also needs a reason on every grade, which we do not have yet. Demo here only.'}
+];
+var R={};WHYS.forEach(function(w){R[w.id]={r:'good',up:[],down:[],note:''}});
+R.ours={r:'decent',up:[],down:['length','edit'],note:''};
+function whyBody(o){return o.id==='ours'?Why.html('one',R.ours,D.aspects,'Our team noticed these. Change anything that is off.'):Why.html(o.id,R[o.id],D.aspects)}
+function whyCard(o,k){
+  return '<article class="opt'+(o.tag[0]==='pick'?' pick':'')+'"><header><em>'+LETTERS[k]+'</em><b>'+o.n+'</b><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span></header>'+
+   '<div class="ifr">If they rated it <span class="seg" data-rseg="'+o.id+'">'+Scale.W.map(function(w){return '<button data-rv="'+w+'" aria-pressed="'+(R[o.id].r===w)+'">'+Scale.L[w]+'</button>'}).join('')+'</span></div>'+
+   '<div class="mockp" data-why="'+o.id+'">'+whyBody(o)+'</div>'+
+   '<div class="pc"><div><b>Good at</b>'+esc(o.good)+'</div><div><b>Watch out</b>'+esc(o.watch)+'</div></div>'+
+   (o.id==='ours'?'':'<a class="try" href="review.html?why='+o.id+'">Try it in the review link →</a>')+'</article>';
+}
+$('whys').innerHTML=WHYS.map(whyCard).join('');
+function reWhy(id){var box=document.querySelector('[data-why="'+id+'"]');box.innerHTML=whyBody({id:id});box.querySelector('.wy').style.animation='none';box.querySelector('.wy').style.marginTop='0'}
+WHYS.forEach(function(w){reWhy(w.id)});
+
+/* ---------- 4. the ten ---------- */
+var byId={};D.drafts.forEach(function(d){byId[d.id]=d});
+var Q=D.review.order.map(function(id){return byId[id]}),MIN=D.review.min,secs=0,c={};
+$('order').innerHTML=Q.map(function(d,k){if(k<MIN){secs+=d.dur;c[d.grade]=(c[d.grade]||0)+1}
+  return '<figure class="'+(k>=MIN?'extra':'')+'"><i style="background-image:url('+P[d.id]+')"><u class="'+d.grade+'">'+D.gradeLabel[d.grade]+'</u></i><figcaption>'+(k<MIN?(k+1)+' · ':'extra · ')+mmss(d.dur)+'</figcaption></figure>'}).join('');
+$('ordernote').innerHTML='In the ten: '+c.good+' Good, '+c.decent+' Decent, '+c.great+' Great (Katie\'s grades, never shown to PMD). Good and Decent alternate so no two weak ones sit together, and the Great one closes. '+
+ 'Length: '+Q.slice(0,MIN).map(function(d){return d.dur}).join(' + ')+' = '+secs+' seconds = '+mmss(secs)+' of video. With about 20 seconds to rate each (my estimate, 10 × 20 = 200 seconds) that is about '+Math.round((secs+MIN*20)/60)+' minutes, which is what the start screen says. The faded one is the optional extra. Dreyes is left out because her file is a screen recording.';
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',function(e){
+  var rate=e.target.closest('[data-act=rate]');
+  if(rate){var host=rate.closest('[data-scale]');if(host){var id=host.dataset.scale;V[id]=rate.dataset.r;host.innerHTML=Scale.html(id,V[id])}return}
+  var seg=e.target.closest('[data-rv]');
+  if(seg){var id2=seg.parentNode.dataset.rseg,rec=R[id2],before=rec.r;rec.r=seg.dataset.rv;Why.rated(id2==='ours'?'one':id2,rec,before);seg.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b===seg))});reWhy(id2);return}
+  var chip=e.target.closest('[data-act=chip]');
+  if(chip){var box=chip.closest('[data-why]');if(box){var id3=box.dataset.why;Why.tap(id3==='ours'?'one':id3,R[id3],chip);reWhy(id3)}}
+});
+document.addEventListener('input',function(e){if(e.target.id==='note'){var box=e.target.closest('[data-why]');if(box)R[box.dataset.why].note=e.target.value}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Content tab: default ranking · Benable Brand Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1c1c1c;background:#ecebf2;-webkit-font-smoothing:antialiased;font-size:14px;line-height:20px}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:#5e41d6}
+.page{max-width:1320px;margin:0 auto;padding:26px 24px 80px}
+.kicker{font-size:12px;font-weight:600;color:#5e41d6;letter-spacing:.02em}
+.page>h1{font-size:26px;line-height:32px;letter-spacing:-.02em;font-weight:600;margin:4px 0 6px}
+.page>p.lede{font-size:15px;line-height:22px;color:#55535f;max-width:820px;margin:0 0 18px}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 6px;vertical-align:1px;margin-right:6px}
+.tag.agreed{background:#e4f5ec;color:#167245}.tag.proposed{background:#efeafe;color:#5e41d6}.tag.open{background:#fff0ce;color:#a85321}
+
+/* demo controls, outside the product frame */
+.ctl{background:#17151f;color:#cfcbe0;border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:10px 26px;align-items:start;font-size:12px;margin:0 0 14px}
+.ctl b{display:block;color:#fff;font-weight:600;margin-bottom:6px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.seg{display:inline-flex;background:#2a2735;border-radius:8px;padding:2px}
+.seg button{border:0;background:none;color:#cfcbe0;font-size:12px;font-weight:500;padding:5px 10px;border-radius:6px}
+.seg button[aria-pressed=true]{background:#fff;color:#17151f}
+.ctl .say{align-self:center;justify-self:end;text-align:right;color:#cfcbe0;font-size:13px;line-height:19px;max-width:330px}
+.ctl .say b{display:inline;color:#fff;font-size:13px;letter-spacing:0;text-transform:none;margin:0}
+.strip{background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 14px;display:grid;grid-template-columns:150px 1fr;gap:8px 14px;align-items:center}
+.strip small{font-size:12px;color:#55535f;line-height:16px}
+.strip small b{display:block;color:#1c1c1c;font-size:13px}
+.row{display:flex;gap:6px;overflow:hidden}
+.mini{position:relative;width:46px;height:82px;border-radius:7px;background:#ddd center/cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.mini u{position:absolute;left:3px;bottom:3px;text-decoration:none;font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 4px;background:#fff;color:#1c1c1c}
+.mini u.great{background:#167245;color:#fff}.mini u.good{background:#bfe5cd;color:#0f5132}.mini u.decent{background:#fff0ce;color:#a85321}.mini u.none{background:#e3e3e3;color:#55535f}
+.mini.fold{margin-right:14px}
+.mini.fold::after{content:"";position:absolute;right:-11px;top:-4px;bottom:-4px;border-right:2px dashed #b9b5cc}
+
+/* the product frame: Brand Portal chrome, values copied from production CSS */
+.frame{display:grid;grid-template-columns:216px 1fr;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(40,30,110,.5),0 0 0 1px rgba(0,0,0,.06);min-height:760px}
+.side{border-right:1px solid #ececec;padding:20px 12px;display:flex;flex-direction:column;gap:4px}
+.side .logo{font-weight:700;font-size:18px;letter-spacing:-.02em;color:#7a5cfa;padding:2px 10px 18px}
+.side a{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:8px;color:#717171;font-weight:500;text-decoration:none;font-size:14px}
+.side a.on{background:#f4f1ff;color:#5e41d6}
+.side .org{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-top:1px solid #ececec;font-weight:500;font-size:13px}
+.side .org i{width:28px;height:28px;border-radius:8px;background:#f06aa0;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
+.main{padding:22px 28px 40px;min-width:0;background:#fff}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:#717171;font-size:13px;font-weight:500;text-decoration:none}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 18px}
+.hrow h2{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.phase-pill{border-radius:999px;background:#ebf7ff;padding:4px 12px 4px 8px;display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:1;font-weight:500;color:#0c8ee9;white-space:nowrap}
+.phase-pill i{width:6px;height:6px;border-radius:999px;background:currentColor}
+.hbtn{height:36px;padding:0 14px;border:1px solid #e3e3e3;border-radius:8px;background:#fff;font-size:13px;font-weight:600}
+.tabs{display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #e8e8e8}
+.tabs button{border:0;border-bottom:2px solid transparent;background:transparent;color:#717171;font-size:16px;font-weight:600;padding:0 8px 14px;line-height:1.2;min-height:40px}
+.tabs button.active{border-color:#111;color:#111}
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 20px}
+.filter{min-height:34px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;color:#374151;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;font-size:13px;font-weight:500;line-height:1}
+.filter.active{background:#1f2937;border-color:#1f2937;color:#fff}
+.filter .count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#f3f4f6;color:#4b5563;font-size:11px;font-weight:600}
+.filter.active .count{background:rgba(255,255,255,.2);color:#fff}
+.filters .sp{flex:1}
+.newlink{font-size:13px;font-weight:500;color:#374151;background:none;border:0;display:inline-flex;align-items:center;gap:7px;padding:6px 4px}
+.newlink i{width:7px;height:7px;border-radius:50%;background:#7a5cfa}
+.newlink u{text-decoration:underline;text-underline-offset:3px}
+.sortwrap{position:relative}
+.sort{min-height:34px;border:1px solid #e5e7eb;border-radius:999px;background:#fff;color:#374151;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 14px;font-size:13px;font-weight:500;line-height:1}
+.sort:hover{background:#f9fafb;border-color:#d1d5db}
+.sort span{color:#6b7280}
+.menu{position:absolute;right:0;top:42px;width:220px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16),0 0 0 1px #e5e7eb;padding:4px;z-index:10}
+.menu button{display:flex;align-items:center;justify-content:space-between;width:100%;height:36px;padding:0 10px;border:0;background:none;border-radius:8px;font-size:13px;font-weight:500;color:#111827;text-align:left}
+.menu button:hover{background:#f3f4f6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;align-items:start}
+.pc{position:relative;display:flex;flex-direction:column;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px #e5e7eb,0 1px 3px rgba(16,24,40,.06);transition:transform .18s ease,box-shadow .18s ease}
+.pc:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #d1d5db,0 6px 14px rgba(16,24,40,.08)}
+.pc .thumb{position:relative;aspect-ratio:334/415;background:#f3f4f6 center/cover}
+.pc .badge{position:absolute;top:10px;left:10px;padding:4px 8px;border-radius:6px;color:#fff;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pc .badge.instagram{background:linear-gradient(135deg,#f58529 0%,#dd2a7b 54%,#8134af 100%)}
+.pc .badge.tiktok{background:#111}
+.pc .len{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;font-weight:600;border-radius:6px;padding:3px 6px;font-variant-numeric:tabular-nums}
+.pc .body{padding:12px 14px 14px;display:grid;gap:8px}
+.pc .r{display:flex;align-items:center;gap:10px;min-width:0}
+.pc .av{width:28px;height:28px;border-radius:999px;background:#f3f4f6;flex:none;display:grid;place-items:center;color:#4b5563;font-size:12px;font-weight:700}
+.pc .name{color:#111827;font-size:13px;font-weight:600;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .subm{color:#6b7280;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .cap{margin:0;color:#374151;font-size:13px;line-height:1.4}
+.pc.moved{animation:moved .5s ease}
+@keyframes moved{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.box{background:#fff;border-radius:14px;padding:20px 22px}
+.box h3{font-size:16px;line-height:22px;font-weight:600;margin:0 0 10px}
+.box ol,.box ul{margin:0;padding-left:20px}
+.box li{margin:0 0 9px;font-size:14px;line-height:20px}
+.box li small{color:#6b6976;display:block;font-size:13px}
+.box table{border-collapse:collapse;width:100%;font-size:13px}
+.box td,.box th{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid #eee;vertical-align:top}
+.box th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#6b6976;font-weight:600}
+.box code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:#f3f2f9;border-radius:4px;padding:1px 5px}
+.frame .note-prod{display:none}
+@media (max-width:1000px){.ctl{grid-template-columns:1fr 1fr}.ctl .say{justify-self:start;text-align:left}.frame{grid-template-columns:1fr}.side{display:none}.notes{grid-template-columns:1fr}.strip{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="kicker" href="index.html" style="text-decoration:none">← Creator content quality</a>
+  <h1>Content tab: best first by default, with a switch to most recent</h1>
+  <p class="lede"><span class="tag agreed">Agreed</span>Tony, Dec 11, 5:43 PM: "Default ranking, which behind the scenes is the best first, and then he can switch to most recent or oldest." The frame below is the PMD Beauty Content tab with the 13 graded videos. Everything in the dark bar is a prototype control, not part of the product.</p>
+
+  <div class="ctl">
+    <div><b>Name of the default</b><div class="seg" data-ctl="label"><button data-v="Default">Default</button><button data-v="Featured">Featured</button><button data-v="Our picks first">Our picks first</button></div></div>
+    <div><b>What if the 3 newest are not graded yet</b><div class="seg" data-ctl="whatif"><button data-v="off">All graded</button><button data-v="afterGood">Sit after Good</button><button data-v="last">Sit last</button></div></div>
+    <div><b>"New since" link</b><div class="seg" data-ctl="newlink"><button data-v="off">Off</button><button data-v="on">On</button></div></div>
+    <div><b>PMD's own ratings</b><div class="seg" data-ctl="brand"><button data-v="on">Count them</button><button data-v="off">Ignore</button></div></div>
+    <div class="say" id="say"></div>
+  </div>
+
+  <div class="strip">
+    <small><b>Today</b>newest first</small><div class="row" id="rowToday"></div>
+    <small><b>With the change</b><span id="rowLabel"></span></small><div class="row" id="rowNew"></div>
+  </div>
+
+  <div class="frame">
+    <aside class="side">
+      <span class="logo">benable</span>
+      <a class="on" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Campaigns</a>
+      <a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.9-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z"/></svg>Settings</a>
+      <div class="org"><i>P</i>PMD Beauty</div>
+    </aside>
+    <section class="main">
+      <a class="backlink" href="#"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Campaigns</a>
+      <div class="hrow"><h2>PMD Beauty Skincare Devices <span class="phase-pill"><i></i>Active</span></h2><button class="hbtn">Campaign Brief</button></div>
+      <nav class="tabs"><button>Dashboard</button><button class="active">Content</button></nav>
+      <div class="filters">
+        <button class="filter active">All <span class="count" id="count"></span></button>
+        <span class="sp"></span>
+        <span id="newslot"></span>
+        <div class="sortwrap"><button class="sort" id="sortbtn" aria-haspopup="menu"></button><div class="menu" id="menu" hidden></div></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+  </div>
+
+  <div class="notes">
+    <div class="box">
+      <h3>The ranking rule</h3>
+      <table>
+        <tr><th>Step</th><th>Rule</th><th>Status</th></tr>
+        <tr><td>1</td><td>Sort by our grade: Great, Good, Decent, Bad. The grade comes from the approved draft and follows the creator's live post.</td><td><span class="tag agreed">Agreed</span></td></tr>
+        <tr><td>2</td><td>Three choices in the menu: the default, Most recent, Oldest. The choice is kept per person, per campaign.</td><td><span class="tag agreed">Agreed</span> keeping the choice is <span class="tag proposed">Proposed</span></td></tr>
+        <tr><td>3</td><td>Videos with no grade yet sit after Good and before Decent, newest first, so new posts are never buried under weaker ones.</td><td><span class="tag proposed">Proposed</span></td></tr>
+        <tr><td>4</td><td>Once the brand has rated a video in the review link, their rating replaces ours for that video.</td><td><span class="tag proposed">Proposed</span></td></tr>
+        <tr><td>5</td><td>Ties: newest first. Stories and extra posts with no draft behind them take the grade of the same creator's graded video.</td><td><span class="tag proposed">Proposed</span></td></tr>
+        <tr><td>6</td><td>The grade itself is never shown to the brand. No badge, no number.</td><td><span class="tag proposed">Proposed</span></td></tr>
+      </table>
+    </div>
+    <div class="box">
+      <h3>What the real data says</h3>
+      <ul>
+        <li>Newest first puts 2 Decent videos in the first row of 3, and the one Great video in place 12 of 13.<small>Order by draft number 489 down to 434. Chidimma's draft was uploaded twice, so it shows as 2 tiles.</small></li>
+        <li>At 5:40 PM on Dec 11 the three newest live PMD posts were Chidimma (4:50 PM), Tricia (4:31 PM) and Tiffanie (4:27 PM). All three are graded Decent.<small>Source: #notifs-brand-portal-creator-content. This is what Tony saw when he scrolled the tab.</small></li>
+        <li>With the change, the first row is 1 Great and 2 Good, and the first Decent video is in place 7.</li>
+      </ul>
+      <h3 style="margin-top:18px">For the build</h3>
+      <ul>
+        <li>The tab loads in pages ("Loading more content"), so the order has to come from the API, not the browser. <small>Component: <code>WorkflowStageContentPanel.svelte</code>. It has filter chips and no sort today.</small></li>
+        <li>The grade lives in the Dashboard (Campaign Ops V1 content review), not in <code>beneble_app</code>. <span class="tag open">Open</span><small>Nisarg: where should the Brand Portal read it from?</small></li>
+        <li>Only 12 of 22 approved PMD drafts have a grade. The default order is only as good as the grading is complete.</li>
+        <li>Separate bug Tony saw: a Crocs video inside the PMD tab. The same story was logged for two campaigns of one creator on Dec 11 (Phyla and Crocs, @fizzyfera_09). Julia is raising it through Benable Code.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>/*{{DATA}}*/
+/*{{IMG_P}}*/</script>
+<script>
+(function(){
+var D=window.CQ,P=window.IMG_P,$=function(i){return document.getElementById(i)};
+var SURF={tricia:['tiktok','TikTok'],tiffanie:['instagram','Instagram'],lisa:['instagram','Story']};
+var items=[];
+D.drafts.forEach(function(d){
+  if(d.id==='chidimma'){items.push({d:d,key:'chidimma-tt',surf:['tiktok','TikTok'],ord:d.draft+.1});items.push({d:d,key:'chidimma-reel',surf:['instagram','Reel'],ord:d.draft})}
+  else items.push({d:d,key:d.id,surf:SURF[d.id]||null,ord:d.draft});
+});
+var newest3=items.slice().sort(function(a,b){return b.ord-a.ord}).slice(0,3).map(function(x){return x.key});
+var brandRatings={};try{var s=JSON.parse(localStorage.getItem('cq-review-pmd-v2')||'null');if(s&&s.ratings)Object.keys(s.ratings).forEach(function(k){if(s.ratings[k].done)brandRatings[k]=s.ratings[k].r})}catch(e){}
+var nBrand=Object.keys(brandRatings).length;
+var C={label:'Default',whatif:'off',newlink:'off',brand:'on',sort:'default'};
+var LAST_VISIT=470; /* demo: PMD last opened the tab before draft 470 came in */
+
+function gradeOf(it){return (C.whatif!=='off'&&newest3.indexOf(it.key)>-1)?null:it.d.grade}
+function score(it){
+  var b=C.brand==='on'?brandRatings[it.d.id]:null;if(b)return D.gradeScore[b];
+  var g=gradeOf(it);if(g)return D.gradeScore[g];
+  return C.whatif==='last'?0:2.5;
+}
+function ordered(sort){
+  var a=items.slice();
+  if(sort==='recent')a.sort(function(x,y){return y.ord-x.ord});
+  else if(sort==='oldest')a.sort(function(x,y){return x.ord-y.ord});
+  else a.sort(function(x,y){return score(y)-score(x)||y.ord-x.ord});
+  return a;
+}
+function mmss(t){return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+var COLS=3;
+function mini(a){return a.map(function(it,k){var g=gradeOf(it);return '<div class="mini'+(k===COLS-1?' fold':'')+'" style="background-image:url('+P[it.d.id]+')" title="'+it.d.name+'"><u class="'+(g||'none')+'">'+(g?D.gradeLabel[g][0]:'?')+'</u></div>'}).join('')}
+function card(it){var d=it.d;
+  return '<article class="pc moved"><div class="thumb" style="background-image:url('+P[d.id]+')">'+(it.surf?'<span class="badge '+it.surf[0]+'">'+it.surf[1]+'</span>':'')+'<span class="len">'+mmss(d.dur)+'</span></div><div class="body"><div class="r"><span class="av">'+d.name[0].toUpperCase()+'</span><div style="min-width:0"><div class="name">'+d.name+'</div><div class="subm">'+(d.handle?d.handle+(d.live&&it.key!=='chidimma-reel'?' · '+d.live.split(', ').slice(1).join(', '):''):d.product)+'</div></div></div></div></article>';
+}
+function sortName(s){return s==='default'?C.label:s==='recent'?'Most recent':'Oldest'}
+function draw(){
+  document.querySelectorAll('[data-ctl]').forEach(function(seg){var k=seg.dataset.ctl;seg.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(C[k]===b.dataset.v))})});
+  var today=ordered('recent'),now=ordered('default'),shown=ordered(C.sort);
+  $('grid').innerHTML=shown.map(card).join('');
+  COLS=Math.max(1,getComputedStyle($('grid')).gridTemplateColumns.split(' ').length);
+  $('rowToday').innerHTML=mini(today);$('rowNew').innerHTML=mini(now);$('rowLabel').textContent='"'+C.label+'" order';
+  $('count').textContent=items.length;
+  $('grid').innerHTML=shown.map(card).join('');
+  $('sortbtn').innerHTML='<span>Sort:</span>'+sortName(C.sort)+'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  $('menu').innerHTML=['default','recent','oldest'].map(function(s){return '<button data-sort="'+s+'">'+sortName(s)+(C.sort===s?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':'')+'</button>'}).join('');
+  var fresh=items.filter(function(it){return it.ord>LAST_VISIT}).length;
+  $('newslot').innerHTML=(C.newlink==='on'&&C.sort!=='recent')?'<button class="newlink" id="newlink"><i></i>'+fresh+' new since your last visit · <u>See newest</u></button>':'';
+  function firstRow(a){var c={};a.slice(0,COLS).forEach(function(it){var g=gradeOf(it)||'not graded';c[g]=(c[g]||0)+1});return Object.keys(c).map(function(g){return c[g]+' '+(D.gradeLabel[g]||g)}).join(', ')}
+  $('say').innerHTML='First row of '+COLS+' today: <b>'+firstRow(today)+'</b><br>With the change: <b>'+firstRow(now)+'</b>'+(nBrand?'<br>PMD rated '+nBrand+' in the review prototype':'');
+  $('menu').hidden=true;
+}
+document.addEventListener('click',function(e){
+  var seg=e.target.closest('[data-ctl] button');
+  if(seg){C[seg.parentNode.dataset.ctl]=seg.dataset.v;draw();return}
+  if(e.target.closest('#sortbtn')){$('menu').hidden=!$('menu').hidden;return}
+  var m=e.target.closest('#menu button');if(m){C.sort=m.dataset.sort;draw();return}
+  if(e.target.closest('#newlink')){C.sort='recent';draw();return}
+  $('menu').hidden=true;
+});
+draw();
+})();
+</script>
+</body>
+</html>
