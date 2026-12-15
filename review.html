@@ -104,7 +104,7 @@ textarea::placeholder,input::placeholder{color:var(--soft)}
 .back{font-size:13px;font-weight:500;color:var(--mid);padding:8px 2px}
 .back:hover{color:var(--ink)}
 
-.notes{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px 18px;position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.notes{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 22px 18px;position:sticky;top:76px;max-height:calc(100vh - 122px);overflow:auto}
 .notes h3{font-size:16px;line-height:22px;font-weight:600;margin:2px 0 2px}
 .notes .by{font-size:12px;color:var(--mid);margin:0 0 6px}
 .note{padding:11px 0 10px;border-top:1px solid var(--line)}
@@ -650,7 +650,8 @@ function render(){
   if(S.screen==='rate')wire();
   window.scrollTo(0,0);
 }
-function rePanel(){var c=document.getElementById('col');if(c)c.innerHTML=panel()}
+/* The reason step fades in once, when the first rating lands. Later re-renders (a chip, a new rating, a new look) must not blink. */
+function rePanel(){var c=document.getElementById('col');if(!c)return;var had=!!c.querySelector('.wy');c.innerHTML=panel();var w=c.querySelector('.wy');if(w&&had)w.style.animation='none'}
 function reNotes(){document.querySelectorAll('#notes').forEach(function(n){n.outerHTML=notesPanel()})}
 function reTop(){var t=document.querySelector('.top');if(t)t.outerHTML=top()}
 function go(i){var cur=Q[S.i];ghostUrl=(S.screen==='rate'&&i>S.i)?P[cur.id]:null;S.i=i;S.screen='rate';save();render()}
@@ -696,10 +697,15 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='m'||e.key==='M'){act('mute')}
 });
 var pl=document.getElementById('plook'),pw=document.getElementById('pwhy');
-pl.innerHTML=Scale.LOOKS.map(function(l){return '<option value="'+l.id+'"'+(l.id===LOOK?' selected':'')+'>'+l.name+'</option>'}).join('');
+function lookBar(){
+  var ids=SHORT.indexOf(LOOK)<0?SHORT.concat(LOOK):SHORT;
+  pl.innerHTML=ids.map(function(id){var l=Scale.look(id);return '<button type="button" data-look="'+id+'" aria-pressed="'+(id===LOOK)+'" title="'+l.k+' on the options board: '+l.name+'"><b>'+l.k+'</b>'+(l.short||l.name)+'</button>'}).join('');
+}
+function keep(k,v){try{qs.set(k,v);history.replaceState(null,'','?'+qs.toString()+location.hash)}catch(e){}}
+lookBar();
 pw.innerHTML=Why.MODES.map(function(m){return '<option value="'+m.id+'"'+(m.id===MODE?' selected':'')+'>'+m.name+'</option>'}).join('');
-pl.addEventListener('change',function(){LOOK=pl.value;savePref();rePanel()});
-pw.addEventListener('change',function(){MODE=pw.value;savePref();rePanel()});
+pl.addEventListener('click',function(e){var b=e.target.closest('[data-look]');if(!b)return;LOOK=b.dataset.look;savePref();keep('look',LOOK);lookBar();rePanel()});
+pw.addEventListener('change',function(){MODE=pw.value;savePref();keep('why',MODE);rePanel()});
 render();
 })();
 </script>

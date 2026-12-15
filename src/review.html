@@ -329,7 +329,8 @@ function render(){
   if(S.screen==='rate')wire();
   window.scrollTo(0,0);
 }
-function rePanel(){var c=document.getElementById('col');if(c)c.innerHTML=panel()}
+/* The reason step fades in once, when the first rating lands. Later re-renders (a chip, a new rating, a new look) must not blink. */
+function rePanel(){var c=document.getElementById('col');if(!c)return;var had=!!c.querySelector('.wy');c.innerHTML=panel();var w=c.querySelector('.wy');if(w&&had)w.style.animation='none'}
 function reNotes(){document.querySelectorAll('#notes').forEach(function(n){n.outerHTML=notesPanel()})}
 function reTop(){var t=document.querySelector('.top');if(t)t.outerHTML=top()}
 function go(i){var cur=Q[S.i];ghostUrl=(S.screen==='rate'&&i>S.i)?P[cur.id]:null;S.i=i;S.screen='rate';save();render()}

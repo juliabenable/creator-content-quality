@@ -22,10 +22,14 @@ section{margin-top:52px}
 .sec-n{font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.05em;text-transform:uppercase}
 .sub{color:var(--mid);margin:0 0 20px;max-width:800px}
 .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 6px;vertical-align:1px;white-space:nowrap}
-.tag.pick{background:#1c1c1c;color:#fff}.tag.yours{background:#e4f5ec;color:#167245}.tag.move{background:var(--wash);color:var(--accent-d)}.tag.second{background:#eceaf2;color:#55535f}
+.tag.pick{background:#1c1c1c;color:#fff}.tag.yours{background:#e4f5ec;color:#167245}.tag.move{background:var(--wash);color:var(--accent-d)}.tag.second{background:#eceaf2;color:#55535f}.tag.short{background:var(--accent);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .opt{background:#ecebf2;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .opt.pick{box-shadow:0 0 0 2px #1c1c1c}
+.opt.short{box-shadow:0 0 0 2px var(--accent)}
+.shortline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:20px}
+.shortline a{font-weight:600;white-space:nowrap}
+.shortline .sp{flex:1}
 .opt header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .opt header b{font-size:16px;font-weight:600}
 .opt header em{font-style:normal;font-weight:600;color:var(--soft);font-size:13px;width:16px}
@@ -170,6 +174,7 @@ ul.ship li{margin:0 0 8px}
     <span class="sec-n">1</span>
     <h2>The rating</h2>
     <p class="sub">The four words stay in every version, because they are the same four Katie's team grades with. What changes is how they look and feel.</p>
+    <div class="shortline"><span class="tag short">In the prototype</span><span>Julia, Dec 15: A, H, G and F. They are outlined below, and they are the four choices in the bottom bar of the review link.</span><span class="sp"></span><a href="review.html?look=words">Open the review link →</a></div>
     <div class="grid" id="looks"></div>
   </section>
 
@@ -463,14 +468,15 @@ var LOOKS=[
  {id:'rows',n:'What it means',tag:['move','Defines the scale'],good:'Says what each word means, so PMD and Katie grade to the same thing.',watch:'Taller, and a few more words to read on the first video.'},
  {id:'swipe',n:'Swipe the card',tag:['move','Gesture'],good:'The fun one, and the literal version of Tony\'s "Tinder for reviewing videos".',watch:'Four answers on one drag is fiddly. A drag is natural for yes or no, not for four. Demo here only.'},
  {id:'sides',n:'Two sides',tag:['move','Draws the line that matters'],good:'Two short headings do the defining. The real question is whether they would reuse it.',watch:'It fixes Decent as "would not reuse". That is my reading and needs your yes.'},
- {id:'barsm',n:'Bars + meaning',tag:['pick','My pick'],good:'Bars for speed, plus one line that says what the word means once you tap.',watch:'The four meanings are my wording and need Katie\'s yes.'}
+ {id:'barsm',n:'Bars + meaning',tag:['second','My earlier pick'],good:'Bars for speed, plus one line that says what the word means once you tap.',watch:'The four meanings are my wording and need Katie\'s yes.'}
 ];
 var LETTERS='ABCDEFGHIJKL',V={};
 function lookCard(o,k){
   var body=o.id==='swipe'
    ?'<div class="sw" data-sw><div class="swstage"><div class="swcard" style="background-image:url('+P.summer+')"><span class="stamp"></span></div></div><div class="swlab">'+Scale.W.map(function(w){return '<span data-w="'+w+'">'+Scale.L[w]+'</span>'}).join('')+'</div><span class="swhint">Drag the video left or right</span></div>'
    :'<div data-scale="'+o.id+'">'+Scale.html(o.id,V[o.id]||null)+'</div>';
-  return '<article class="opt'+(o.tag[0]==='pick'?' pick':'')+'"><header><em>'+LETTERS[k]+'</em><b>'+o.n+'</b><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span></header>'+
+  var inProto=Scale.SHORT.indexOf(o.id)>-1;
+  return '<article class="opt'+(o.tag[0]==='pick'?' pick':'')+(inProto?' short':'')+'"><header><em>'+LETTERS[k]+'</em><b>'+o.n+'</b><span class="tag '+o.tag[0]+'">'+o.tag[1]+'</span>'+(inProto?'<span class="tag short">In the prototype</span>':'')+'</header>'+
    '<div class="mockp"><p class="q">Rate this video</p>'+body+'</div>'+
    '<div class="pc"><div><b>Good at</b>'+esc(o.good)+'</div><div><b>Watch out</b>'+esc(o.watch)+'</div></div>'+
    (o.id==='swipe'?'':'<a class="try" href="review.html?look='+o.id+'">Try it in the review link →</a>')+'</article>';
