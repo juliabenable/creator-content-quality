@@ -36,6 +36,36 @@ window.CQ3 = {
       cta: 'Pick a time'
     }
   },
+  /* The ten videos of version 3 and their order. Picked by the Benable Dashboards bot on Dec 15 2026 from the PMD drafts
+     Katie had graded by then, and passed on by Julia ("here is the suggestion from dashboard"). Built around pairs:
+     the same device at different grades. Alternating, ending on Great. Versions 1 and 2 keep the Dec 14 ten. */
+  order: ['candela', 'tiffanie', 'chrisk', 'chidimma', 'ezera', 'dreyes', 'ellie', 'tricia', 'jessica', 'summer'],
+  picked: { by: 'the Benable Dashboards bot', when: 'Dec 15, 2026', graded: { great: 2, good: 10, decent: 9 } },
+  /* Two drafts the earlier pages do not have. File paths from Benny (Dec 15), length read from the files. */
+  drafts: [
+    { id: 'jessica', name: 'Jessica', grade: 'great', dur: 19, product: 'Lifting band', draft: 491, path: '1138/916109/1e7e8c938beca6864bf5',
+      place: 'Bright room', text: '', shots: 0, file: 'Original, 1080 x 1920', issues: [], pluses: [] },
+    { id: 'ellie', name: 'Ellie Brumley', grade: 'good', dur: 34, product: 'PMD Clean', draft: 531, path: '1084/777156/25e82ad30366c0baf5f9',
+      place: 'Plain wall', text: '', shots: 0, file: 'Original, 4K', issues: [], pluses: [] }
+  ],
+  /* What the bot said about each pick. Its words. I checked only what stills can show. */
+  why10: {
+    candela: 'Opens on the result ("look at all the dead skin it got off my face"), plain wall, even light.',
+    tiffanie: 'Bathroom, but the product is clear. Pairs with Candela.',
+    chrisk: 'A talking-to-camera story about routines and consistency.',
+    chidimma: 'Over 60 seconds, flat light. Pairs with Chrisk.',
+    ezera: 'Short, with a text hook in the first second, but opens on the product instead of a personal line.',
+    dreyes: 'Filmed in a bathroom, over 60 seconds, and the file is a screen recording of her editing app. It\'s the strongest test of whether PMD minds those things as much as we do.',
+    ellie: 'Graded since Dec 11, and the only Good PMD Clean video.',
+    tricia: 'Short, with captions, but filmed in a bathroom and the file has a TikTok logo. Pairs with Ellie.',
+    jessica: 'A different kind of Great: a short voiceover hook ("Any beauty treatment that lets me multitask has my attention"), hands-free, music.',
+    summer: 'The benchmark: text on screen the whole way, product shown in the first second, fast cuts, 4K original file.'
+  },
+  mix: [
+    'Every PMD device appears at more than one grade: Microderm (Good, Decent, Decent), LED mask (Good vs Decent), PMD Clean (Good vs Decent), Lifting band (Great, Great, Good).',
+    'Each of the three Decent rules is tested: bathroom (Dreyes, Tiffanie, Tricia), over 60 seconds (Dreyes, Chidimma) and file problems (Dreyes, Tricia).',
+    'Tricia is the useful outlier. She\'s short and has text on screen like the Great ones, so if PMD rates her well, our "bathroom and logo" rules matter less to them than we think.'
+  ],
   notes: [
     { id: 'light', title: 'Film in natural light',
       brief: 'Face a window so the light is on your face, not behind you. No daylight? Use a ring light.',
@@ -67,7 +97,8 @@ window.CQ3 = {
       ] },
     { id: 'length', title: 'Keep it under 60 seconds',
       brief: 'Around 30 seconds is ideal.',
-      why: 'The videos our team rated Good or Great run 23 to 56 seconds.',
+      why: 'Of the {n} you watched, the ones our team rated Good or Great run {lo} to {hi} seconds.',
+      whyAlt: 'The videos our team rated Good or Great are the short ones.',
       status: 'agreed', who: 'Tony, Dec 11. Not discussed again on Dec 15.',
       said: [
         ['Tony, Dec 11, 5:45 PM', 'limit videos to a minute to avoid longer length videos'],

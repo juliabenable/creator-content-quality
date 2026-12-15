@@ -218,15 +218,18 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 <script>/*{{DATA}}*/
 /*{{DATA3}}*/
 /*{{IMG_P}}*/
-/*{{IMG_L}}*/</script>
+/*{{IMG_L}}*/
+/*{{IMG3}}*/</script>
 <script>
 (function(){
 var D=window.CQ,X=window.CQ3,C=X.copy,P=window.IMG_P,L=window.IMG_L||{},slideTimer=null,app=document.getElementById('app');
-var byId={};D.drafts.forEach(function(d){byId[d.id]=d});
+var byId={};D.drafts.concat(X.drafts||[]).forEach(function(d){byId[d.id]=d});
 var qs=new URLSearchParams(location.search);
-var MIN=Math.max(1,Math.min(D.review.order.length,parseInt(qs.get('min')||D.review.min,10)||D.review.min));
-/* Version 3 is exactly the ten. The eleventh video the earlier versions offered afterwards is gone. */
-var Q=D.review.order.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
+/* The ten and their order are the Dashboard bot's pick (Julia, Dec 15: "here is the suggestion from dashboard"). They live in data-v3.js.
+   Version 3 is exactly the ten. The eleventh video the earlier versions offered afterwards is gone. */
+var ORDER=X.order||D.review.order;
+var MIN=Math.max(1,Math.min(ORDER.length,parseInt(qs.get('min')||D.review.min,10)||D.review.min));
+var Q=ORDER.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
 var NOTES=X.notes,NN=NOTES.length,WORDS=['bad','decent','good','great'],LBL=D.gradeLabel;
 var KEY='cq-review-'+D.brand.id+'-v3';
 var FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
@@ -244,7 +247,8 @@ function doneCount(){return Q.filter(function(d){return S.ratings[d.id]&&S.ratin
 function ok(r){return !!r.r&&r.note.trim().length>=2}
 function ask(r){return r==='great'?C.why.great:C.why.other}
 var BATH=Q.filter(function(d){return d.issues.indexOf('bathroom')>-1}).length;
-function whyOf(n){return fill(N===D.review.min||!n.whyAlt?n.why:n.whyAlt,{bath:BATH,n:N})}
+var TOP=Q.filter(function(d){return d.grade==='good'||d.grade==='great'}).map(function(d){return d.dur});
+function whyOf(n){return fill(N===D.review.min||!n.whyAlt?n.why:n.whyAlt,{bath:BATH,n:N,lo:Math.min.apply(null,TOP),hi:Math.max.apply(null,TOP)})}
 var ICON={play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>',
  on:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
  off:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></svg>',
@@ -272,7 +276,7 @@ function stage(){
   var d=Q[S.i],n1=Q[S.i+1],n2=Q[S.i+2];
   return '<div class="deck">'+(n2?'<div class="peek p2" style="background-image:url('+P[n2.id]+')"></div>':'')+(n1?'<div class="peek p1" style="background-image:url('+P[n1.id]+')"></div>':'')+
    (ghost?'<div class="ghost" data-r="'+ghost.r+'" style="background-image:url('+ghost.url+')"></div>':'')+
-   '<div class="card" id="card"><video id="v" playsinline loop preload="metadata" poster="'+P[d.id]+'" src="'+D.S3+d.path+'"></video><div class="hit" data-act="play"></div><div class="pg">'+ICON.play+'</div>'+
+   '<div class="card" id="card"><video id="v" playsinline loop preload="metadata"'+(/screen recording/i.test(d.file||'')?' style="object-fit:contain"':'')+' poster="'+P[d.id]+'" src="'+D.S3+d.path+'"></video><div class="hit" data-act="play"></div><div class="pg">'+ICON.play+'</div>'+
    '<div class="verr" id="verr" hidden>This browser cannot play this video, so here are 5 moments from it. <a href="'+D.S3+d.path+'" target="_blank" rel="noopener">Open the video</a></div>'+
    '<div class="vbar"><b>'+esc(d.name)+'</b>'+
    '<div class="vrow"><span id="vt">0:00 / '+mmss(d.dur)+'</span><div class="vtrack" id="vtr"><span><i id="vf"></i></span></div><button class="snd" data-act="mute" id="snd"></button></div></div></div>'+

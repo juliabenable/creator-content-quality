@@ -9,6 +9,8 @@ Each src/<page>.html may contain:
   /*{{IMG_P}}*/  -> window.IMG_P = { id: dataURI }   one poster per draft (still at 1s, 360px wide)
   /*{{IMG_S}}*/  -> window.IMG_S = { id: [5 dataURIs] }  the five stills, 168px wide
   /*{{IMG_L}}*/  -> window.IMG_L = { id: [5 dataURIs] }  the five stills, 360px wide (review link fallback)
+  /*{{IMG3}}*/   -> adds the drafts listed in src/drafts-v3.tsv to IMG_P, IMG_L and IMG_S (version 3 and the hub only,
+                    so versions 1 and 2 build exactly as before)
 Output goes to the folder root. Videos are not copied: pages stream them from Benable's S3.
 The build fails on any long dash, so nothing that ships as copy carries one.
 """
@@ -26,11 +28,11 @@ def uri(img, quality):
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode()
 
 
-def images():
+def images(tsv='drafts.tsv'):
     ids = []
-    for line in open(os.path.join(SRC, 'drafts.tsv')):
+    for line in open(os.path.join(SRC, tsv)):
         i = line.split('\t')[0]
-        if i == 'chidimma-reel':
+        if not i.strip() or i == 'chidimma-reel':
             continue
         ids.append('chidimma' if i == 'chidimma-tt' else i)
     posters, strips, large = {}, {}, {}
@@ -50,6 +52,7 @@ def images():
 
 def main():
     posters, strips, large = images()
+    p3, s3, l3 = images('drafts-v3.tsv')
     data = open(os.path.join(SRC, 'data.js')).read()
     data3 = open(os.path.join(SRC, 'data-v3.js')).read()
     for page in PAGES:
@@ -58,6 +61,12 @@ def main():
             print('skip', page)
             continue
         html = open(path).read()
+        # the extra drafts go only into the image sets this page loads
+        img3 = 'Object.assign(window.IMG_P,' + json.dumps(p3) + ');'
+        if '/*{{IMG_L}}*/' in html:
+            img3 += 'Object.assign(window.IMG_L,' + json.dumps(l3) + ');'
+        if '/*{{IMG_S}}*/' in html:
+            img3 += 'Object.assign(window.IMG_S,' + json.dumps(s3) + ');'
         html = html.replace('/*{{DATA}}*/', data)
         html = html.replace('/*{{DATA3}}*/', data3)
         html = html.replace('/*{{SCALE_CSS}}*/', open(os.path.join(SRC, 'scales.css')).read())
@@ -65,6 +74,7 @@ def main():
         html = html.replace('/*{{IMG_P}}*/', 'window.IMG_P=' + json.dumps(posters) + ';')
         html = html.replace('/*{{IMG_S}}*/', 'window.IMG_S=' + json.dumps(strips) + ';')
         html = html.replace('/*{{IMG_L}}*/', 'window.IMG_L=' + json.dumps(large) + ';')
+        html = html.replace('/*{{IMG3}}*/', img3)
         for bad in ('—', '–'):
             if bad in html:
                 at = html.index(bad)
