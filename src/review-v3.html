@@ -31,9 +31,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .dots i.now{background:var(--paper);box-shadow:inset 0 0 0 2.5px var(--accent)}
 .undo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mid);background:var(--paper);box-shadow:0 0 0 1px var(--line);flex:none}
 .undo:hover{color:var(--ink)}
-.pbar{flex:1;max-width:560px;height:14px;border-radius:7px;background:#e3e1ec;position:relative;overflow:hidden}
-.pbar i{position:absolute;left:0;top:0;bottom:0;min-width:14px;border-radius:7px;background:var(--accent);transition:width .5s cubic-bezier(.2,.9,.3,1.25)}
-.pbar i::after{content:"";position:absolute;left:7px;right:7px;top:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.38)}
+.pbar{flex:1;max-width:560px;height:8px;border-radius:4px;background:#e3e1ec;position:relative;overflow:hidden}
+.pbar i{position:absolute;left:0;top:0;bottom:0;min-width:8px;border-radius:4px;background:var(--accent);transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .cnt{font-size:13px;font-weight:600;color:var(--mid);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;padding-right:150px}
 
@@ -130,7 +129,7 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .picked:hover{background:var(--accent-d)}
 .whyq label,.bar label{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
 .whyrow{display:flex;gap:8px;align-items:flex-end}
-textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:15px;line-height:22px;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 14px;resize:none;height:48px;max-height:98px;display:block;transition:border-color .12s,box-shadow .12s}
+textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:15px;line-height:22px;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 14px;resize:none;height:70px;max-height:92px;display:block;transition:border-color .12s,box-shadow .12s}
 textarea::placeholder{color:var(--soft)}
 textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(122,92,250,.18)}
 .shake{animation:shake .3s}
@@ -151,7 +150,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .nk span{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
 .ncard h2{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600;margin:14px 0 12px}
 .ncard p{font-size:16px;line-height:24px;color:var(--mid);margin:0}
-.ncard.add textarea{height:98px;margin-top:4px}
+.ncard.add textarea{height:98px;max-height:none;margin-top:4px}
 .ans3{display:flex;gap:28px;justify-content:center;align-items:flex-start}
 .ans3 button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
 .ans3 i{width:68px;height:68px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(40,30,110,.45),0 0 0 1px var(--line);transition:transform .16s cubic-bezier(.2,.9,.3,1.5),background .14s,color .14s}
@@ -162,8 +161,10 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .ans3 button:active i{transform:scale(.92)}
 .ans3 button[aria-pressed=true] i{background:var(--ink);color:#fff}
 
-/* feel 2: lesson. One thick bar, chunky keys, a bar at the bottom that carries the question. */
-[data-feel=lesson] .play{--vh:clamp(250px,calc(100vh - 312px),620px);--vh:clamp(250px,calc(100dvh - 312px),620px);padding-bottom:96px;padding-top:6px}
+/* design 2: lesson. One progress bar, four keys in a row, a bar at the bottom that carries the question.
+   Toned down on Dec 15 (Julia: "dial the lesson one back from that very lesson design but keep the rest"):
+   the keys are flat, the bar is thin, the bottom bar is plain white. The structure is unchanged. */
+[data-feel=lesson] .play{--vh:clamp(250px,calc(100vh - 334px),620px);--vh:clamp(250px,calc(100dvh - 334px),620px);padding-bottom:118px;padding-top:6px}
 [data-feel=lesson] .deck{margin-bottom:18px}
 [data-feel=lesson] .peek{display:none}
 [data-feel=lesson] .stamp{display:none}
@@ -172,15 +173,15 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 @keyframes stepin{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
 @keyframes stepout{to{transform:translateX(-70px);opacity:0}}
 [data-feel=lesson] .ans{max-width:560px;min-height:0}
-[data-feel=lesson] .q{font-size:20px;line-height:26px;font-weight:700;margin-bottom:12px}
+[data-feel=lesson] .q{font-size:18px;line-height:24px;font-weight:600;margin-bottom:12px}
 [data-feel=lesson] .rate4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-[data-feel=lesson] .rate4 button,[data-feel=lesson] .ans3 button{width:auto;height:56px;border-radius:14px;flex-direction:row;gap:9px;background:var(--paper);border:2px solid var(--edge);box-shadow:0 4px 0 var(--edge);transition:transform .07s,box-shadow .07s,border-color .12s,background .12s;margin-bottom:4px}
-[data-feel=lesson] .rate4 b,[data-feel=lesson] .ans3 span{font-weight:700;font-size:15px}
-[data-feel=lesson] .rate4 button:hover,[data-feel=lesson] .ans3 button:hover{transform:none;background:#faf9fd}
-[data-feel=lesson] .rate4 button:active,[data-feel=lesson] .ans3 button:active{transform:translateY(4px);box-shadow:0 0 0 var(--edge)}
-[data-feel=lesson] .rate4 kbd,[data-feel=lesson] .ans3 kbd{order:-1;width:22px;height:22px;border-radius:7px;border:2px solid var(--edge);display:grid;place-items:center;font:inherit;font-size:11px;line-height:1;font-weight:700;color:var(--soft)}
-[data-feel=lesson] .rate4 button[aria-pressed=true],[data-feel=lesson] .ans3 button[aria-pressed=true]{background:var(--wash);border-color:var(--accent);box-shadow:0 4px 0 var(--accent);color:var(--accent-d)}
-[data-feel=lesson] .rate4 button[aria-pressed=true] kbd,[data-feel=lesson] .ans3 button[aria-pressed=true] kbd{border-color:var(--accent);color:var(--accent-d)}
+[data-feel=lesson] .rate4 button,[data-feel=lesson] .ans3 button{width:auto;height:54px;border-radius:14px;flex-direction:row;gap:8px;background:var(--paper);border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(40,30,110,.06);transition:transform .12s,box-shadow .12s,border-color .12s,background .12s,color .12s}
+[data-feel=lesson] .rate4 b,[data-feel=lesson] .ans3 span{font-weight:600;font-size:15px}
+[data-feel=lesson] .rate4 button:hover,[data-feel=lesson] .ans3 button:hover{transform:translateY(-1px);border-color:#cfcbe0;box-shadow:0 8px 16px -10px rgba(40,30,110,.4)}
+[data-feel=lesson] .rate4 button:active,[data-feel=lesson] .ans3 button:active{transform:scale(.97);box-shadow:none}
+[data-feel=lesson] .rate4 kbd,[data-feel=lesson] .ans3 kbd{order:2;display:inline;font:inherit;font-size:11px;font-weight:500;color:var(--soft)}
+[data-feel=lesson] .rate4 button[aria-pressed=true],[data-feel=lesson] .ans3 button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);box-shadow:0 8px 16px -10px rgba(94,65,214,.8);color:#fff}
+[data-feel=lesson] .rate4 button[aria-pressed=true] kbd,[data-feel=lesson] .ans3 button[aria-pressed=true] kbd{color:rgba(255,255,255,.75)}
 [data-feel=lesson] .play.notes{justify-content:center;padding-bottom:30px}
 [data-feel=lesson] .npeek{display:none}
 [data-feel=lesson] .ncard{animation-name:stepin}
@@ -188,17 +189,12 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 [data-feel=lesson] .ans3 button{justify-content:center;align-items:center}
 [data-feel=lesson] .ans3 i,[data-feel=lesson] .ans3 .unsure i{width:auto;height:auto;margin:0;background:none;box-shadow:none;transform:none!important}
 [data-feel=lesson] .ans3 button[aria-pressed=true] i{background:none;color:inherit}
-.bar{position:fixed;left:0;right:0;bottom:var(--demo);z-index:30;background:var(--paper);border-top:2px solid var(--line);padding:12px 22px calc(12px + env(safe-area-inset-bottom));transition:background .2s,border-color .2s}
-.bar.on{background:var(--wash);border-color:#dcd4fd}
+.bar{position:fixed;left:0;right:0;bottom:var(--demo);z-index:30;background:var(--paper);border-top:1px solid var(--line);padding:12px 22px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 24px -22px rgba(40,30,110,.35)}
 .bar .in{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:14px}
-.bar .l{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:50px}
-.bar label{color:var(--accent-d);font-weight:700;white-space:nowrap}
-.bar .hintl{font-size:14px;color:var(--mid)}
-.bar .btn{height:50px;min-width:132px;font-weight:700;box-shadow:0 4px 0 var(--accent-d);margin-bottom:4px}
-.bar .btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--accent-d)}
-.bar .btn[disabled]{background:#e3e1ec;color:#a9a5b8;box-shadow:0 4px 0 #d3d0de}
-[data-feel=lesson] .center .btn,[data-feel=lesson] .play.notes .btn{font-weight:700;box-shadow:0 4px 0 var(--accent-d)}
-[data-feel=lesson] .center .btn:active,[data-feel=lesson] .play.notes .btn:active{transform:translateY(4px);box-shadow:0 0 0 var(--accent-d)}
+.bar .l{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:70px}
+.bar label{white-space:nowrap}
+.bar .hintl{font-size:14px;color:var(--mid);align-self:flex-end;height:48px;display:flex;align-items:center}
+.bar .btn{min-width:120px}
 
 /* design 3: neutral. Same flow, the plain way: one video, four buttons, a field, nothing that moves. */
 .segs{display:flex;gap:3px}
@@ -207,7 +203,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .segs i.now{background:#b9a8ff}
 [data-feel=neutral] .top{background:var(--paper);border-bottom:1px solid var(--line)}
 [data-feel=neutral] .undo{box-shadow:none;border:1px solid var(--line)}
-[data-feel=neutral] .play{--vh:clamp(250px,calc(100vh - 322px),600px);--vh:clamp(250px,calc(100dvh - 322px),600px);padding-top:18px}
+[data-feel=neutral] .play{--vh:clamp(250px,calc(100vh - 344px),600px);--vh:clamp(250px,calc(100dvh - 344px),600px);padding-top:18px}
 [data-feel=neutral] .deck{margin-bottom:20px}
 [data-feel=neutral] .peek,[data-feel=neutral] .npeek,[data-feel=neutral] .stamp{display:none}
 [data-feel=neutral] .card{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.08);animation:fadein .2s}
@@ -224,7 +220,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .whyn{margin-top:14px}
 .whyn label{display:block;font-size:14px;line-height:20px;font-weight:600;margin:0 0 8px}
 .whyn.off label{color:var(--soft);font-weight:500}
-[data-feel=neutral] textarea{border-width:1px;border-radius:10px;font-size:14px;line-height:22px;height:44px;padding:10px 12px}
+[data-feel=neutral] textarea{border-width:1px;border-radius:10px;font-size:14px;line-height:22px;height:66px;padding:10px 12px}
 [data-feel=neutral] textarea:disabled{background:#faf9fd}
 [data-feel=neutral] .btn{height:44px;border-radius:10px;padding:0 20px}
 [data-feel=neutral] .btn:active{transform:none}
@@ -279,14 +275,14 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   .ncard h2{font-size:24px;line-height:30px}
   .ans3{gap:22px}
   .toast{top:41px}
-  [data-feel=lesson] .play{--vh:clamp(230px,calc(100vh - 322px),540px);--vh:clamp(230px,calc(100dvh - 322px),540px);padding-bottom:112px}
+  [data-feel=lesson] .play{--vh:clamp(230px,calc(100vh - 352px),540px);--vh:clamp(230px,calc(100dvh - 352px),540px);padding-bottom:140px}
   [data-feel=lesson] .rate4{gap:7px}
   [data-feel=lesson] .rate4 button{height:52px}
   [data-feel=lesson] .rate4 kbd,[data-feel=lesson] .ans3 kbd{display:none}
   [data-feel=lesson] .rate4 b,[data-feel=lesson] .ans3 span{font-size:14px}
   .bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
   .segs{display:none}
-  [data-feel=neutral] .play{--vh:clamp(230px,calc(100vh - 344px),540px);--vh:clamp(230px,calc(100dvh - 344px),540px);padding-top:12px}
+  [data-feel=neutral] .play{--vh:clamp(230px,calc(100vh - 366px),540px);--vh:clamp(230px,calc(100dvh - 366px),540px);padding-top:12px}
   [data-feel=neutral] .fan{grid-template-columns:repeat(5,52px)}
   [data-feel=neutral] .rate4 button{height:48px}
   [data-feel=neutral] textarea{font-size:16px}
@@ -318,7 +314,7 @@ var Q=D.review.order.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
 var NOTES=X.notes,NN=NOTES.length,WORDS=['bad','decent','good','great'],LBL=D.gradeLabel;
 var KEY='cq-review-'+D.brand.id+'-v3';
 var PREF='cq-review-proto-v3',pref={};try{pref=JSON.parse(localStorage.getItem(PREF)||'{}')||{}}catch(e){}
-/* Three designs for the same flow. Cards: a pile, round buttons, the card flies off. Lesson: one bar, chunky keys, a bar at the bottom.
+/* Three designs for the same flow. Cards: a pile, round buttons, the card flies off. Lesson: one bar, four keys in a row, a bar at the bottom.
    Neutral: the plain way, nothing moves. */
 var FEELS=[{id:'cards',name:'Cards'},{id:'lesson',name:'Lesson'},{id:'neutral',name:'Neutral'}];
 var FEEL=qs.get('feel')||pref.feel||'cards';if(!FEELS.some(function(f){return f.id===FEEL}))FEEL='cards';
@@ -379,7 +375,7 @@ function stage(){
    '<div class="vrow"><span id="vt">0:00 / '+mmss(d.dur)+'</span><div class="vtrack" id="vtr"><span><i id="vf"></i></span></div><button class="snd" data-act="mute" id="snd"></button></div></div></div></div>';
 }
 function scale(v){return '<div class="rate4">'+WORDS.map(function(w,k){return '<button type="button" data-act="rate" data-r="'+w+'" aria-pressed="'+(v===w)+'"><b>'+LBL[w]+'</b><kbd>'+(k+1)+'</kbd></button>'}).join('')+'</div>'}
-function field(r){return '<textarea id="note" rows="1" maxlength="400" placeholder="'+esc(C.why.placeholder)+'"'+(r.r?'':' disabled')+'>'+esc(r.note)+'</textarea>'}
+function field(r){return '<textarea id="note" rows="2" maxlength="400" placeholder="'+esc(C.why.placeholder)+'"'+(r.r?'':' disabled')+'>'+esc(r.note)+'</textarea>'}
 function nextBtn(r){return '<button class="btn" id="next" data-act="next"'+(ok(r)?'':' disabled')+'>'+(S.i===N-1?C.rate.last:C.rate.next)+'</button>'}
 /* Cards: the four buttons, then the same spot turns into the question. Lesson: the four keys stay, the bar below asks. */
 function answer(){
@@ -394,7 +390,8 @@ function bar(){
   var r=rec(Q[S.i].id);
   return '<footer class="bar'+(r.r?' on':'')+'" id="bar"><div class="in"><div class="l">'+(r.r?'<label for="note">'+ask(r.r)+'</label>'+field(r):'<span class="hintl">'+C.rate.hint+'</span>')+'</div>'+nextBtn(r)+'</div></footer>';
 }
-function grow(t){if(!t)return;var min=FEEL==='neutral'?44:48;t.style.height='auto';t.style.height=Math.max(min,Math.min(t.scrollHeight+2,98))+'px'}
+/* Two lines tall by default (Julia, Dec 15), a third when the text needs it, then it scrolls inside. */
+function grow(t){if(!t)return;var min=FEEL==='neutral'?66:70;t.style.height='auto';t.style.height=Math.max(min,Math.min(t.scrollHeight+2,92))+'px'}
 /* Redraw only the answer, so the video keeps playing. */
 function reAns(focus){
   var a=document.getElementById('ans');if(!a)return;a.innerHTML=answer();
