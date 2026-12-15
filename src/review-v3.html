@@ -90,14 +90,35 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .playing .pg{opacity:0}
 .vbar{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:46px 14px 9px;background:linear-gradient(transparent,rgba(0,0,0,.66));color:#fff;pointer-events:none}
 .vbar b{display:block;font-size:15px;line-height:20px;font-weight:600}
-/* what the creator received and what it cost, beside the video (under it when the window is narrow) */
-.facts{position:absolute;left:calc(100% + 38px);bottom:14px;width:178px;margin:0;z-index:4;display:grid;gap:14px;text-align:left}
+/* What the creator received and what it cost. Not on the video (Julia, Dec 15), beside it on the right.
+   Three ways to place it, switched with "fee" in the bottom bar: a small card level with the top of the video,
+   two tags on the video's right edge, or plain type with a large $0. Under the video when the window is narrow. */
+.facts{position:absolute;margin:0;z-index:4;text-align:left}
 .facts dt{font-size:11px;line-height:15px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
-.facts dd{margin:2px 0 0;font-size:14px;line-height:20px;font-weight:600;color:var(--ink)}
-[data-feel=lesson] .facts,[data-feel=neutral] .facts{left:calc(100% + 28px)}
-@media (max-width:860px){
+.facts dd{margin:2px 0 0;font-size:15px;line-height:21px;font-weight:600;color:var(--ink)}
+@media (min-width:901px){
+  /* 1. card */
+  [data-fee=card] .facts{left:calc(100% + 42px);top:0;width:206px;background:var(--paper);border-radius:16px;box-shadow:0 24px 44px -32px rgba(40,30,110,.55),0 0 0 1px var(--line);padding:3px 16px}
+  [data-fee=card] .facts div{padding:13px 0 12px}
+  [data-fee=card] .facts div+div{border-top:1px solid var(--line)}
+  [data-feel=lesson][data-fee=card] .facts,[data-feel=neutral][data-fee=card] .facts{left:calc(100% + 28px)}
+  [data-feel=neutral][data-fee=card] .facts{border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+  /* 2. tags on the edge of the video */
+  [data-fee=tags] .facts{left:calc(100% - 20px);top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content}
+  [data-fee=tags] .facts div{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;background:var(--paper);box-shadow:0 12px 24px -14px rgba(40,30,110,.6),0 0 0 1px var(--line);white-space:nowrap}
+  [data-fee=tags] .facts dt{font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mid)}
+  [data-fee=tags] .facts dd{margin:0;font-size:13.5px;line-height:18px}
+  [data-feel=neutral][data-fee=tags] .facts div{box-shadow:0 0 0 1px var(--line),0 2px 6px rgba(0,0,0,.06)}
+  /* 3. plain type, the fee large */
+  [data-fee=big] .facts{left:calc(100% + 46px);top:4px;width:208px;display:grid;gap:22px}
+  [data-fee=big] .facts dd{margin-top:3px;font-size:17px;line-height:23px}
+  [data-fee=big] .facts div:last-child dd{font-size:40px;line-height:44px;letter-spacing:-.03em;margin-top:1px}
+  [data-feel=lesson][data-fee=big] .facts,[data-feel=neutral][data-fee=big] .facts{left:calc(100% + 32px)}
+}
+@media (max-width:900px){
   :root{--fx:30px}
-  .facts,[data-feel=lesson] .facts,[data-feel=neutral] .facts{left:50%;bottom:auto;top:calc(100% + 22px);transform:translateX(-50%);width:auto;display:flex;gap:16px;white-space:nowrap}
+  .demo .grp.fx{display:none}
+  .facts{left:50%;top:calc(100% + 22px);transform:translateX(-50%);width:auto;display:flex;gap:16px;white-space:nowrap}
   [data-feel=lesson] .facts,[data-feel=neutral] .facts{top:calc(100% + 10px)}
   .facts div{display:flex;gap:5px;align-items:baseline}
   .facts dt{font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--mid)}
@@ -152,7 +173,9 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .nk{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;color:var(--accent-d);letter-spacing:.01em}
 .nk span{color:var(--soft);font-weight:500;font-variant-numeric:tabular-nums}
 .ncard h2{font-size:28px;line-height:34px;letter-spacing:-.025em;font-weight:600;margin:14px 0 12px}
-.ncard p{font-size:16px;line-height:24px;color:var(--mid);margin:0}
+.ncard p{font-size:17px;line-height:26px;color:var(--ink);margin:0}
+.ncard .because{font-size:13px;line-height:19px;color:var(--mid);margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}
+.ncard .because b{font-weight:600;color:var(--ink)}
 .ncard.add textarea{height:98px;max-height:none;margin-top:4px}
 .ans3{display:flex;gap:28px;justify-content:center;align-items:flex-start}
 .ans3 button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
@@ -232,6 +255,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 [data-feel=neutral] .ncard{border-radius:14px;box-shadow:0 0 0 1px var(--line);padding:24px 26px 26px;animation:fadein .2s}
 [data-feel=neutral] .ncard h2{font-size:22px;line-height:28px;letter-spacing:-.015em;margin:10px 0 8px}
 [data-feel=neutral] .ncard p{font-size:15px;line-height:22px}
+[data-feel=neutral] .ncard .because{font-size:13px;line-height:19px;margin-top:14px;padding-top:11px}
 [data-feel=neutral] .ans3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
 [data-feel=neutral] .ans3 button{flex-direction:row;justify-content:center;align-items:center;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:14px;gap:8px;transition:background .12s,border-color .12s}
 [data-feel=neutral] .ans3 i{display:none}
@@ -299,8 +323,8 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-feel="cards">
-<div class="demo"><span class="dx">v3</span><span class="grp">feel <span class="pseg" id="pfeel"></span></span><button class="dx" data-act="jump">skip to our notes</button><button class="dx" data-act="reset">start over</button><a class="dx" href="review-v2.html">version 2</a><a class="dx" href="review.html">version 1</a><a class="dx" href="index.html#calibration">team view</a></div>
+<body data-feel="cards" data-fee="card">
+<div class="demo"><span class="dx">v3</span><span class="grp">feel <span class="pseg" id="pfeel"></span></span><span class="grp dx fx">fee <span class="pseg" id="pfee"></span></span><button class="dx" data-act="jump">skip to our notes</button><button class="dx" data-act="reset">start over</button><a class="dx" href="review-v2.html">version 2</a><a class="dx" href="review.html">version 1</a><a class="dx" href="index.html#calibration">team view</a></div>
 <div id="app"></div>
 
 <script>/*{{DATA}}*/
@@ -322,9 +346,12 @@ var PREF='cq-review-proto-v3',pref={};try{pref=JSON.parse(localStorage.getItem(P
    Neutral: the plain way, nothing moves. */
 var FEELS=[{id:'cards',name:'Cards'},{id:'lesson',name:'Lesson'},{id:'neutral',name:'Neutral'}];
 var FEEL=qs.get('feel')||pref.feel||'cards';if(!FEELS.some(function(f){return f.id===FEEL}))FEEL='cards';
-function savePref(){try{localStorage.setItem(PREF,JSON.stringify({feel:FEEL}))}catch(e){}}
-if(qs.get('feel'))savePref();
-document.body.dataset.feel=FEEL;
+/* Where Received and Creator fee sit beside the video. Julia, Dec 15: "can it be a bit nicer/placed differently?" */
+var FEES=[{id:'card',name:'Card'},{id:'tags',name:'Tags'},{id:'big',name:'Big $0'}];
+var FEE=qs.get('fee')||pref.fee||'card';if(!FEES.some(function(f){return f.id===FEE}))FEE='card';
+function savePref(){try{localStorage.setItem(PREF,JSON.stringify({feel:FEEL,fee:FEE}))}catch(e){}}
+if(qs.get('feel')||qs.get('fee'))savePref();
+document.body.dataset.feel=FEEL;document.body.dataset.fee=FEE;
 var FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
 var S=load(),editing=false,ghost=null,nghost=null;
 
@@ -435,7 +462,8 @@ function bridge(){
   if(rated.length){h+='<div class="fan">';rated.forEach(function(d){h+='<figure><i style="background-image:url('+P[d.id]+')"></i><figcaption>'+LBL[S.ratings[d.id].r]+'</figcaption></figure>'});h+='</div>'}
   return h+'<h1>'+fill(C.bridge.h1,m)+'</h1><p class="lede">'+fill(C.bridge.lede,m)+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button><button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
 }
-function noteInner(n){return '<span class="nk">'+C.notes.label+'</span><h2>'+esc(n.title)+'</h2><p>'+esc(whyOf(n))+'</p>'}
+/* The card reads like a row of the creator brief: a short title, one line of detail. The reason for the brand is the small print. */
+function noteInner(n){return '<span class="nk">'+C.notes.label+'</span><h2>'+esc(n.title)+'</h2><p class="brief">'+esc(n.brief)+'</p><p class="because"><b>'+C.notes.why+':</b> '+esc(whyOf(n))+'</p>'}
 function notesScreen(){
   var k=Math.min(S.ni,NN),h='<main class="play notes"><div class="ndeck">';
   if(k<NN){if(NN-k>=2)h+='<div class="npeek p2"></div>';h+='<div class="npeek p1"></div>'}
@@ -547,6 +575,13 @@ feelBar();
 pf.addEventListener('click',function(e){var b=e.target.closest('[data-feel]');if(!b)return;FEEL=b.dataset.feel;savePref();document.body.dataset.feel=FEEL;
   try{qs.set('feel',FEEL);history.replaceState(null,'','?'+qs.toString()+location.hash)}catch(err){}
   feelBar();editing=false;render()});
+/* the fee placement is only styling, so switching it never restarts the video */
+var pfe=document.getElementById('pfee');
+function feeBar(){pfe.innerHTML=FEES.map(function(f){return '<button type="button" data-fee="'+f.id+'" aria-pressed="'+(f.id===FEE)+'">'+f.name+'</button>'}).join('')}
+feeBar();
+pfe.addEventListener('click',function(e){var b=e.target.closest('[data-fee]');if(!b)return;FEE=b.dataset.fee;savePref();document.body.dataset.fee=FEE;
+  try{qs.set('fee',FEE);history.replaceState(null,'','?'+qs.toString()+location.hash)}catch(err){}
+  feeBar()});
 render();
 })();
 </script>

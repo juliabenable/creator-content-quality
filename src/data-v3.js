@@ -3,7 +3,10 @@
    copy:  every line the brand reads in version 3, in one place. Copywriter pass applied Dec 15 (contractions, "Creator fee", no "this week").
           Locked: "Rate this video" (Julia), the four words, and Tony's two questions.
    notes: what PMD sees after the 10 videos, one card at a time, with Disagree / Not sure / Agree.
-          Only title and why reach the brand. status, who and said are for the hub.
+          title + brief are the line as a creator would read it in the brief (Julia, Dec 15: "make the cards of
+          recommendation like what we would say to the creator briefs"). The app's own brief rows are a short
+          title and one line of detail, so these are too. why is the small print for the brand.
+          status, who and said are for the hub.
    later: raised on the call, not agreed as a brief line. The hub lists them. The brand does not see them.
    Quotes are from the recording's transcript, so the wording is speech, not writing. */
 window.CQ3 = {
@@ -19,11 +22,11 @@ window.CQ3 = {
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
     bridge: {
       h1: 'That\'s all {n}. Thank you.',
-      lede: 'We\'ll go through everything you wrote. Before you go, our team has {k} notes for your next brief. Tell us if you agree.',
+      lede: 'We\'ll go through everything you wrote. Before you go, here are {k} lines we\'d add to your next creator brief. Tell us if you agree.',
       cta: 'See our notes',
       back: 'Back to the videos'
     },
-    notes: { label: 'For your next brief', no: 'Disagree', unsure: 'Not sure', agree: 'Agree' },
+    notes: { label: 'For your next creator brief', why: 'Why', no: 'Disagree', unsure: 'Not sure', agree: 'Agree' },
     add: { label: 'One last thing', h1: 'Anything you\'d add?', placeholder: 'Something every creator should know next time', cta: 'Send to Benable' },
     sent: {
       h1: 'Sent. Thank you.',
@@ -33,23 +36,27 @@ window.CQ3 = {
   },
   notes: [
     { id: 'light', title: 'Film in natural light',
-      why: 'Daylight on the face made the biggest difference in the videos we watched. If there\'s none, a ring light helps.',
+      brief: 'Face a window so the light is on your face, not behind you. No daylight? Use a ring light.',
+      why: 'Daylight on the face made the biggest difference in the videos we watched.',
       status: 'agreed', who: 'Julia and Katie, Dec 15',
       said: [
         ['Julia, 3:14 PM', 'first would be like film in natural light.'],
         ['Katie, 3:05 PM', 'maybe the thing is natural light.'],
-        ['Katie, 2:39 PM', 'if you\'re in a bathroom or like you\'re, or somewhere where your lighting isn\'t good, like add a ring light']
+        ['Katie, 2:39 PM', 'if you\'re in a bathroom or like you\'re, or somewhere where your lighting isn\'t good, like add a ring light'],
+        ['Katie, 2:58 PM', 'she needs to like flip it and be in front of the window, not have the window behind her.']
       ] },
-    { id: 'standout', title: 'Stand out from the background',
-      why: 'In a few videos the creator blends into a dark or busy room. A tidy background that isn\'t darker than the face keeps the eye on the creator and the product.',
+    { id: 'standout', title: 'Stand out from your background',
+      brief: 'Keep what\'s behind you tidy and well lit, so the focus stays on you and the product.',
+      why: 'In a few videos the creator gets lost in a dark or busy room.',
       status: 'agreed', who: 'Julia and Katie, Dec 15',
       said: [
         ['Julia, 3:14 PM', 'make sure that the background isn\'t too dark compared to your face, but make sure your face does detach nicely.'],
         ['Katie, 2:51 PM', 'have like a clear background, make sure your background\'s not too dark.']
       ] },
     { id: 'room', title: 'Skip the bathroom and dark rooms when you can',
-      why: '{bath} of the {n} you watched were filmed in a bathroom. Most bathrooms have no daylight, and several videos looked filmed at night.',
-      whyAlt: 'Most bathrooms have no daylight, and several videos looked filmed at night.',
+      brief: 'Film in the brightest room you have, during the day if possible. If the bathroom is the only option, add a ring light.',
+      why: '{bath} of the {n} you watched were filmed in a bathroom, and several looked filmed at night.',
+      whyAlt: 'Several videos were filmed in a bathroom or looked filmed at night.',
       status: 'agreed', who: 'Julia and Katie, Dec 15. Tony on Dec 11: "Probably a good idea."',
       said: [
         ['Julia, 3:14 PM', 'as much as possible avoid, uh, filming in your bathrooms.'],
@@ -57,10 +64,12 @@ window.CQ3 = {
         ['Katie, 2:38 PM', 'I have some bathroom videos that are great, right?']
       ] },
     { id: 'length', title: 'Keep it under 60 seconds',
+      brief: 'Around 30 seconds is ideal.',
       why: 'The videos our team rated Good or Great run 23 to 56 seconds.',
       status: 'agreed', who: 'Tony, Dec 11. Not discussed again on Dec 15.',
       said: [
-        ['Tony, Dec 11, 5:45 PM', 'limit videos to a minute to avoid longer length videos']
+        ['Tony, Dec 11, 5:45 PM', 'limit videos to a minute to avoid longer length videos'],
+        ['Tony, Dec 11, 5:29 PM', 'it\'s 30 seconds. It\'s made for UGC. It\'s fast cuts. Like, that\'s what we should go for.']
       ] }
   ],
   later: [
