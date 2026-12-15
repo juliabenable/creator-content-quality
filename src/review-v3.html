@@ -11,7 +11,7 @@
 /* Version 3, after the Dec 15 2026 call. Tony: the video in the middle, the rating below, fun, nothing else on screen.
    No reason chips: a few words. Our notes wait until the 10 are done.
    Three designs in the bottom bar: Cards and Lesson (the fun ones) and Neutral (Julia, Dec 15: "also make a version with a more neutral design"). */
-:root{--ink:#1c1c1c;--mid:#717171;--soft:#9a9aa3;--line:#e6e5ec;--edge:#dcd9e8;--bg:#f6f5fa;--paper:#fff;--accent:#7a5cfa;--accent-d:#5e41d6;--wash:#f1eefe;--ok:#167245;--okbg:#ebf7ef;--demo:30px}
+:root{--ink:#1c1c1c;--mid:#717171;--soft:#9a9aa3;--line:#e6e5ec;--edge:#dcd9e8;--bg:#f6f5fa;--paper:#fff;--accent:#7a5cfa;--accent-d:#5e41d6;--wash:#f1eefe;--ok:#167245;--okbg:#ebf7ef;--demo:36px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:14px;line-height:20px;overflow-x:hidden}
@@ -248,7 +248,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .toast.bye{opacity:0}
 @keyframes toastin{from{transform:translate(-50%,-14px);opacity:0}}
 
-.demo{position:fixed;left:0;right:0;bottom:0;z-index:60;min-height:var(--demo);background:#17151f;color:#cfcbe0;font-size:11px;padding:5px 14px;display:flex;gap:6px 13px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:ui-monospace,Menlo,monospace}
+.demo{position:fixed;left:0;right:0;bottom:0;z-index:60;height:var(--demo);background:#17151f;color:#cfcbe0;font-size:11px;padding:0 14px;display:flex;gap:13px;align-items:center;justify-content:center;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-family:ui-monospace,Menlo,monospace}
 .demo a,.demo button{color:#fff;text-decoration:underline;font:inherit}
 .demo .grp{display:flex;gap:8px;align-items:center;white-space:nowrap}
 .pseg{display:inline-flex;gap:2px;background:#2a2735;border-radius:7px;padding:2px}
