@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>PMD Beauty video review, version 3 · Benable</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Version 3, after the Dec 15 2026 call. Tony: the video in the middle, the rating below, fun, nothing else on screen.
    No reason chips: a few words. Our notes wait until the 10 are done.
@@ -101,23 +101,16 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .snd{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);flex:none}
 .verr{position:absolute;left:12px;right:12px;top:12px;z-index:4;background:rgba(0,0,0,.6);color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;line-height:17px;backdrop-filter:blur(6px)}
 .verr a{color:#fff;font-weight:600}
-.stamp{position:absolute;top:20px;z-index:5;padding:4px 12px;border:3px solid #fff;border-radius:10px;color:#fff;font-weight:800;font-size:22px;line-height:28px;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.3);pointer-events:none;animation:stamp .3s cubic-bezier(.2,1.5,.4,1)}
-.stamp.up{left:16px;transform:rotate(-11deg)}
-.stamp.down{right:16px;transform:rotate(11deg)}
-.stamp.s-great{background:var(--accent)}
-.ghost .stamp{animation:none}
-@keyframes stamp{from{transform:scale(1.8);opacity:0}}
-.stills .stamp{top:78px}
 
 /* the rating, below */
 .ans{width:100%;max-width:440px;min-height:114px;display:flex;flex-direction:column;align-items:center;flex:none}
 .q{font-size:17px;line-height:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 14px;text-align:center}
-.rate4{display:flex;gap:14px;justify-content:center}
-.rate4 button{width:76px;height:76px;border-radius:50%;background:var(--paper);box-shadow:0 8px 18px -10px rgba(40,30,110,.45),0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .16s cubic-bezier(.2,.9,.3,1.5),box-shadow .14s,background .14s,color .14s}
-.rate4 b{font-weight:600;font-size:14px;line-height:18px}
+.rate4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.rate4 button{height:60px;border-radius:16px;background:var(--paper);box-shadow:0 8px 18px -12px rgba(40,30,110,.45),0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .16s cubic-bezier(.2,.9,.3,1.5),box-shadow .14s,background .14s,color .14s}
+.rate4 b{font-weight:600;font-size:15px;line-height:19px}
 .rate4 kbd{font:inherit;font-size:10.5px;line-height:13px;font-weight:500;color:var(--soft)}
-.rate4 button:hover{transform:translateY(-3px) scale(1.05)}
-.rate4 button:active{transform:scale(.92)}
+.rate4 button:hover{transform:translateY(-2px)}
+.rate4 button:active{transform:scale(.96)}
 .rate4 button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 10px 20px -10px rgba(94,65,214,.85)}
 .rate4 button[aria-pressed=true] kbd{color:rgba(255,255,255,.75)}
 .why{width:100%;animation:rise .24s cubic-bezier(.2,.8,.2,1)}
@@ -167,7 +160,6 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 [data-feel=lesson] .play{--vh:clamp(250px,calc(100vh - 334px),620px);--vh:clamp(250px,calc(100dvh - 334px),620px);padding-bottom:118px;padding-top:6px}
 [data-feel=lesson] .deck{margin-bottom:18px}
 [data-feel=lesson] .peek{display:none}
-[data-feel=lesson] .stamp{display:none}
 [data-feel=lesson] .card{animation-name:stepin}
 [data-feel=lesson] .ghost,[data-feel=lesson] .nghost{animation-name:stepout}
 @keyframes stepin{from{transform:translateX(46px);opacity:0}to{transform:none;opacity:1}}
@@ -205,7 +197,7 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 [data-feel=neutral] .undo{box-shadow:none;border:1px solid var(--line)}
 [data-feel=neutral] .play{--vh:clamp(250px,calc(100vh - 344px),600px);--vh:clamp(250px,calc(100dvh - 344px),600px);padding-top:18px}
 [data-feel=neutral] .deck{margin-bottom:20px}
-[data-feel=neutral] .peek,[data-feel=neutral] .npeek,[data-feel=neutral] .stamp{display:none}
+[data-feel=neutral] .peek,[data-feel=neutral] .npeek{display:none}
 [data-feel=neutral] .card{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 0 0 1px rgba(0,0,0,.08);animation:fadein .2s}
 [data-feel=neutral] .ghost,[data-feel=neutral] .nghost{border-radius:14px;animation:fadeout .2s forwards}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
@@ -262,9 +254,11 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   .mid{padding-right:0}
   .play{padding:6px 14px 18px;--vh:clamp(250px,calc(100vh - 264px),560px);--vh:clamp(250px,calc(100dvh - 264px),560px)}
   .deck{margin-bottom:24px}
-  .rate4{gap:10px}
-  .rate4 button{width:72px;height:72px}
+  .rate4{gap:8px}
+  .rate4 button{height:54px}
   .rate4 kbd{display:none}
+  .whyq{gap:8px}
+  .whyq label{font-size:15px;line-height:20px}
   textarea{font-size:16px}
   h1{font-size:26px;line-height:32px}
   .lede{font-size:16px;line-height:24px}
@@ -314,7 +308,7 @@ var Q=D.review.order.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
 var NOTES=X.notes,NN=NOTES.length,WORDS=['bad','decent','good','great'],LBL=D.gradeLabel;
 var KEY='cq-review-'+D.brand.id+'-v3';
 var PREF='cq-review-proto-v3',pref={};try{pref=JSON.parse(localStorage.getItem(PREF)||'{}')||{}}catch(e){}
-/* Three designs for the same flow. Cards: a pile, round buttons, the card flies off. Lesson: one bar, four keys in a row, a bar at the bottom.
+/* Three designs for the same flow. Cards: a pile, the card flies off, the rating row turns into the question. Lesson: one bar, four keys in a row, a bar at the bottom.
    Neutral: the plain way, nothing moves. */
 var FEELS=[{id:'cards',name:'Cards'},{id:'lesson',name:'Lesson'},{id:'neutral',name:'Neutral'}];
 var FEEL=qs.get('feel')||pref.feel||'cards';if(!FEELS.some(function(f){return f.id===FEEL}))FEEL='cards';
@@ -363,13 +357,11 @@ function top(){
   return h+'<span class="sp"></span>'+back+'<div class="prog"><div class="dots">'+dots+'</div><span>'+label+'</span></div></header>';
 }
 
-function stampHtml(r){return r?'<span class="stamp '+(r==='good'||r==='great'?'up':'down')+' s-'+r+'">'+LBL[r]+'</span>':''}
 function stage(){
-  var d=Q[S.i],n1=Q[S.i+1],n2=Q[S.i+2],r=rec(d.id);
+  var d=Q[S.i],n1=Q[S.i+1],n2=Q[S.i+2];
   return '<div class="deck">'+(n2?'<div class="peek p2" style="background-image:url('+P[n2.id]+')"></div>':'')+(n1?'<div class="peek p1" style="background-image:url('+P[n1.id]+')"></div>':'')+
-   (ghost?'<div class="ghost" data-r="'+ghost.r+'" style="background-image:url('+ghost.url+')">'+stampHtml(ghost.r)+'</div>':'')+
+   (ghost?'<div class="ghost" data-r="'+ghost.r+'" style="background-image:url('+ghost.url+')"></div>':'')+
    '<div class="card" id="card"><video id="v" playsinline loop preload="metadata" poster="'+P[d.id]+'" src="'+D.S3+d.path+'"></video><div class="hit" data-act="play"></div><div class="pg">'+ICON.play+'</div>'+
-   '<span id="stamp">'+stampHtml(r.r)+'</span>'+
    '<div class="verr" id="verr" hidden>This browser cannot play this video, so here are 5 moments from it. <a href="'+D.S3+d.path+'" target="_blank" rel="noopener">Open the video</a></div>'+
    '<div class="vbar"><b>'+esc(d.name)+'</b><small><span>'+C.rate.sent+': '+esc(d.product)+'</span><em>'+C.rate.paid+': $0</em></small>'+
    '<div class="vrow"><span id="vt">0:00 / '+mmss(d.dur)+'</span><div class="vtrack" id="vtr"><span><i id="vf"></i></span></div><button class="snd" data-act="mute" id="snd"></button></div></div></div></div>';
@@ -396,7 +388,6 @@ function grow(t){if(!t)return;var min=FEEL==='neutral'?66:70;t.style.height='aut
 function reAns(focus){
   var a=document.getElementById('ans');if(!a)return;a.innerHTML=answer();
   var b=document.getElementById('bar');if(b)b.outerHTML=bar();
-  var st=document.getElementById('stamp');if(st)st.innerHTML=stampHtml(rec(Q[S.i].id).r);
   var t=document.getElementById('note');if(t){grow(t);if(focus&&FINE){t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length)}}
 }
 
