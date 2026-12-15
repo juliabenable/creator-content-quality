@@ -25,14 +25,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .who{color:var(--mid);font-size:13px;padding-left:14px;border-left:1px solid var(--line);white-space:nowrap}
 .sp{flex:1}
 .prog{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--mid);white-space:nowrap;font-variant-numeric:tabular-nums}
-.dots{display:flex;gap:5px}
-.dots i{width:9px;height:9px;border-radius:50%;background:#dedbea;display:block}
-.dots i.on{background:var(--accent)}
-.dots i.now{background:var(--paper);box-shadow:inset 0 0 0 2.5px var(--accent)}
+/* the stepper: one segment per video, done ones filled, the current one lighter */
+.segs{display:flex;gap:3px}
+.segs i{width:20px;height:4px;border-radius:2px;background:#e3e1ec;display:block;transition:background .25s}
+.segs i.on{background:var(--accent)}
+.segs i.now{background:#b9a8ff}
 .undo{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mid);background:var(--paper);box-shadow:0 0 0 1px var(--line);flex:none}
 .undo:hover{color:var(--ink)}
-.pbar{flex:1;max-width:560px;height:8px;border-radius:4px;background:#e3e1ec;position:relative;overflow:hidden}
-.pbar i{position:absolute;left:0;top:0;bottom:0;min-width:8px;border-radius:4px;background:var(--accent);transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .cnt{font-size:13px;font-weight:600;color:var(--mid);white-space:nowrap;font-variant-numeric:tabular-nums}
 .mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;padding-right:150px}
 
@@ -165,10 +164,12 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .ans3 button:active i{transform:scale(.92)}
 .ans3 button[aria-pressed=true] i{background:var(--ink);color:#fff}
 
-/* design 2: lesson. One progress bar, four keys in a row, a bar at the bottom that carries the question.
+/* design 2: lesson. The stepper across the top, four keys in a row, a bar at the bottom that carries the question.
    Toned down on Dec 15 (Julia: "dial the lesson one back from that very lesson design but keep the rest"):
-   the keys are flat, the bar is thin, the bottom bar is plain white. The structure is unchanged. */
+   the keys are flat and the bottom bar is plain white. The structure is unchanged. */
 [data-feel=lesson] .play{--vh:clamp(250px,calc(100vh - 334px - var(--fx)),620px);--vh:clamp(250px,calc(100dvh - 334px - var(--fx)),620px);padding-bottom:118px;padding-top:6px}
+[data-feel=lesson] .segs{flex:1;max-width:560px;gap:5px}
+[data-feel=lesson] .segs i{flex:1;width:auto;height:6px;border-radius:3px}
 [data-feel=lesson] .deck{margin-bottom:calc(18px + var(--fx))}
 [data-feel=lesson] .peek{display:none}
 [data-feel=lesson] .card{animation-name:stepin}
@@ -200,10 +201,6 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .bar .btn{min-width:120px}
 
 /* design 3: neutral. Same flow, the plain way: one video, four buttons, a field, nothing that moves. */
-.segs{display:flex;gap:3px}
-.segs i{width:20px;height:4px;border-radius:2px;background:#e3e1ec;display:block}
-.segs i.on{background:var(--accent)}
-.segs i.now{background:#b9a8ff}
 [data-feel=neutral] .top{background:var(--paper);border-bottom:1px solid var(--line)}
 [data-feel=neutral] .undo{box-shadow:none;border:1px solid var(--line)}
 [data-feel=neutral] .play{--vh:clamp(250px,calc(100vh - 344px - var(--fx)),600px);--vh:clamp(250px,calc(100dvh - 344px - var(--fx)),600px);padding-top:18px}
@@ -286,7 +283,9 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
   [data-feel=lesson] .rate4 kbd,[data-feel=lesson] .ans3 kbd{display:none}
   [data-feel=lesson] .rate4 b,[data-feel=lesson] .ans3 span{font-size:14px}
   .bar{padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  .segs{display:none}
+  .segs{gap:2px}
+  .segs i{width:11px}
+  [data-feel=lesson] .segs{gap:3px}
   [data-feel=neutral] .play{--vh:clamp(230px,calc(100vh - 366px - var(--fx)),540px);--vh:clamp(230px,calc(100dvh - 366px - var(--fx)),540px);padding-top:12px}
   [data-feel=neutral] .fan{grid-template-columns:repeat(5,52px)}
   [data-feel=neutral] .rate4 button{height:48px}
@@ -509,7 +508,7 @@ var Q=D.review.order.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
 var NOTES=X.notes,NN=NOTES.length,WORDS=['bad','decent','good','great'],LBL=D.gradeLabel;
 var KEY='cq-review-'+D.brand.id+'-v3';
 var PREF='cq-review-proto-v3',pref={};try{pref=JSON.parse(localStorage.getItem(PREF)||'{}')||{}}catch(e){}
-/* Three designs for the same flow. Cards: a pile, the card flies off, the rating row turns into the question. Lesson: one bar, four keys in a row, a bar at the bottom.
+/* Three designs for the same flow. Cards: a pile, the card flies off, the rating row turns into the question. Lesson: the stepper across the top, four keys in a row, a bar at the bottom.
    Neutral: the plain way, nothing moves. */
 var FEELS=[{id:'cards',name:'Cards'},{id:'lesson',name:'Lesson'},{id:'neutral',name:'Neutral'}];
 var FEEL=qs.get('feel')||pref.feel||'cards';if(!FEELS.some(function(f){return f.id===FEEL}))FEEL='cards';
@@ -549,13 +548,12 @@ function top(){
   var total=onRate?N:NN,at=onRate?S.i:Math.min(S.ni,NN),done=onRate?doneCount():at;
   var label=onRate?(at+1)+' of '+total:(at<NN?'Our notes, '+(at+1)+' of '+total:'Last one');
   var back=(onRate?S.i>0:S.ni>0)?'<button class="undo" data-act="back" aria-label="Go back one" title="Go back one">'+ICON.undo+'</button>':'';
-  if(FEEL==='lesson'){
-    var pct=Math.round(100*(onRate?done:at)/total);
-    return h+'<div class="mid">'+back+'<div class="pbar" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(onRate?done:at)+'"><i style="width:'+pct+'%"></i></div><span class="cnt">'+label+'</span></div></header>';
-  }
-  var dots='';for(var k=0;k<total;k++){var on=onRate?(S.ratings[Q[k].id]&&S.ratings[Q[k].id].done):k<at;dots+='<i class="'+(k===at?'now':on?'on':'')+'"></i>'}
-  if(FEEL==='neutral')return h+'<span class="sp"></span>'+back+'<div class="prog"><span>'+label+'</span><div class="segs">'+dots+'</div></div></header>';
-  return h+'<span class="sp"></span>'+back+'<div class="prog"><div class="dots">'+dots+'</div><span>'+label+'</span></div></header>';
+  /* One stepper for all three designs (Julia, Dec 15: "use that stepper"). It was Neutral's. */
+  var segs='';for(var k=0;k<total;k++){var on=onRate?(S.ratings[Q[k].id]&&S.ratings[Q[k].id].done):k<at;segs+='<i class="'+(k===at?'now':on?'on':'')+'"></i>'}
+  var steps='<div class="segs" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+(onRate?done:at)+'">'+segs+'</div>';
+  if(FEEL==='lesson')return h+'<div class="mid">'+back+steps+'<span class="cnt">'+label+'</span></div></header>';
+  if(FEEL==='neutral')return h+'<span class="sp"></span>'+back+'<div class="prog"><span>'+label+'</span>'+steps+'</div></header>';
+  return h+'<span class="sp"></span>'+back+'<div class="prog">'+steps+'<span>'+label+'</span></div></header>';
 }
 
 function stage(){
