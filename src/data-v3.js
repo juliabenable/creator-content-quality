@@ -32,7 +32,7 @@ window.CQ3 = {
       fine: 'About {mins} minutes.',
       fine2: 'Your answers go to our team, not to the creators.'
     },
-    rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', half: 'Halfway. {left} to go.' },
+    rate: { q: 'Rate this video', sent: 'You sent', paid: 'You paid' /* Tony's words, Dec 16, replacing "Received" and "Creator fee" */, next: 'Next', last: 'Next', change: 'Change', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
     bridge: {
       h1: 'One more step: our suggestions for your next brief',   /* Julia's wording, Dec 16 */

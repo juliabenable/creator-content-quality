@@ -17,7 +17,13 @@ html,body{margin:0;height:100%}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:14px;line-height:20px;overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-#app{min-height:calc(100vh - var(--demo));min-height:calc(100dvh - var(--demo));display:flex;flex-direction:column;overflow:hidden}
+/* Phones: no double-tap zoom on controls, and the small ones get a finger-sized tap area (the area grows, the look does not). */
+button,a{touch-action:manipulation}
+.undo,.picked,.snd,.link,.verr a{position:relative}
+.undo::after,.picked::after,.snd::after{content:"";position:absolute;inset:-8px}
+.verr a::after{content:"";position:absolute;inset:-13px -8px}
+.link::after{content:"";position:absolute;inset:-12px -10px}
+#app{min-height:calc(100vh - var(--demo));min-height:calc(100dvh - var(--demo));display:flex;flex-direction:column;overflow:hidden;padding-bottom:env(safe-area-inset-bottom)}
 
 /* header */
 .top{height:54px;flex:none;display:flex;align-items:center;gap:14px;padding:0 22px}
@@ -58,8 +64,12 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 h1 .s,.lede .s{display:inline-block;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
 .btn:hover{background:var(--accent-d)}
-.btn:active{transform:scale(.97)}
-.btn[disabled]{background:#d9d6e6;cursor:default;transform:none}
+/* Buttons do not move when you hover or press them (Tony, Dec 16: "add a shadow or something", "without them bouncing up and down").
+   They answer with their shadow and their colour. Hover styles only where there is a real pointer, so nothing sticks after a tap on a phone. */
+.btn{box-shadow:0 8px 16px -10px rgba(40,30,110,.5)}
+.btn:active{background:var(--accent-d);box-shadow:0 2px 5px -3px rgba(40,30,110,.5)}
+.btn[disabled]{background:#d9d6e6;cursor:default;box-shadow:none}
+@media (hover:hover){.btn:not([disabled]):hover{box-shadow:0 14px 24px -12px rgba(40,30,110,.6)}}
 .btn.wide{min-width:220px}
 .link{font-size:13px;font-weight:500;color:var(--mid);text-decoration:underline;text-underline-offset:3px;margin-top:18px}
 .link:hover{color:var(--ink)}
@@ -119,6 +129,9 @@ h1 .s,.lede .s{display:inline-block;text-wrap:balance}
   .facts dt::after{content:":"}
   .facts dd{margin:0;font-size:12.5px;line-height:18px}
 }
+/* the $0 stands out (Tony, Dec 16): dark green and underlined */
+.facts .zero{color:var(--ok);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+@media (min-width:901px){.facts .zero{font-size:18px;line-height:22px}}
 .vrow{display:flex;align-items:center;gap:10px;margin-top:5px;min-height:26px;font-size:11.5px;font-variant-numeric:tabular-nums;pointer-events:auto}
 .vtrack{flex:1;height:18px;display:flex;align-items:center;cursor:pointer}
 .vtrack span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;display:block}
@@ -134,8 +147,8 @@ h1 .s,.lede .s{display:inline-block;text-wrap:balance}
 .rate4 button{height:60px;border-radius:16px;background:var(--paper);box-shadow:0 8px 18px -12px rgba(40,30,110,.45),0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .16s cubic-bezier(.2,.9,.3,1.5),box-shadow .14s,background .14s,color .14s}
 .rate4 b{font-weight:600;font-size:15px;line-height:19px}
 .rate4 kbd{font:inherit;font-size:10.5px;line-height:13px;font-weight:500;color:var(--soft)}
-.rate4 button:hover{transform:translateY(-2px)}
-.rate4 button:active{transform:scale(.96)}
+@media (hover:hover){.rate4 button:hover{box-shadow:0 14px 24px -12px rgba(40,30,110,.55),0 0 0 1px var(--edge)}}
+.rate4 button:active{background:var(--wash);box-shadow:0 2px 6px -4px rgba(40,30,110,.5),0 0 0 1px var(--edge)}
 .rate4 button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 10px 20px -10px rgba(94,65,214,.85)}
 .rate4 button[aria-pressed=true] kbd{color:rgba(255,255,255,.75)}
 .why{width:100%;animation:rise .24s cubic-bezier(.2,.8,.2,1)}
@@ -180,8 +193,9 @@ textarea:focus{border-color:var(--ink);outline:0}
 .ans3 .unsure i{width:56px;height:56px;margin-top:6px}
 .ans3 kbd{display:none}
 .ans3 .no i{color:#b42318}.ans3 .unsure i{color:#8a6a12}.ans3 .agree i{color:var(--ok)}
-.ans3 button:hover i{transform:translateY(-3px) scale(1.06)}
-.ans3 button:active i{transform:scale(.92)}
+.ans3 i{transition:box-shadow .14s,background .14s,color .14s}
+@media (hover:hover){.ans3 button:hover i{box-shadow:0 14px 24px -10px rgba(40,30,110,.55),0 0 0 1px var(--edge)}}
+.ans3 button:active i{background:var(--wash);box-shadow:0 2px 6px -4px rgba(40,30,110,.5),0 0 0 1px var(--edge)}
 .ans3 button[aria-pressed=true] i{background:var(--ink);color:#fff}
 
 
@@ -200,7 +214,8 @@ textarea:focus{border-color:var(--ink);outline:0}
   #app{min-height:calc(100vh - 40px);min-height:calc(100dvh - 40px)}
   .top{padding:0 14px;gap:10px;height:48px}
   .who{display:none}
-  .play{padding:6px 14px 18px;--vh:clamp(250px,calc(100vh - 264px - var(--fx)),560px);--vh:clamp(250px,calc(100dvh - 264px - var(--fx)),560px)}
+  /* the video never gets smaller than 320px tall: on a short phone the page scrolls a little instead */
+  .play{padding:6px 14px 18px;--vh:clamp(320px,calc(100vh - 264px - var(--fx)),560px);--vh:clamp(320px,calc(100dvh - 264px - var(--fx)),560px)}
   .deck{margin-bottom:calc(24px + var(--fx))}
   .rate4{gap:8px}
   .rate4 button{height:54px}
@@ -216,9 +231,19 @@ textarea:focus{border-color:var(--ink);outline:0}
   .ncard{padding:24px 22px 26px}
   .ncard h2{font-size:24px;line-height:30px}
   .ans3{gap:22px}
-  .toast{top:41px}
+  .toast{top:96px}
   .segs{gap:2px}
   .segs i{width:11px}
+}
+/* the share link: no prototype bar, and the page takes the whole screen */
+.share{--demo:0px}
+.share .demo{display:none}
+.share #app{min-height:100vh;min-height:100dvh}
+/* without the bar the video can use the room it took */
+.share .play{--vh:clamp(270px,calc(100vh - 240px - var(--fx)),640px);--vh:clamp(270px,calc(100dvh - 240px - var(--fx)),640px)}
+@media (max-width:740px){
+  .share .play{--vh:clamp(320px,calc(100vh - 224px - var(--fx)),560px);--vh:clamp(320px,calc(100dvh - 224px - var(--fx)),560px)}
+  .share .toast{top:56px}
 }
 @media (max-height:780px){.pile{--pw:108px;margin-bottom:26px}.center{padding-bottom:36px}}
 @media (max-height:680px){.pile{--pw:84px;margin-bottom:20px}.center{padding-top:8px;padding-bottom:24px}}
@@ -241,6 +266,8 @@ textarea:focus{border-color:var(--ink);outline:0}
 var D=window.CQ,X=window.CQ3,C=X.copy,P=window.IMG_P,L=window.IMG_L||{},slideTimer=null,app=document.getElementById('app');
 var byId={};D.drafts.concat(X.drafts||[]).forEach(function(d){byId[d.id]=d});
 var qs=new URLSearchParams(location.search);
+/* review-v3.html?share is the link to hand to someone outside the team: the same page without the grey prototype bar. */
+if(qs.has('share'))document.documentElement.classList.add('share');
 /* The ten and their order are the Dashboard bot's pick (Julia, Dec 15: "here is the suggestion from dashboard"). They live in data-v3.js.
    Version 3 is exactly the ten. The eleventh video the earlier versions offered afterwards is gone. */
 var ORDER=X.order||D.review.order;
@@ -249,6 +276,8 @@ var Q=ORDER.slice(0,MIN).map(function(id){return byId[id]}),N=Q.length;
 var NOTES=X.notes,NN=NOTES.length,WORDS=['bad','decent','good','great'],LBL=D.gradeLabel;
 var KEY='cq-review-'+D.brand.id+'-v3';
 var FINE=!!(window.matchMedia&&matchMedia('(pointer:fine)').matches);
+/* Reduce Motion is on: no card flies off, the next one is simply there. */
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 var S=load(),editing=false,ghost=null,nghost=null;
 /* Opening the link always lands on the first screen (Julia, Dec 15: "it should land on the landing page when clicked").
    A reload, or coming back with the browser's Back button, stays where you were, so a refresh in the middle loses nothing.
@@ -294,12 +323,12 @@ function stage(){
   var d=Q[S.i],n1=Q[S.i+1],n2=Q[S.i+2];
   return '<div class="deck">'+(n2?'<div class="peek p2" style="background-image:url('+P[n2.id]+')"></div>':'')+(n1?'<div class="peek p1" style="background-image:url('+P[n1.id]+')"></div>':'')+
    (ghost?'<div class="ghost" data-r="'+ghost.r+'" style="background-image:url('+ghost.url+')"></div>':'')+
-   '<div class="card" id="card"><video id="v" playsinline loop preload="metadata"'+(/screen recording/i.test(d.file||'')?' style="object-fit:contain"':'')+' poster="'+P[d.id]+'" src="'+D.S3+d.path+'"></video><div class="hit" data-act="play"></div><div class="pg">'+ICON.play+'</div>'+
+   '<div class="card" id="card"><video id="v" playsinline preload="metadata"'+(/screen recording/i.test(d.file||'')?' style="object-fit:contain"':'')+' poster="'+P[d.id]+'" src="'+D.S3+d.path+'"></video><div class="hit" data-act="play"></div><div class="pg">'+ICON.play+'</div>'+
    '<div class="verr" id="verr" hidden>This browser cannot play this video, so here are 5 moments from it. <a href="'+D.S3+d.path+'" target="_blank" rel="noopener">Open the video</a></div>'+
    '<div class="vbar"><b>'+esc(d.name)+'</b>'+
    '<div class="vrow"><span id="vt">0:00 / '+mmss(d.dur)+'</span><div class="vtrack" id="vtr"><span><i id="vf"></i></span></div><button class="snd" data-act="mute" id="snd"></button></div></div></div>'+
-   /* Julia, Dec 15: not on the video, somewhere on the right. "received: product / creator fee: 0". */
-   '<dl class="facts"><div><dt>'+C.rate.sent+'</dt><dd>'+esc(d.product)+'</dd></div><div><dt>'+C.rate.paid+'</dt><dd>$0</dd></div></dl></div>';
+   /* Julia, Dec 15: not on the video, somewhere on the right. Tony, Dec 16: "you sent", "you paid", and a 0 that pops. */
+   '<dl class="facts"><div><dt>'+C.rate.sent+'</dt><dd>'+esc(d.product)+'</dd></div><div><dt>'+C.rate.paid+'</dt><dd class="zero">$0</dd></div></dl></div>';
 }
 function scale(v){return '<div class="rate4">'+WORDS.map(function(w,k){return '<button type="button" data-act="rate" data-r="'+w+'" aria-pressed="'+(v===w)+'"><b>'+LBL[w]+'</b><kbd>'+(k+1)+'</kbd></button>'}).join('')+'</div>'}
 function field(r){return '<textarea id="note" rows="2" maxlength="400" placeholder="'+esc(C.why.placeholder)+'">'+esc(r.note)+'</textarea>'}
@@ -335,7 +364,8 @@ function wire(){
     slideTimer=setInterval(function(){var a=box.children;if(!a.length)return;a[k].classList.remove('on');k=(k+1)%a.length;a[k].classList.add('on')},1500);
   });
   document.getElementById('vtr').addEventListener('click',function(e){var b=this.getBoundingClientRect();if(v.duration)v.currentTime=v.duration*(e.clientX-b.left)/b.width;e.stopPropagation()});
-  var p=v.play();if(p&&p.catch)p.catch(function(){if(!v.isConnected||!v.getAttribute('src'))return;v.muted=true;snd();var q=v.play();if(q&&q.catch)q.catch(function(){})});
+  /* No autoplay (Tony, Dec 16: "I personally don't love autoplay"). The video waits on its first frame with a play button,
+     plays once when you tap it, and stops at the end. */
   v._snd=snd;
 }
 
@@ -391,7 +421,7 @@ function render(){
   if(ghost||nghost){ghost=null;nghost=null;setTimeout(function(){document.querySelectorAll('.ghost,.nghost').forEach(function(g){g.remove()})},470)}
   window.scrollTo(0,0);
 }
-function go(i,r){var cur=Q[S.i];ghost=(S.screen==='rate'&&i>S.i)?{url:P[cur.id],r:r||rec(cur.id).r||'good'}:null;S.i=i;S.screen='rate';editing=false;save();render()}
+function go(i,r){var cur=Q[S.i];ghost=(!RM&&S.screen==='rate'&&i>S.i)?{url:P[cur.id],r:r||rec(cur.id).r||'good'}:null;S.i=i;S.screen='rate';editing=false;save();render()}
 function toast(txt){var o=document.getElementById('toast');if(o)o.remove();var n=document.createElement('div');n.id='toast';n.className='toast';n.textContent=txt;document.body.appendChild(n);setTimeout(function(){n.classList.add('bye')},1700);setTimeout(function(){n.remove()},2100)}
 function party(count){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -419,13 +449,13 @@ function act(a,t){
     if(S.screen==='rate'){if(S.i>0)go(S.i-1)}
     else if(S.screen==='notes'&&S.ni>0){S.ni--;save();render()}
   }
-  else if(a==='play'){if(v){if(v.paused)v.play();else v.pause()}}
+  else if(a==='play'){if(v){if(v.paused){var pp=v.play();if(pp&&pp.catch)pp.catch(function(){})}else v.pause()}}
   else if(a==='mute'){if(v){v.muted=!v.muted;S.sound=!v.muted;save();v._snd()}}
   else if(a==='notes'){S.screen='notes';S.ni=0;for(var k=0;k<NN&&S.notes[NOTES[k].id];k++)S.ni=k+1;save();render()}
   else if(a==='videos'){go(N-1)}
   else if(a==='yn'){
     if(S.screen!=='notes'||S.ni>=NN)return;
-    var n2=NOTES[S.ni];S.notes[n2.id]=t.dataset.v;nghost={v:t.dataset.v,html:noteInner(n2)};S.ni++;save();render();
+    var n2=NOTES[S.ni];S.notes[n2.id]=t.dataset.v;nghost=RM?null:{v:t.dataset.v,html:noteInner(n2)};S.ni++;save();render();
   }
   else if(a==='send'){S.add=(S.add||'').trim();S.screen='sent';S.sentAt=new Date().toISOString();save();render();party(70)}
   else if(a==='jump'){S.screen='bridge';save();render()}
