@@ -4,7 +4,10 @@
           Locked: "Rate this video" (Julia), the four words, and Tony's two questions.
           First screen redone Dec 16 2026 after Julia: "Clean that up copy wise" and "You shouldn't say that: We mixed
           stronger and weaker videos on purpose". Nothing the brand reads may say or hint that the ten are a mix.
-          Title and the two lines under it are the copywriter's (proposed, Julia has not ruled on them).
+          Same day, Julia on the copywriter's title "Rate 10 of your first PMD Beauty videos": it "really doesn't mean
+          anything to them. I don't see the value. Why would I do it? The big bold thing should say 'why.'" and "I want to
+          focus on feedback and how feedback helps improve the next campaign". So h1 is the why and the line under it is
+          the ask. This wording is my draft (proposed, one of six sent to her in chat, not through the copywriter).
    notes: what PMD sees after the 10 videos, one card at a time, with Disagree / Not sure / Agree.
           title + brief are the line as a creator would read it in the brief (Julia, Dec 15: "make the cards of
           recommendation like what we would say to the creator briefs"). The app's own brief rows are a short
@@ -16,9 +19,9 @@ window.CQ3 = {
   call: 'Dec 15, 2026',
   copy: {
     start: {
-      h1: 'Rate {n} of your first {brand} videos',
-      lede: 'Tell us why in a few words.',
-      lede2: 'Honest answers help us improve your next campaign.',
+      h1: 'Your honest feedback helps us improve your next campaign',
+      lede: 'Rate {n} of your first {brand}\u00a0videos and tell us why in a few words.',   /* \u00a0 is a no-break space: it keeps "PMD Beauty videos" on one line */
+      lede2: '',
       cta: 'Start',
       fine: 'About {mins} minutes.',
       fine2: 'Your answers go to our team, not to the creators.'
