@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .pile b:nth-child(2){transform:translateX(calc(var(--pw)*.65)) rotate(8deg)}
 .pile b:nth-child(3){top:0;z-index:2}
 h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin:0 0 10px}
-.lede{font-size:17px;line-height:26px;color:var(--mid);margin:0 auto 26px;max-width:470px}
+.lede{font-size:17px;line-height:26px;color:var(--mid);margin:0 auto 26px;max-width:470px;text-wrap:balance}
 .fine{font-size:13px;line-height:19px;color:var(--mid);margin:18px auto 0;max-width:400px}
 .fine+.fine{margin-top:19px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
@@ -328,9 +328,10 @@ function wire(){
 
 function start(){
   var a=Q[0],b=Q[1]||Q[0],c=Q[N-1],secs=0;Q.forEach(function(d){secs+=d.dur+20});
-  var m={brand:esc(D.brand.name),n:N,mins:Math.max(1,Math.round(secs/60))};
+  var m={brand:esc(D.brand.name).replace(/ /g,'&nbsp;'),n:N,mins:Math.max(1,Math.round(secs/60))};   /* the brand's name never breaks across two lines */
+  function line(c,t){return t?'<p class="'+c+'">'+fill(t,m)+'</p>':''}   /* a line left empty in the copy is not drawn */
   return '<main class="center"><div class="pile"><b style="background-image:url('+P[a.id]+')"></b><b style="background-image:url('+P[b.id]+')"></b><b style="background-image:url('+P[c.id]+')"></b></div>'+
-   '<h1>'+fill(C.start.h1,m)+'</h1><p class="lede">'+fill(C.start.lede,m)+'</p><p class="lede">'+fill(C.start.lede2,m)+'</p><button class="btn wide" data-act="start">'+C.start.cta+'</button><p class="fine">'+fill(C.start.fine,m)+'</p><p class="fine">'+fill(C.start.fine2,m)+'</p></main>';
+   '<h1>'+fill(C.start.h1,m)+'</h1>'+line('lede',C.start.lede)+line('lede',C.start.lede2)+'<button class="btn wide" data-act="start">'+C.start.cta+'</button>'+line('fine',C.start.fine)+line('fine',C.start.fine2)+'</main>';
 }
 /* The ten are done. A pause, then our notes. Tony, Dec 15: keep them for the end of the ten. */
 function bridge(){

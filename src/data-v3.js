@@ -2,6 +2,9 @@
    Source: the Granola recording "Improving Content Quality - quick review for PMD" (not_pz8a1q33n2kh81).
    copy:  every line the brand reads in version 3, in one place. Copywriter pass applied Dec 15 (contractions, "Creator fee", no "this week").
           Locked: "Rate this video" (Julia), the four words, and Tony's two questions.
+          First screen redone Dec 16 2026 after Julia: "Clean that up copy wise" and "You shouldn't say that: We mixed
+          stronger and weaker videos on purpose". Nothing the brand reads may say or hint that the ten are a mix.
+          Title and the two lines under it are the copywriter's (proposed, Julia has not ruled on them).
    notes: what PMD sees after the 10 videos, one card at a time, with Disagree / Not sure / Agree.
           title + brief are the line as a creator would read it in the brief (Julia, Dec 15: "make the cards of
           recommendation like what we would say to the creator briefs"). The app's own brief rows are a short
@@ -13,9 +16,9 @@ window.CQ3 = {
   call: 'Dec 15, 2026',
   copy: {
     start: {
-      h1: 'Give us your honest rating on your first {brand} videos',
-      lede: 'Rate {n} of them and tell us why in a few words.',
-      lede2: 'It helps us set up your next campaign.',
+      h1: 'Rate {n} of your first {brand} videos',
+      lede: 'Tell us why in a few words.',
+      lede2: 'Honest answers help us improve your next campaign.',
       cta: 'Start',
       fine: 'About {mins} minutes.',
       fine2: 'Your answers go to our team, not to the creators.'
