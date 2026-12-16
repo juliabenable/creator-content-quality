@@ -51,6 +51,10 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .first .fine,.step .fine{margin-top:12px}
 .first .fine+.fine{margin-top:24px}
 .step .link{margin-top:24px}
+/* last screen: a small "sent" line, then the next step as the title, then the button */
+.sent .tick{margin-bottom:14px}
+.kick{font-size:14px;line-height:20px;font-weight:600;color:var(--ok);margin:0 0 10px}
+.sent h1{margin-bottom:28px}
 h1 .s,.lede .s{display:inline-block;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
 .btn:hover{background:var(--accent-d)}
@@ -370,7 +374,8 @@ function notesScreen(){
   return h+'</main>';
 }
 function sent(){
-  return '<main class="center"><div class="tick">'+ICON.tick+'</div><h1>'+C.sent.h1+'</h1><p class="lede">'+esc(C.sent.lede)+'</p><a class="btn wide" href="'+esc(X.bookUrl)+'" target="_blank" rel="noopener">'+C.sent.cta+'</a></main>';
+  /* Sent is the small line. The big one is what happens next (Julia, Dec 16). */
+  return '<main class="center step sent"><div class="tick">'+ICON.tick+'</div>'+(C.sent.kicker?'<p class="kick">'+esc(C.sent.kicker)+'</p>':'')+'<h1>'+esc(C.sent.h1)+'</h1>'+(C.sent.lede?'<p class="lede">'+esc(C.sent.lede)+'</p>':'')+'<a class="btn wide" href="'+esc(X.bookUrl)+'" target="_blank" rel="noopener">'+C.sent.cta+'</a></main>';
 }
 
 function render(){

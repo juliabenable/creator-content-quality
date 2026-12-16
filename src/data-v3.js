@@ -44,8 +44,8 @@ window.CQ3 = {
     notes: { label: 'For your next creator brief', why: 'Why', no: 'Disagree', unsure: 'Not sure', agree: 'Agree' },
     add: { label: 'One last thing', h1: 'Any other instructions you\'d like to add?' /* Julia's wording, Dec 16 */, placeholder: 'Something every creator should know next time', cta: 'Send to Benable' },
     sent: {
-      h1: 'Sent. Thank you.',
-      lede: 'Katie\'s team reads every answer. Then we get on a call and set up your next campaign together.',
+      kicker: 'Sent. Thank you.',
+      h1: 'Next: let\'s get on a call and set up your next campaign',   /* Julia's wording, Dec 16. It replaced a line about Katie's team reading every answer: "that's not good - remove and focus on" this. */
       cta: 'Pick a time'
     }
   },
