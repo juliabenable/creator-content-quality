@@ -35,14 +35,14 @@ window.CQ3 = {
     rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
     bridge: {
-      h1: 'One more step: {k} lines for your next creator brief',
-      lede: 'We\'ll go through everything you wrote. Here\'s what we\'d add ourselves: tell us if you agree.',
-      cta: 'See the {k} lines',
+      h1: 'One more step: our suggestions for your next brief',   /* Julia's wording, Dec 16 */
+      lede: 'Tell us if you agree with each one.',   /* Julia, Dec 16: "simplify the rest of the copy" */
+      cta: 'See our suggestions',
       fine: 'About 1 minute.',
       back: 'Back to the videos'
     },
     notes: { label: 'For your next creator brief', why: 'Why', no: 'Disagree', unsure: 'Not sure', agree: 'Agree' },
-    add: { label: 'One last thing', h1: 'Anything you\'d add?', placeholder: 'Something every creator should know next time', cta: 'Send to Benable' },
+    add: { label: 'One last thing', h1: 'Any other instructions you\'d like to add?' /* Julia's wording, Dec 16 */, placeholder: 'Something every creator should know next time', cta: 'Send to Benable' },
     sent: {
       h1: 'Sent. Thank you.',
       lede: 'Katie\'s team reads every answer. Then we get on a call and set up your next campaign together.',

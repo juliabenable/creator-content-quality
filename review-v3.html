@@ -51,7 +51,7 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .first .fine,.step .fine{margin-top:12px}
 .first .fine+.fine{margin-top:24px}
 .step .link{margin-top:24px}
-.lede .s{display:inline-block;text-wrap:balance}
+h1 .s,.lede .s{display:inline-block;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
 .btn:hover{background:var(--accent-d)}
 .btn:active{transform:scale(.97)}
@@ -143,9 +143,10 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .picked:hover{background:var(--accent-d)}
 .whyq label{font-size:16px;line-height:22px;font-weight:600;letter-spacing:-.01em}
 .whyrow{display:flex;gap:8px;align-items:flex-end}
-textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:15px;line-height:22px;color:var(--ink);border:1.5px solid var(--line);border-radius:14px;background:var(--paper);padding:11px 14px;resize:none;height:70px;max-height:92px;display:block;transition:border-color .12s,box-shadow .12s}
+/* The field follows the real app's text field: a 1px border, light at rest and dark while you type. No purple ring, no glow (Julia, Dec 16: "less AI"). */
+textarea{flex:1;min-width:0;width:100%;font:inherit;font-size:15px;line-height:22px;color:var(--ink);border:1px solid var(--edge);border-radius:14px;background:var(--paper);padding:11px 14px;resize:none;height:70px;max-height:92px;display:block;transition:border-color .12s}
 textarea::placeholder{color:var(--soft)}
-textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(122,92,250,.18)}
+textarea:focus{border-color:var(--ink);outline:0}
 .shake{animation:shake .3s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
@@ -376,14 +377,14 @@ window.CQ3 = {
     rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
     bridge: {
-      h1: 'One more step: {k} lines for your next creator brief',
-      lede: 'We\'ll go through everything you wrote. Here\'s what we\'d add ourselves: tell us if you agree.',
-      cta: 'See the {k} lines',
+      h1: 'One more step: our suggestions for your next brief',   /* Julia's wording, Dec 16 */
+      lede: 'Tell us if you agree with each one.',   /* Julia, Dec 16: "simplify the rest of the copy" */
+      cta: 'See our suggestions',
       fine: 'About 1 minute.',
       back: 'Back to the videos'
     },
     notes: { label: 'For your next creator brief', why: 'Why', no: 'Disagree', unsure: 'Not sure', agree: 'Agree' },
-    add: { label: 'One last thing', h1: 'Anything you\'d add?', placeholder: 'Something every creator should know next time', cta: 'Send to Benable' },
+    add: { label: 'One last thing', h1: 'Any other instructions you\'d like to add?' /* Julia's wording, Dec 16 */, placeholder: 'Something every creator should know next time', cta: 'Send to Benable' },
     sent: {
       h1: 'Sent. Thank you.',
       lede: 'Katie\'s team reads every answer. Then we get on a call and set up your next campaign together.',
@@ -525,7 +526,7 @@ function top(){
   var onRate=S.screen==='rate',onNotes=S.screen==='notes';
   if(!onRate&&!onNotes)return h+'</header>';
   var total=onRate?N:NN,at=onRate?S.i:Math.min(S.ni,NN),done=onRate?doneCount():at;
-  var label=onRate?(at+1)+' of '+total:(at<NN?'Our notes, '+(at+1)+' of '+total:'Last one');
+  var label=onRate?(at+1)+' of '+total:(at<NN?'Our suggestions, '+(at+1)+' of '+total:'Last one');
   var back=(onRate?S.i>0:S.ni>0)?'<button class="undo" data-act="back" aria-label="Go back one" title="Go back one">'+ICON.undo+'</button>':'';
   /* The stepper (Julia, Dec 15: "use that stepper"): a segment per video. */
   var segs='';for(var k=0;k<total;k++){var on=onRate?(S.ratings[Q[k].id]&&S.ratings[Q[k].id].done):k<at;segs+='<i class="'+(k===at?'now':on?'on':'')+'"></i>'}
@@ -594,9 +595,9 @@ function start(){
 function bridge(){
   var rated=Q.filter(function(d){return S.ratings[d.id]&&S.ratings[d.id].done}),m={n:N,k:NN},h='<main class="center step">';
   if(rated.length){h+='<div class="fan">';rated.forEach(function(d){h+='<figure><i style="background-image:url('+P[d.id]+')"></i><figcaption>'+LBL[S.ratings[d.id].r]+'</figcaption></figure>'});h+='</div>'}
-  /* each sentence is kept whole when it fits, so a line never breaks two words into the next sentence */
-  function sents(t){return t.replace(/([.?!])\s+/g,'$1\n').split('\n').map(function(s){return '<span class="s">'+s+'</span>'}).join(' ')}
-  return h+'<h1>'+fill(C.bridge.h1,m)+'</h1><p class="lede">'+sents(fill(C.bridge.lede,m))+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button>'+(C.bridge.fine?'<p class="fine">'+fill(C.bridge.fine,m)+'</p>':'')+'<button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
+  /* each part is kept whole when it fits: the title breaks after its colon, the text breaks between sentences */
+  function parts(t,re){return t.replace(re,'$1\n').split('\n').map(function(s){return '<span class="s">'+s+'</span>'}).join(' ')}
+  return h+'<h1>'+parts(fill(C.bridge.h1,m),/(:)\s+/)+'</h1><p class="lede">'+parts(fill(C.bridge.lede,m),/([.?!])\s+/g)+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button>'+(C.bridge.fine?'<p class="fine">'+fill(C.bridge.fine,m)+'</p>':'')+'<button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
 }
 /* The card reads like a row of the creator brief: a short title, one line of detail, and the reason we would give the creator.
    Nothing on it that we would not say to creators (Julia, Dec 16). What we saw in the ten stays on the hub. */
