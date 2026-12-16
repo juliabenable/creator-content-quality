@@ -45,11 +45,13 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .lede{font-size:17px;line-height:26px;color:var(--mid);margin:0 auto 26px;max-width:470px;text-wrap:balance}
 .fine{font-size:13px;line-height:19px;color:var(--mid);margin:18px auto 0;max-width:400px}
 .fine+.fine{margin-top:19px}
-/* first screen, in three groups: the why with the ask under it, the button with its time, then the small print */
-.first h1{max-width:540px;margin-bottom:12px;text-wrap:balance}
-.first .lede{margin-bottom:28px}
-.first .fine{margin-top:12px}
+/* first screen and the pause after the ten, in three groups: the why with the ask under it, the button with its time, then the small print */
+.first h1,.step h1{max-width:540px;margin-bottom:12px;text-wrap:balance}
+.first .lede,.step .lede{margin-bottom:28px}
+.first .fine,.step .fine{margin-top:12px}
 .first .fine+.fine{margin-top:24px}
+.step .link{margin-top:24px}
+.lede .s{display:inline-block;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
 .btn:hover{background:var(--accent-d)}
 .btn:active{transform:scale(.97)}
@@ -164,6 +166,8 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .ncard p{font-size:17px;line-height:26px;color:var(--ink);margin:0}
 .ncard .because{font-size:13px;line-height:19px;color:var(--mid);margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}
 .ncard .because b{font-weight:600;color:var(--ink)}
+.ncard h2{text-wrap:balance}
+.ncard .brief,.ncard .because{text-wrap:pretty}
 .ncard.add textarea{height:98px;max-height:none;margin-top:4px}
 .ans3{display:flex;gap:28px;justify-content:center;align-items:flex-start}
 .ans3 button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
@@ -213,6 +217,8 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 }
 @media (max-height:780px){.pile{--pw:108px;margin-bottom:26px}.center{padding-bottom:36px}}
 @media (max-height:680px){.pile{--pw:84px;margin-bottom:20px}.center{padding-top:8px;padding-bottom:24px}}
+/* short phones: smaller thumbnails on the pause screen, so its button stays in view */
+@media (max-width:740px) and (max-height:700px){.fan{max-width:200px;margin-bottom:18px}.fan figure{width:46px}.fan i{width:46px;height:82px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -256,9 +262,6 @@ function doneCount(){return Q.filter(function(d){return S.ratings[d.id]&&S.ratin
 /* A rating and a few words. Tony, Dec 15: no flags to tap. */
 function ok(r){return !!r.r&&r.note.trim().length>=2}
 function ask(r){return r==='great'?C.why.great:C.why.other}
-var BATH=Q.filter(function(d){return d.issues.indexOf('bathroom')>-1}).length;
-var TOP=Q.filter(function(d){return d.grade==='good'||d.grade==='great'}).map(function(d){return d.dur});
-function whyOf(n){return fill(N===D.review.min||!n.whyAlt?n.why:n.whyAlt,{bath:BATH,n:N,lo:Math.min.apply(null,TOP),hi:Math.max.apply(null,TOP)})}
 var ICON={play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>',
  on:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
  off:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></svg>',
@@ -338,14 +341,18 @@ function start(){
   return '<main class="center first"><div class="pile"><b style="background-image:url('+P[a.id]+')"></b><b style="background-image:url('+P[b.id]+')"></b><b style="background-image:url('+P[c.id]+')"></b></div>'+
    '<h1>'+fill(C.start.h1,m)+'</h1>'+line('lede',C.start.lede)+line('lede',C.start.lede2)+'<button class="btn wide" data-act="start">'+C.start.cta+'</button>'+line('fine',C.start.fine)+line('fine',C.start.fine2)+'</main>';
 }
-/* The ten are done. A pause, then our notes. Tony, Dec 15: keep them for the end of the ten. */
+/* The ten are done. A pause, then our notes. Tony, Dec 15: keep them for the end of the ten.
+   Julia, Dec 16: it must not read like the end of the flow, so it is worded and laid out as the next step. */
 function bridge(){
-  var rated=Q.filter(function(d){return S.ratings[d.id]&&S.ratings[d.id].done}),m={n:N,k:NN},h='<main class="center">';
+  var rated=Q.filter(function(d){return S.ratings[d.id]&&S.ratings[d.id].done}),m={n:N,k:NN},h='<main class="center step">';
   if(rated.length){h+='<div class="fan">';rated.forEach(function(d){h+='<figure><i style="background-image:url('+P[d.id]+')"></i><figcaption>'+LBL[S.ratings[d.id].r]+'</figcaption></figure>'});h+='</div>'}
-  return h+'<h1>'+fill(C.bridge.h1,m)+'</h1><p class="lede">'+fill(C.bridge.lede,m)+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button><button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
+  /* each sentence is kept whole when it fits, so a line never breaks two words into the next sentence */
+  function sents(t){return t.replace(/([.?!])\s+/g,'$1\n').split('\n').map(function(s){return '<span class="s">'+s+'</span>'}).join(' ')}
+  return h+'<h1>'+fill(C.bridge.h1,m)+'</h1><p class="lede">'+sents(fill(C.bridge.lede,m))+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button>'+(C.bridge.fine?'<p class="fine">'+fill(C.bridge.fine,m)+'</p>':'')+'<button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
 }
-/* The card reads like a row of the creator brief: a short title, one line of detail. The reason for the brand is the small print. */
-function noteInner(n){return '<span class="nk">'+C.notes.label+'</span><h2>'+esc(n.title)+'</h2><p class="brief">'+esc(n.brief)+'</p><p class="because"><b>'+C.notes.why+':</b> '+esc(whyOf(n))+'</p>'}
+/* The card reads like a row of the creator brief: a short title, one line of detail, and the reason we would give the creator.
+   Nothing on it that we would not say to creators (Julia, Dec 16). What we saw in the ten stays on the hub. */
+function noteInner(n){return '<span class="nk">'+C.notes.label+'</span><h2>'+esc(n.title)+'</h2><p class="brief">'+esc(n.brief)+'</p><p class="because"><b>'+C.notes.why+':</b> '+esc(n.why)+'</p>'}
 function notesScreen(){
   var k=Math.min(S.ni,NN),h='<main class="play notes"><div class="ndeck">';
   if(k<NN){if(NN-k>=2)h+='<div class="npeek p2"></div>';h+='<div class="npeek p1"></div>'}
@@ -362,7 +369,7 @@ function notesScreen(){
   return h+'</main>';
 }
 function sent(){
-  return '<main class="center"><div class="tick">'+ICON.tick+'</div><h1>'+C.sent.h1+'</h1><p class="lede">'+esc(C.sent.lede)+'</p><a class="btn wide" href="#call" data-act="call">'+C.sent.cta+'</a></main>';
+  return '<main class="center"><div class="tick">'+ICON.tick+'</div><h1>'+C.sent.h1+'</h1><p class="lede">'+esc(C.sent.lede)+'</p><a class="btn wide" href="'+esc(X.bookUrl)+'" target="_blank" rel="noopener">'+C.sent.cta+'</a></main>';
 }
 
 function render(){
@@ -399,7 +406,7 @@ function act(a,t){
     if(S.screen!=='rate')return;
     if(!ok(r)){var f=document.getElementById('note')||document.querySelector('.rate4');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');if(f.focus)f.focus()}return}
     r.done=true;r.note=r.note.trim();save();var n=doneCount();
-    if(S.i===N-1||n===N){S.screen='bridge';save();render();party()}
+    if(S.i===N-1||n===N){S.screen='bridge';save();render()}   /* no confetti here (Julia, Dec 16): this is a step, not the end */
     else{var half=!S.half&&N>=4&&n===Math.floor(N/2);if(half)S.half=true;go(S.i+1,r.r);if(half)toast(fill(C.rate.half,{left:N-n}))}
   }
   else if(a==='back'){
@@ -421,7 +428,6 @@ function act(a,t){
 
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]');if(!t)return;
-  if(t.dataset.act==='call')e.preventDefault();
   act(t.dataset.act,t);
 });
 document.addEventListener('input',function(e){

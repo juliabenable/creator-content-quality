@@ -45,11 +45,13 @@ h1{font-size:30px;line-height:36px;letter-spacing:-.025em;font-weight:600;margin
 .lede{font-size:17px;line-height:26px;color:var(--mid);margin:0 auto 26px;max-width:470px;text-wrap:balance}
 .fine{font-size:13px;line-height:19px;color:var(--mid);margin:18px auto 0;max-width:400px}
 .fine+.fine{margin-top:19px}
-/* first screen, in three groups: the why with the ask under it, the button with its time, then the small print */
-.first h1{max-width:540px;margin-bottom:12px;text-wrap:balance}
-.first .lede{margin-bottom:28px}
-.first .fine{margin-top:12px}
+/* first screen and the pause after the ten, in three groups: the why with the ask under it, the button with its time, then the small print */
+.first h1,.step h1{max-width:540px;margin-bottom:12px;text-wrap:balance}
+.first .lede,.step .lede{margin-bottom:28px}
+.first .fine,.step .fine{margin-top:12px}
 .first .fine+.fine{margin-top:24px}
+.step .link{margin-top:24px}
+.lede .s{display:inline-block;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 24px;border-radius:14px;background:var(--accent);color:#fff;font-weight:600;font-size:15px;text-decoration:none;transition:background .15s,transform .1s,box-shadow .1s;flex:none}
 .btn:hover{background:var(--accent-d)}
 .btn:active{transform:scale(.97)}
@@ -164,6 +166,8 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 .ncard p{font-size:17px;line-height:26px;color:var(--ink);margin:0}
 .ncard .because{font-size:13px;line-height:19px;color:var(--mid);margin-top:18px;padding-top:13px;border-top:1px solid var(--line)}
 .ncard .because b{font-weight:600;color:var(--ink)}
+.ncard h2{text-wrap:balance}
+.ncard .brief,.ncard .because{text-wrap:pretty}
 .ncard.add textarea{height:98px;max-height:none;margin-top:4px}
 .ans3{display:flex;gap:28px;justify-content:center;align-items:flex-start}
 .ans3 button{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
@@ -213,6 +217,8 @@ textarea:focus{border-color:var(--accent);outline:0;box-shadow:0 0 0 3px rgba(12
 }
 @media (max-height:780px){.pile{--pw:108px;margin-bottom:26px}.center{padding-bottom:36px}}
 @media (max-height:680px){.pile{--pw:84px;margin-bottom:20px}.center{padding-top:8px;padding-bottom:24px}}
+/* short phones: smaller thumbnails on the pause screen, so its button stays in view */
+@media (max-width:740px) and (max-height:700px){.fan{max-width:200px;margin-bottom:18px}.fan figure{width:46px}.fan i{width:46px;height:82px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -347,12 +353,17 @@ window.CQ = {
    notes: what PMD sees after the 10 videos, one card at a time, with Disagree / Not sure / Agree.
           title + brief are the line as a creator would read it in the brief (Julia, Dec 15: "make the cards of
           recommendation like what we would say to the creator briefs"). The app's own brief rows are a short
-          title and one line of detail, so these are too. why is the small print for the brand.
+          title and one line of detail, so these are too. why is the reason we would give the creator, and it is on
+          the card (Julia, Dec 16, on the bathroom count: "This why is not something we want to say to creators").
+          seen is what we saw in the ten. It is for the hub only: the brand never reads it.
           status, who and said are for the hub.
+   bookUrl: where "Pick a time" goes. Katie's 30-minute Calendly, the one she gives brands (Julia, Dec 16: "find
+          Katie's calendar", "calendly link"). Her 15-minute link is the one she texts to creators.
    later: raised on the call, not agreed as a brief line. The hub lists them. The brand does not see them.
    Quotes are from the recording's transcript, so the wording is speech, not writing. */
 window.CQ3 = {
   call: 'Dec 15, 2026',
+  bookUrl: 'https://calendly.com/katie-scalzo/30min',
   copy: {
     start: {
       h1: 'Your feedback makes your next campaign better',
@@ -365,9 +376,10 @@ window.CQ3 = {
     rate: { q: 'Rate this video', sent: 'Received', paid: 'Creator fee', next: 'Next', last: 'Next', change: 'Change', half: 'Halfway. {left} to go.' },
     why: { great: 'What made this one really great?', other: 'What could have been better?', placeholder: 'A few words is plenty' },
     bridge: {
-      h1: 'That\'s all {n}. Thank you.',
-      lede: 'We\'ll go through everything you wrote. Before you go, here are {k} lines we\'d add to your next creator brief. Tell us if you agree.',
-      cta: 'See our notes',
+      h1: 'One more step: {k} lines for your next creator brief',
+      lede: 'We\'ll go through everything you wrote. Here\'s what we\'d add ourselves: tell us if you agree.',
+      cta: 'See the {k} lines',
+      fine: 'About 1 minute.',
       back: 'Back to the videos'
     },
     notes: { label: 'For your next creator brief', why: 'Why', no: 'Disagree', unsure: 'Not sure', agree: 'Agree' },
@@ -411,7 +423,8 @@ window.CQ3 = {
   notes: [
     { id: 'light', title: 'Film in natural light',
       brief: 'Face a window so the light is on your face, not behind you. No daylight? Use a ring light.',
-      why: 'Daylight on the face made the biggest difference in the videos we watched.',
+      why: 'Good light makes the biggest difference to how your video looks.',
+      seen: 'Daylight on the face made the biggest difference in the videos we watched.',
       status: 'agreed', who: 'Julia and Katie, Dec 15',
       said: [
         ['Julia, 3:14 PM', 'first would be like film in natural light.'],
@@ -419,28 +432,30 @@ window.CQ3 = {
         ['Katie, 2:39 PM', 'if you\'re in a bathroom or like you\'re, or somewhere where your lighting isn\'t good, like add a ring light'],
         ['Katie, 2:58 PM', 'she needs to like flip it and be in front of the window, not have the window behind her.']
       ] },
-    { id: 'standout', title: 'Stand out from your background',
-      brief: 'Keep what\'s behind you tidy and well lit, so the focus stays on you and the product.',
-      why: 'In a few videos the creator gets lost in a dark or busy room.',
-      status: 'agreed', who: 'Julia and Katie, Dec 15',
+    { id: 'standout', title: 'Keep your background clear and bright',
+      brief: 'Tidy up what\'s behind you and make sure it\'s well lit.',
+      why: 'A dark or busy room pulls the focus away from you and the product.',
+      seen: 'In a few videos the creator gets lost in a dark or busy room.',
+      status: 'agreed', who: 'Julia and Katie, Dec 15. Title reworded Dec 16: Julia found "Stand out from your background" contradictory to the points under it.',
       said: [
         ['Julia, 3:14 PM', 'make sure that the background isn\'t too dark compared to your face, but make sure your face does detach nicely.'],
         ['Katie, 2:51 PM', 'have like a clear background, make sure your background\'s not too dark.']
       ] },
     { id: 'room', title: 'Skip the bathroom and dark rooms when you can',
       brief: 'Film in the brightest room you have, during the day if possible. If the bathroom is the only option, add a ring light.',
-      why: '{bath} of the {n} you watched were filmed in a bathroom, and several looked filmed at night.',
-      whyAlt: 'Several videos were filmed in a bathroom or looked filmed at night.',
+      why: 'Bathroom lighting usually isn\'t the best, and a dark room makes the video look dim.',
+      seen: '{bath} of the {n} in the link were filmed in a bathroom, and several looked filmed at night.',
       status: 'agreed', who: 'Julia and Katie, Dec 15. Tony on Dec 11: "Probably a good idea."',
       said: [
+        ['Katie, 3:05 PM', 'like we find bathroom lighting not to be the best.'],
         ['Julia, 3:14 PM', 'as much as possible avoid, uh, filming in your bathrooms.'],
         ['Katie, 3:14 PM', 'That or a dark room. \'Cause a lot of them look like they\'re filming at night after like their regular job.'],
         ['Katie, 2:38 PM', 'I have some bathroom videos that are great, right?']
       ] },
     { id: 'length', title: 'Keep it under 60 seconds',
       brief: 'Around 30 seconds is ideal.',
-      why: 'Of the {n} you watched, the ones our team rated Good or Great run {lo} to {hi} seconds.',
-      whyAlt: 'The videos our team rated Good or Great are the short ones.',
+      why: 'Short videos keep people watching.',
+      seen: 'Of the {n} in the link, the ones Katie graded Good or Great run {lo} to {hi} seconds.',
       status: 'agreed', who: 'Tony, Dec 11. Not discussed again on Dec 15.',
       said: [
         ['Tony, Dec 11, 5:45 PM', 'limit videos to a minute to avoid longer length videos'],
@@ -495,9 +510,6 @@ function doneCount(){return Q.filter(function(d){return S.ratings[d.id]&&S.ratin
 /* A rating and a few words. Tony, Dec 15: no flags to tap. */
 function ok(r){return !!r.r&&r.note.trim().length>=2}
 function ask(r){return r==='great'?C.why.great:C.why.other}
-var BATH=Q.filter(function(d){return d.issues.indexOf('bathroom')>-1}).length;
-var TOP=Q.filter(function(d){return d.grade==='good'||d.grade==='great'}).map(function(d){return d.dur});
-function whyOf(n){return fill(N===D.review.min||!n.whyAlt?n.why:n.whyAlt,{bath:BATH,n:N,lo:Math.min.apply(null,TOP),hi:Math.max.apply(null,TOP)})}
 var ICON={play:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>',
  on:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
  off:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/></svg>',
@@ -577,14 +589,18 @@ function start(){
   return '<main class="center first"><div class="pile"><b style="background-image:url('+P[a.id]+')"></b><b style="background-image:url('+P[b.id]+')"></b><b style="background-image:url('+P[c.id]+')"></b></div>'+
    '<h1>'+fill(C.start.h1,m)+'</h1>'+line('lede',C.start.lede)+line('lede',C.start.lede2)+'<button class="btn wide" data-act="start">'+C.start.cta+'</button>'+line('fine',C.start.fine)+line('fine',C.start.fine2)+'</main>';
 }
-/* The ten are done. A pause, then our notes. Tony, Dec 15: keep them for the end of the ten. */
+/* The ten are done. A pause, then our notes. Tony, Dec 15: keep them for the end of the ten.
+   Julia, Dec 16: it must not read like the end of the flow, so it is worded and laid out as the next step. */
 function bridge(){
-  var rated=Q.filter(function(d){return S.ratings[d.id]&&S.ratings[d.id].done}),m={n:N,k:NN},h='<main class="center">';
+  var rated=Q.filter(function(d){return S.ratings[d.id]&&S.ratings[d.id].done}),m={n:N,k:NN},h='<main class="center step">';
   if(rated.length){h+='<div class="fan">';rated.forEach(function(d){h+='<figure><i style="background-image:url('+P[d.id]+')"></i><figcaption>'+LBL[S.ratings[d.id].r]+'</figcaption></figure>'});h+='</div>'}
-  return h+'<h1>'+fill(C.bridge.h1,m)+'</h1><p class="lede">'+fill(C.bridge.lede,m)+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button><button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
+  /* each sentence is kept whole when it fits, so a line never breaks two words into the next sentence */
+  function sents(t){return t.replace(/([.?!])\s+/g,'$1\n').split('\n').map(function(s){return '<span class="s">'+s+'</span>'}).join(' ')}
+  return h+'<h1>'+fill(C.bridge.h1,m)+'</h1><p class="lede">'+sents(fill(C.bridge.lede,m))+'</p><button class="btn wide" data-act="notes">'+fill(C.bridge.cta,m)+'</button>'+(C.bridge.fine?'<p class="fine">'+fill(C.bridge.fine,m)+'</p>':'')+'<button class="link" data-act="videos">'+C.bridge.back+'</button></main>';
 }
-/* The card reads like a row of the creator brief: a short title, one line of detail. The reason for the brand is the small print. */
-function noteInner(n){return '<span class="nk">'+C.notes.label+'</span><h2>'+esc(n.title)+'</h2><p class="brief">'+esc(n.brief)+'</p><p class="because"><b>'+C.notes.why+':</b> '+esc(whyOf(n))+'</p>'}
+/* The card reads like a row of the creator brief: a short title, one line of detail, and the reason we would give the creator.
+   Nothing on it that we would not say to creators (Julia, Dec 16). What we saw in the ten stays on the hub. */
+function noteInner(n){return '<span class="nk">'+C.notes.label+'</span><h2>'+esc(n.title)+'</h2><p class="brief">'+esc(n.brief)+'</p><p class="because"><b>'+C.notes.why+':</b> '+esc(n.why)+'</p>'}
 function notesScreen(){
   var k=Math.min(S.ni,NN),h='<main class="play notes"><div class="ndeck">';
   if(k<NN){if(NN-k>=2)h+='<div class="npeek p2"></div>';h+='<div class="npeek p1"></div>'}
@@ -601,7 +617,7 @@ function notesScreen(){
   return h+'</main>';
 }
 function sent(){
-  return '<main class="center"><div class="tick">'+ICON.tick+'</div><h1>'+C.sent.h1+'</h1><p class="lede">'+esc(C.sent.lede)+'</p><a class="btn wide" href="#call" data-act="call">'+C.sent.cta+'</a></main>';
+  return '<main class="center"><div class="tick">'+ICON.tick+'</div><h1>'+C.sent.h1+'</h1><p class="lede">'+esc(C.sent.lede)+'</p><a class="btn wide" href="'+esc(X.bookUrl)+'" target="_blank" rel="noopener">'+C.sent.cta+'</a></main>';
 }
 
 function render(){
@@ -638,7 +654,7 @@ function act(a,t){
     if(S.screen!=='rate')return;
     if(!ok(r)){var f=document.getElementById('note')||document.querySelector('.rate4');if(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');if(f.focus)f.focus()}return}
     r.done=true;r.note=r.note.trim();save();var n=doneCount();
-    if(S.i===N-1||n===N){S.screen='bridge';save();render();party()}
+    if(S.i===N-1||n===N){S.screen='bridge';save();render()}   /* no confetti here (Julia, Dec 16): this is a step, not the end */
     else{var half=!S.half&&N>=4&&n===Math.floor(N/2);if(half)S.half=true;go(S.i+1,r.r);if(half)toast(fill(C.rate.half,{left:N-n}))}
   }
   else if(a==='back'){
@@ -660,7 +676,6 @@ function act(a,t){
 
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]');if(!t)return;
-  if(t.dataset.act==='call')e.preventDefault();
   act(t.dataset.act,t);
 });
 document.addEventListener('input',function(e){
