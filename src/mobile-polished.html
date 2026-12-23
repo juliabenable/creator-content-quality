@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content quality: mobile options, polished</title>
+<style>
+/* Tokens from the Benable Mobile design library (same set as phyla-buy-try-share/src/creator-v3.html). */
+:root{--text:#1c1c1c;--medium:#717171;--subtle:#aaa;--line:#e3e3e3;--weak:#f1f1f1;--page:#f9fafb;--white:#fff;
+  --accent:#7a5cfa;--accent-press:#664bd7;--accent-weak:#efecf7;--green:#18906c;--amber:#b26a00;--red:#c4372b;
+  --sh-light:0 4px 24px rgba(0,0,0,.08)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,-apple-system,"SF Pro Text","Segoe UI",sans-serif;color:var(--text);background:#ececef;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+p,h1,h2,h3,figure{margin:0}
+
+/* ---------- workbench (outside the phone) ---------- */
+.top{max-width:1180px;margin:0 auto;padding:22px 28px 0}
+.top .lk{font-size:13px;color:var(--medium);display:flex;gap:16px}
+.top .lk a{color:var(--medium)}
+.top h1{font-size:22px;font-weight:600;margin:6px 0 14px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{padding:9px 14px;border-radius:10px;background:var(--white);box-shadow:inset 0 0 0 1px #dcdce0;font-size:14px;font-weight:500}
+.opts button small{display:block;font-size:12px;font-weight:400;color:var(--medium)}
+.opts button[aria-selected=true]{background:var(--text);color:#fff;box-shadow:none}
+.opts button[aria-selected=true] small{color:#bdbdbd}
+.bench{max-width:1180px;margin:0 auto;padding:30px 28px 56px;display:grid;grid-template-columns:395px minmax(0,1fr);gap:56px;align-items:start}
+.bench aside h2{font-size:20px;line-height:28px;font-weight:600}
+.bench aside .when{font-size:14px;color:var(--medium);margin:2px 0 18px}
+.bench dl{margin:0;display:grid;grid-template-columns:112px 1fr;gap:12px 16px;font-size:15px;line-height:22px;max-width:620px}
+.bench dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--medium);padding-top:3px}
+.bench dd{margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-right:4px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.agreed{color:var(--green)}.proposed{color:#2d5bd1}
+.bench .fine{margin-top:22px;padding-top:14px;border-top:1px solid #dcdce0;font-size:13px;line-height:19px;color:var(--medium);max-width:620px}
+@media (max-width:920px){.bench{grid-template-columns:1fr;gap:28px;padding:24px 12px 40px}.device{margin:0 auto}.top{padding:16px 12px 0}}
+
+/* ---------- device ---------- */
+.device{width:375px;height:812px;border-radius:44px;background:var(--white);position:relative;overflow:hidden;margin:10px;
+  box-shadow:0 0 0 10px #111,0 0 0 11px #2c2c2e,0 30px 70px rgba(0,0,0,.28);display:flex;flex-direction:column}
+.statusbar{height:54px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 32px 11px 40px;font-size:17px;font-weight:600;letter-spacing:-.2px}
+.statusbar .ic{display:flex;align-items:center;gap:6px}
+.hdr{height:48px;flex:none;display:grid;grid-template-columns:56px 1fr 56px;align-items:center}
+.hdr .t{text-align:center;font-size:14px;line-height:20px;font-weight:600}
+.hdr .ib{width:32px;height:32px;display:grid;place-items:center;margin-left:12px;border-radius:8px}
+.hdr .ib.r{margin:0 12px 0 auto}
+.scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.foot{flex:none;padding:12px 16px 4px;background:var(--white)}
+.home{height:21px;flex:none;position:relative}
+.home::after{content:"";position:absolute;left:50%;bottom:8px;width:139px;height:5px;margin-left:-69.5px;border-radius:100px;background:#000}
+.cta{height:48px;width:100%;border-radius:12px;background:var(--accent);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.07px;display:grid;place-items:center}
+.cta:hover{background:var(--accent-press)}
+.cta:disabled{background:#e4e4e4;cursor:default}
+.txt{height:44px;width:100%;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--text);margin-top:4px}
+.fineprint{font-size:12px;line-height:16px;color:var(--medium);text-align:center;margin-top:10px}
+
+/* stepper: one segment per step */
+.seg{display:flex;gap:4px;padding:4px 16px 0}
+.seg i{flex:1;height:3px;border-radius:2px;background:var(--line)}
+.seg i.on{background:var(--text)}
+
+.pad{padding:20px 16px 0}
+.h{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.3px}
+.b{font-size:16px;line-height:22px;color:var(--medium);margin-top:8px}
+
+/* A: example cards, the next one peeks in from the right */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 16px 26px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.ex{flex:none;width:268px;scroll-snap-align:center;position:relative}
+.ex img{display:block;width:268px;height:356px;object-fit:cover;object-position:50% 22%;border-radius:16px;background:var(--weak)}
+.pill{position:absolute;left:12px;bottom:-14px;display:inline-flex;align-items:center;gap:6px;background:var(--white);border-radius:100px;padding:6px 12px 6px 7px;
+  font-size:13px;line-height:16px;font-weight:500;box-shadow:var(--sh-light),inset 0 0 0 .5px var(--line);max-width:244px}
+.ok{flex:none;width:18px;height:18px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.src{font-size:12px;line-height:16px;color:var(--medium);padding:0 16px}
+
+/* B: one video and what worked */
+.vid{margin:16px 16px 0;position:relative;border-radius:16px;overflow:hidden;background:var(--weak)}
+.vid img{display:block;width:343px;height:392px;object-fit:cover;object-position:50% 20%}
+.vid::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.vid .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.42);display:grid;place-items:center;z-index:1}
+.vid .who{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;line-height:20px;font-weight:600;z-index:1}
+.vid .dur{position:absolute;right:14px;bottom:12px;color:#fff;font-size:12px;line-height:20px;font-weight:500;z-index:1}
+.lab{font-size:14px;line-height:24px;font-weight:600;padding:16px 16px 2px}
+.rows{padding:0 16px}
+.rw{display:flex;gap:12px;padding:11px 0;box-shadow:inset 0 -1px 0 var(--weak)}
+.rw:last-child{box-shadow:none}
+.rw .gl{flex:none;width:20px;height:20px;margin-top:1px;display:grid;place-items:center}
+.rw b{display:block;font-size:16px;line-height:22px;font-weight:500}
+.rw span{display:block;font-size:14px;line-height:20px;color:var(--medium);margin-top:1px}
+.rw span em{font-style:normal;font-weight:500}
+.rw span em.a{color:var(--amber)}.rw span em.r{color:var(--red)}
+
+/* C: checklist */
+.file{margin:18px 16px 6px;display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.file .th{flex:none;width:44px;height:56px;border-radius:8px;background:var(--weak);display:grid;place-items:center}
+.file b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.file span{font-size:12px;line-height:16px;color:var(--medium)}
+.ck{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 16px;font-size:16px;line-height:22px;box-shadow:inset 0 -1px 0 var(--weak)}
+.ck .bx{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c4c4c4;display:grid;place-items:center}
+.ck[aria-checked=true] .bx{background:var(--accent);box-shadow:none}
+.ck[aria-checked=false] .bx svg{display:none}
+
+/* end screens */
+.end{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:96px 32px 0}
+.end .ci{width:56px;height:56px;border-radius:50%;background:var(--accent-weak);display:grid;place-items:center;margin-bottom:16px}
+.end .h{font-size:20px;line-height:28px}
+.end .b{font-size:14px;line-height:20px}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="lk"><a href="next-steps.html">The presentation</a><a href="mobile-options.html">First version of these four</a></div>
+  <h1>Content quality: four options in the creator app</h1>
+  <div class="opts" id="opts" role="tablist"></div>
+</div>
+<div class="bench">
+  <div class="device" id="device"></div>
+  <aside id="notes"></aside>
+</div>
+
+<script>
+const IMG=/*{{IMG}}*/{};
+
+/* ---------- glyphs ---------- */
+const SB=`<div class="statusbar"><span>9:41</span><span class="ic">
+<svg width="18" height="12" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+<svg width="17" height="12" viewBox="0 0 16 11" fill="currentColor" aria-hidden="true"><path d="M8 10.5 5.6 8.1a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-4.2a5.9 5.9 0 0 0-4.2 1.7L2.4 6.6a7.9 7.9 0 0 1 11.2 0l-1.4 1.4A5.9 5.9 0 0 0 8 6.3Z"/><path d="M8 2a10.1 10.1 0 0 0-7.2 3L-.6 3.6a12.1 12.1 0 0 1 17.2 0L15.2 5A10.1 10.1 0 0 0 8 2Z"/></svg>
+<svg width="27" height="13" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x=".5" y=".5" width="21" height="11" rx="3.2" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4a2.1 2.1 0 0 0 0-4Z" fill="currentColor" opacity=".4"/></svg></span></div>`;
+const CHECK='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6.3 5 8.7l4.6-5.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BACK='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="#1c1c1c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CLOSE='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="#1c1c1c" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const TICK=c=>`<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5 8.2 14l7.3-8" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DOT=c=>`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="${c}"/></svg>`;
+const PLAY='<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M8 5.2v11.6a.6.6 0 0 0 .9.5l9.2-5.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5Z" fill="#fff"/></svg>';
+const FILM='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2.5" stroke="#717171" stroke-width="1.5"/><path d="M8.6 7.9v4.2l3.6-2.1-3.6-2.1Z" fill="#717171"/></svg>';
+const BIGCHECK='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 12.5 10 17l8.5-9.5" stroke="#7a5cfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/* ---------- copy shown in the phone ---------- */
+const POINTS=[
+  {t:'Get the lighting right',d:'The best videos are bright, and your face is easy to see. Daylight works best. A ring light helps too.',
+   ex:[['taylor0','Soft daylight on her face'],['summer3','You can see her skin clearly']]},
+  {t:'Keep your background clear and bright',d:"Tidy up what's behind you and make sure it's well lit.",
+   ex:[['ezera4','A plain wall, nothing in the way'],['candela3','Your eye stays on her']]},
+  {t:'Show the product in the first 3 seconds',d:'Open with it in your hands or on your skin.',
+   ex:[['summer0','In her hands at 0:01'],['candela0','A close-up at 0:01']]},
+  {t:'Start with a line that makes people stop',d:'Say it or put it on screen. Your first line decides if people keep watching.',
+   ex:[['ezera0','A line on screen at 0:01'],['summer1','It says what you will get']]}
+];
+const VIDS=[
+  {img:'summer1',who:'Summer',dur:'0:31',l:[['The product is in her hands in the first second','You know what the video is about right away.'],['Text on screen the whole way','It works with the sound off.'],['Bright, even light','Her skin and the product are easy to see.']]},
+  {img:'candela2',who:'Candela',dur:'0:56',l:[['She opens on the result','Her first line is what the product did for her skin.'],['Close-ups of the product at work','You see how to use it.'],['A plain wall behind her','Nothing pulls your eye away.']]},
+  {img:'ezera1',who:'Ezera',dur:'0:23',l:[['A line on screen in the first second','It makes you want to see what happens.'],['23 seconds','Short videos keep people watching.'],['She puts it on in front of you','No unboxing, straight to the product.']]}
+];
+const CHECKS=['My face and the product are well lit','My background is clear and bright','The product shows in the first 3 seconds','My video is under 60 seconds','My video still looks sharp after export'];
+
+/* ---------- notes shown outside the phone ---------- */
+const OPT={
+ A:{tab:'A · How to make a top video',when:'Before filming',
+    title:'A companion to the brief: how to make a top video',
+    where:'Opens from the brief, and once on its own after the creator accepts.',
+    why:'Creators read the brief but have no picture of what "good light" means. One point per screen, with real examples to swipe through.',
+    who:'<span class="tag agreed">Agreed</span> Julia and Katie, debrief Dec 17: "a companion to the brief", "almost point by point". Katie: it should be there at all times, in a campaign or not.',
+    needs:'No AI. The examples here are stills from PMD Beauty videos Katie graded Good or Great (Summer, Taylor, Ezera, Candela). Each creator has to say yes before their video is shown to other creators.',
+    open:'This version shows only good examples. The first version had a "not like this" picture beside each one; that side needs filmed examples (Katie: Ella), because we will not show a real creator as the weak one.'},
+ B:{tab:'B · What the brand loved',when:'Before filming',
+    title:'Example videos with what the brand loved',
+    where:'Replaces the row of thumbnails in the brief, from a brand\'s second campaign on.',
+    why:'Today the examples are thumbnails with no explanation. Here each video says what was right about it.',
+    who:'<span class="tag agreed">Agreed</span> Julia, Dec 17, Katie said yes: "you see the video, we show you what we like", "3 or 4 panels they can swipe through", starting with PMD\'s next campaign.',
+    needs:'No AI. Someone writes three lines per video. The three here are real PMD Beauty videos; the lines come from what the stills show and the Dashboard bot\'s notes, and PMD has not confirmed them.',
+    open:'Whether the creator is named on the video, and each creator\'s OK.'},
+ C:{tab:'C · A check before you send',when:'At upload',
+    title:'A short checklist when they upload',
+    where:'Between picking the video and sending it.',
+    why:'It catches what a creator can still fix in 20 minutes: length, export, a retake in better light.',
+    who:'<span class="tag agreed">Agreed</span> Katie, Dec 17: "it\'s worth trying that checklist", "definitely when they upload". Julia agreed, and that something is needed before filming too (option A).',
+    needs:'No AI. The smallest mobile change of the four.',
+    open:'Katie\'s doubt: the creators who need it most may tick every box. Here Send stays off until all five are ticked; whether it should block is not decided.'},
+ D:{tab:'D · Feedback after upload',when:'After upload',
+    title:'The app looks at the video and says what to fix',
+    where:'Right after the upload, before the video goes to review.',
+    why:'A creator sees what to fix while they can still refilm, instead of a revision request days later.',
+    who:'<span class="tag proposed">Proposed</span> Julia, debrief Dec 16: "she uploads a video and she\'s like, oh, hook red light, yellow, across these different categories". Not rediscussed on Dec 17.',
+    needs:'An automatic check of each video (light, first line, when the product shows, length). Not scoped. Length is the only one that is easy today.',
+    open:'How often the check would be wrong, and whether a wrong flag annoys good creators.'}
+};
+
+/* ---------- screens ---------- */
+const st={opt:'A',i:0,done:false,ck:[]};
+const $=id=>document.getElementById(id);
+const seg=(n,i)=>`<div class="seg">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+const hdr=(t,back)=>`<div class="hdr">${back?`<button class="ib" data-a="back" aria-label="Back">${BACK}</button>`:'<span></span>'}<div class="t">${t}</div><button class="ib r" data-a="reset" aria-label="Close">${CLOSE}</button></div>`;
+const frame=(head,body,foot)=>SB+head+`<div class="scroll">${body}</div><div class="foot">${foot}</div><div class="home"></div>`;
+const end=(h,b,cta)=>SB+`<div class="end"><div class="ci">${BIGCHECK}</div><p class="h">${h}</p><p class="b">${b}</p></div><div class="foot"><button class="cta" data-a="reset">${cta}</button></div><div class="home"></div>`;
+
+function screen(){
+  const o=st.opt;
+  if(o==='A'){
+    if(st.done) return end("You're ready to film","You can find these tips in your brief at any time.","Back to the brief");
+    const p=POINTS[st.i];
+    return frame(hdr('Before you film',st.i>0)+seg(POINTS.length,st.i),
+      `<div class="pad"><h2 class="h">${p.t}</h2><p class="b">${p.d}</p></div>
+       <div class="rail">${p.ex.map(e=>`<figure class="ex"><img src="${IMG[e[0]]||''}" alt=""><figcaption class="pill"><span class="ok">${CHECK}</span>${e[1]}</figcaption></figure>`).join('')}</div>
+       <p class="src">From PMD Beauty videos by creators on Benable.</p>`,
+      `<button class="cta" data-a="next">${st.i===POINTS.length-1?'Got it':'Next'}</button>`);
+  }
+  if(o==='B'){
+    if(st.done) return end("Now it's your turn","Make it yours. These are examples, not a script.","Back to the brief");
+    const v=VIDS[st.i];
+    return frame(hdr('Videos PMD Beauty loved',st.i>0)+seg(VIDS.length,st.i),
+      `<div class="vid"><img src="${IMG[v.img]||''}" alt=""><span class="play">${PLAY}</span><span class="who">${v.who}</span><span class="dur">${v.dur}</span></div>
+       <p class="lab">What worked</p>
+       <div class="rows">${v.l.map(x=>`<div class="rw"><span class="gl">${TICK('#18906c')}</span><div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('')}</div>`,
+      `<button class="cta" data-a="next">${st.i===VIDS.length-1?'Got it':'Next video'}</button>`);
+  }
+  if(o==='C'){
+    if(st.done) return end("Your video is sent","We'll text you as soon as it's reviewed.","Done");
+    const all=CHECKS.every((_,k)=>st.ck[k]);
+    return frame(hdr('Send your video',false),
+      `<div class="pad"><h2 class="h">A quick check gets your video approved faster</h2><p class="b">Tick each one before you send.</p></div>
+       <div class="file"><span class="th">${FILM}</span><div><b>PMD Beauty video</b><span>0:48 · ready to send</span></div></div>
+       ${CHECKS.map((c,k)=>`<button class="ck" role="checkbox" aria-checked="${!!st.ck[k]}" data-k="${k}"><span class="bx">${CHECK}</span>${c}</button>`).join('')}`,
+      `<button class="cta" data-a="next" ${all?'':'disabled'}>Send my video</button><p class="fineprint">Something's off? You can still film again.</p>`);
+  }
+  if(o==='D'){
+    if(st.done) return end("Your video is sent","We'll text you as soon as it's reviewed.","Done");
+    return frame(hdr('Your video',false),
+      `<div class="pad"><h2 class="h">Two quick fixes would make this video stronger</h2></div>
+       <div class="file"><span class="th">${FILM}</span><div><b>PMD Beauty video</b><span>1:24 · uploaded</span></div></div>
+       <p class="lab">Worth fixing</p>
+       <div class="rows">
+         <div class="rw"><span class="gl">${DOT('#c4372b')}</span><div><b>Length</b><span><em class="r">1:24.</em> The best videos are under 60 seconds.</span></div></div>
+         <div class="rw"><span class="gl">${DOT('#b26a00')}</span><div><b>First line</b><span><em class="a">You start with "Hi guys".</em> Try opening with your result.</span></div></div>
+       </div>
+       <p class="lab">Looks great</p>
+       <div class="rows">
+         <div class="rw"><span class="gl">${TICK('#18906c')}</span><div><b>Lighting</b><span>Bright and clear.</span></div></div>
+         <div class="rw"><span class="gl">${TICK('#18906c')}</span><div><b>Product</b><span>It shows at 0:02.</span></div></div>
+       </div>`,
+      `<button class="cta" data-a="reset">Upload a new version</button><button class="txt" data-a="next">Send it as it is</button>`);
+  }
+}
+function notes(){
+  const n=OPT[st.opt];
+  return `<h2>${n.title}</h2><p class="when">${n.when}</p>
+  <dl><dt>Where</dt><dd>${n.where}</dd><dt>Why</dt><dd>${n.why}</dd><dt>Who said it</dt><dd>${n.who}</dd><dt>What it needs</dt><dd>${n.needs}</dd><dt>Open</dt><dd>${n.open}</dd></dl>
+  <p class="fine">Every button in the phone works. The wording in the phone is a draft and has not been reviewed. Videos do not play here: the stills stand in for them.</p>`;
+}
+function draw(){
+  $('opts').innerHTML=Object.keys(OPT).map(k=>`<button role="tab" aria-selected="${k===st.opt}" data-o="${k}">${OPT[k].tab}<small>${OPT[k].when}</small></button>`).join('');
+  $('device').innerHTML=screen();$('notes').innerHTML=notes();
+}
+function reset(){st.i=0;st.done=false;st.ck=[]}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-o],[data-a],[data-k]');if(!t||t.disabled)return;
+  if(t.dataset.o){st.opt=t.dataset.o;reset();history.replaceState(null,'','#'+st.opt)}
+  else if(t.dataset.k!==undefined)st.ck[+t.dataset.k]=!st.ck[+t.dataset.k];
+  else if(t.dataset.a==='reset')reset();
+  else if(t.dataset.a==='back')st.i=Math.max(0,st.i-1);
+  else if(t.dataset.a==='next'){
+    const n=st.opt==='A'?POINTS.length:st.opt==='B'?VIDS.length:1;
+    if(st.i<n-1)st.i++;else st.done=true;
+  }
+  draw();
+});
+/* The presentation is not published: its link only shows on the local copy. */
+if(location.hostname.endsWith('github.io'))document.querySelectorAll('a[href="next-steps.html"]').forEach(a=>a.remove());
+if(OPT[location.hash.slice(1)])st.opt=location.hash.slice(1);
+draw();
+</script>
+</body>
+</html>

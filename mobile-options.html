@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content quality: mobile options</title>
+<style>
+  :root{--ink:#17171a;--mute:#6b6b74;--line:#e4e2dc;--bg:#f7f5f0;--green:#1f7a4d;--amber:#b97a00;--red:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  header{padding:22px 32px 0;max-width:1200px;margin:0 auto}
+  header a{color:var(--mute);font-size:14px}
+  h1{font-size:28px;margin:6px 0 16px;letter-spacing:-.01em}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs button{font:inherit;font-size:15px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-align:left}
+  .tabs button small{display:block;color:var(--mute);font-size:12.5px}
+  .tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tabs button[aria-selected=true] small{color:#c9c9cf}
+  main{display:grid;grid-template-columns:380px 1fr;gap:48px;max-width:1200px;margin:0 auto;padding:26px 32px 48px;align-items:start}
+  .phone{width:360px;height:740px;border-radius:44px;background:#111;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+  .screen{width:100%;height:100%;border-radius:35px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+  .sb{height:44px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 6px;font-size:14px;font-weight:600}
+  .nav{flex:none;display:flex;align-items:center;gap:10px;padding:6px 18px 10px;font-size:15px;color:var(--mute)}
+  .nav b{color:var(--ink);font-weight:600}
+  .nav .x{margin-left:auto;font-size:20px;line-height:1;color:var(--mute);background:none;border:0;cursor:pointer}
+  .body{flex:1;overflow:auto;padding:4px 20px 12px}
+  .foot{flex:none;padding:10px 20px 26px;border-top:1px solid #f0efeb}
+  .steps{display:flex;gap:5px;margin:2px 0 16px}
+  .steps i{flex:1;height:4px;border-radius:2px;background:#e7e5df}
+  .steps i.on{background:var(--ink)}
+  h2{font-size:24px;line-height:1.18;margin:0 0 6px;letter-spacing:-.01em}
+  p.d{margin:0 0 14px;color:#4a4a52;font-size:15.5px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pair figure{margin:0}
+  .pair svg,.vid svg{display:block;width:100%;border-radius:12px}
+  figcaption{font-size:13.5px;font-weight:600;margin-top:6px;display:flex;align-items:center;gap:6px}
+  figcaption::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--green) center/10px no-repeat}
+  .yes::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .no::before{background-color:#8a8a92;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 3l4 4M7 3l-4 4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+  .quote{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:10px}
+  .quote span{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;margin-bottom:4px}
+  .quote span::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--green)}
+  .quote.n span::before{background:#8a8a92}
+  .btn{display:block;width:100%;font:inherit;font-size:16px;font-weight:600;padding:14px;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+  .btn:disabled{background:#d6d4ce;color:#fff;cursor:default}
+  .btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line);margin-top:8px}
+  .hint{font-size:13.5px;color:var(--mute);text-align:center;margin:8px 0 0}
+  .vid{position:relative}
+  .vid .play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+  .vid .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+  .vid .who{position:absolute;left:12px;bottom:10px;color:#fff;font-size:13.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  ul.liked{list-style:none;margin:12px 0 0;padding:0}
+  ul.liked li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #f0efeb;font-size:15px}
+  ul.liked li:last-child{border:0}
+  ul.liked li::before{content:"";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--green) center/11px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  ul.liked b{display:block}
+  ul.liked small{color:var(--mute);font-size:13.5px}
+  label.ck{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #f0efeb;font-size:15.5px;cursor:pointer}
+  label.ck input{appearance:none;flex:none;width:22px;height:22px;border-radius:6px;border:1.5px solid #b9b7b0;margin:1px 0 0;cursor:pointer;background:#fff center/13px no-repeat}
+  label.ck input:checked{background-color:var(--ink);border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5.2l2 2 4-4.4' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  .file{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+  .file svg{width:46px;border-radius:6px;flex:none}
+  .file b{display:block;font-size:14.5px}.file small{color:var(--mute);font-size:13px}
+  .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0efeb}
+  .row:last-child{border:0}
+  .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+  .dot.g{background:var(--green)}.dot.a{background:var(--amber)}.dot.r{background:var(--red)}
+  .row b{display:block;font-size:15.5px}.row span{font-size:14.5px;color:#4a4a52}
+  .done{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 26px;text-align:left}
+  aside h3{font-size:22px;margin:0 0 4px}
+  aside .when{color:var(--mute);font-size:14.5px;margin:0 0 18px}
+  aside dl{margin:0;display:grid;grid-template-columns:120px 1fr;gap:12px 18px;font-size:15.5px;max-width:640px}
+  aside dt{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+  aside dd{margin:0}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+  .agreed{color:var(--green)}.proposed{color:#2d5bd1}.open{color:#9a6200}
+  aside .fine{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:640px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:900px){main{grid-template-columns:1fr;gap:24px;padding:20px 16px}.phone{margin:0 auto}header{padding:18px 16px 0}}
+</style>
+</head>
+<body>
+<header>
+  <a href="next-steps.html">Back to the presentation</a> &nbsp; <a href="mobile-options-polished.html">Polished version</a>
+  <h1>Content quality: four options in the creator app</h1>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</header>
+<main>
+  <div class="phone"><div class="screen" id="screen"></div></div>
+  <aside id="notes"></aside>
+</main>
+
+<script>
+/* ---------- placeholder pictures (drawn, not real creators) ---------- */
+function person(skin,shade,extra){return `
+  <ellipse cx="60" cy="150" rx="46" ry="40" fill="${shade}"/>
+  <rect x="52" y="92" width="16" height="22" fill="${skin}"/>
+  <circle cx="60" cy="74" r="26" fill="${skin}"/>
+  <path d="M34 72a26 26 0 0152 0c-6-14-14-18-26-18s-20 4-26 18z" fill="${shade}"/>${extra||''}`}
+function pic(kind,good){
+  let b='';
+  if(kind==='light') b = good
+    ? `<rect width="120" height="160" fill="#f3ead9"/><rect x="78" y="14" width="32" height="48" rx="3" fill="#fffdf5"/>${person('#e9b993','#7a5a46')}`
+    : `<rect width="120" height="160" fill="#2a2823"/>${person('#6e5444','#1c1a17')}`;
+  if(kind==='room') b = good
+    ? `<rect width="120" height="160" fill="#eee9df"/><rect x="88" y="96" width="6" height="40" fill="#8b9a78"/><circle cx="91" cy="90" r="12" fill="#9cae86"/>${person('#e9b993','#7a5a46')}`
+    : `<rect width="120" height="160" fill="#7d8a80"/><rect x="6" y="18" width="44" height="6" fill="#55605a"/><rect x="10" y="4" width="8" height="14" fill="#d9c7a5"/><rect x="22" y="8" width="7" height="10" fill="#b9d0d6"/><rect x="33" y="2" width="9" height="16" fill="#e7e2d8"/><rect x="82" y="30" width="30" height="50" fill="#a7b3ab"/><rect x="86" y="84" width="22" height="34" rx="3" fill="#cfd6cf"/><rect x="2" y="44" width="22" height="36" fill="#c9b7a6"/>${person('#d9a886','#5c463a')}`;
+  if(kind==='product') b = good
+    ? `<rect width="120" height="160" fill="#f3ead9"/>${person('#e9b993','#7a5a46',`<rect x="80" y="62" width="18" height="44" rx="6" fill="#e58aa6"/><rect x="84" y="54" width="10" height="10" rx="2" fill="#fff"/><circle cx="86" cy="110" r="10" fill="#e9b993"/>`)}`
+    : `<rect width="120" height="160" fill="#e9e4da"/><rect y="112" width="120" height="48" fill="#cfc6b6"/><rect x="34" y="70" width="52" height="46" rx="3" fill="#b99a78"/><path d="M34 82h52M60 70v46" stroke="#9c7f5f" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 120 160" role="img" aria-label="Placeholder picture">${b}</svg>`;
+}
+const thumb=`<svg viewBox="0 0 120 160"><rect width="120" height="160" fill="#f3ead9"/>${person('#e9b993','#7a5a46')}</svg>`;
+
+/* ---------- copy shown in the phone ---------- */
+const POINTS=[
+  {t:'Get the lighting right',d:'The best videos are bright, and your face is easy to see. Daylight works best. A ring light helps too.',k:'light'},
+  {t:'Keep your background clear and bright',d:"Tidy up what's behind you and make sure it's well lit.",k:'room'},
+  {t:'Show the product in the first 3 seconds',d:'Open with it in your hands or on your skin.',k:'product'},
+  {t:'Start with a line that makes people stop',d:'Your first sentence decides if people keep watching.',q:['"I did not expect this to work in two weeks."','"Hi guys, so today I\'m going to show you a product I got."']}
+];
+const VIDS=[
+  {who:'Filmed for PMD Beauty',l:[['The product is on her skin in the first 3 seconds','You see what it does right away.'],['Daylight from a window','Her face and the product are easy to see.'],['A first line that makes you stop','She opens with her result.']]},
+  {who:'Filmed for PMD Beauty',l:[['Close-ups mixed with wider shots','The video keeps moving.'],['A calm, tidy room','Nothing pulls your eye away from her.'],['Under 60 seconds','Short videos keep people watching.']]},
+  {who:'Filmed for PMD Beauty',l:[['She says why she loves it','It sounds like her, not like an ad.'],['Sharp picture','Exported in full quality.'],['Bare skin, as the brief asked','The brand could use it right away.']]}
+];
+const CHECKS=['My face and the product are well lit','My background is clear and bright','The product shows in the first 3 seconds','My video is under 60 seconds','My video still looks sharp after export'];
+const RESULT=[
+  ['g','Lighting','Bright and clear. Nice.'],
+  ['g','Product','It shows at 0:02.'],
+  ['a','First line','You start with "Hi guys". Try opening with your result.'],
+  ['r','Length','1:24. The best videos are under 60 seconds.']
+];
+
+/* ---------- notes shown outside the phone ---------- */
+const OPT={
+ A:{tab:'A · How to make a top video',when:'Before filming',
+    title:'A companion to the brief: how to make a top video',
+    where:'Opens from the brief, and once on its own after the creator accepts.',
+    why:'Creators read the brief but have no picture of what "good light" means. One point per screen, shown side by side.',
+    who:'<span class="tag agreed">Agreed</span> Julia and Katie, debrief Dec 17: "a companion to the brief", "almost point by point", "the exact shots of yes, no". Katie: it should be there at all times, in a campaign or not.',
+    needs:'No AI. Needs the example pictures: Katie suggested Ella films each pair so we control them and never use a real creator as the weak one.',
+    open:'Julia framed it as "how to be a top 5% creator on Benable". The title in the phone is a draft.'},
+ B:{tab:'B · What the brand loved',when:'Before filming',
+    title:"Example videos with what the brand loved",
+    where:'Replaces the row of thumbnails in the brief, from a brand\'s second campaign on.',
+    why:'Today the examples are thumbnails with no explanation. Here each video says what was right about it.',
+    who:'<span class="tag agreed">Agreed</span> Julia, Dec 17, Katie said yes: "you see the video, we show you what we like", "3 or 4 panels they can swipe through", starting with PMD\'s next campaign.',
+    needs:'No AI. Someone writes three lines per video (2 or 3 videos per brand). Only strong videos are shown, with the creator\'s OK.',
+    open:'Whether the creator is named on the video.'},
+ C:{tab:'C · A check before you send',when:'At upload',
+    title:'A short checklist when they upload',
+    where:'Between picking the video and sending it.',
+    why:'It catches the things a creator can still fix in 20 minutes: length, export, a retake in better light.',
+    who:'<span class="tag agreed">Agreed</span> Katie, Dec 17: "it\'s worth trying that checklist", "definitely when they upload". Julia agreed, and that something is needed before filming too (option A).',
+    needs:'No AI. Smallest mobile change of the four.',
+    open:'Katie\'s doubt: the creators who need it most may just tick every box. In this prototype Send stays off until all five are ticked; whether it should block is not decided.'},
+ D:{tab:'D · Feedback after upload',when:'After upload',
+    title:'The app looks at the video and says what to fix',
+    where:'Right after the upload, before the video goes to review.',
+    why:'A creator sees "first line: could be stronger" while they can still refilm, instead of a revision request days later.',
+    who:'<span class="tag proposed">Proposed</span> Julia, debrief Dec 16: "she uploads a video and she\'s like, oh, hook red light, yellow, across these different categories". Not rediscussed on Dec 17.',
+    needs:'An automatic check of each video (light, first line, when the product shows, length). Not scoped. Length is the only one that is easy today.',
+    open:'How often the check would be wrong, and whether a wrong red light annoys good creators.'}
+};
+
+/* ---------- screens ---------- */
+const st={opt:'A',i:0,done:false,ck:[]};
+const $=id=>document.getElementById(id);
+const steps=(n,i)=>`<div class="steps">${Array.from({length:n},(_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</div>`;
+const shell=(nav,body,foot)=>`<div class="sb"><span>9:41</span><span>5G</span></div><div class="nav">${nav}<button class="x" data-a="reset" aria-label="Close">×</button></div><div class="body">${body}</div>${foot?`<div class="foot">${foot}</div>`:''}`;
+const end=(h,p,b)=>`<div class="sb"><span>9:41</span><span>5G</span></div><div class="done"><h2>${h}</h2><p class="d">${p}</p><button class="btn" data-a="reset">${b}</button></div>`;
+
+function screen(){
+  const o=st.opt;
+  if(o==='A'){
+    if(st.done) return end("You're ready to film","You can find these tips in your brief at any time.","Back to the brief");
+    const p=POINTS[st.i],last=st.i===POINTS.length-1;
+    const mid=p.k?`<div class="pair"><figure>${pic(p.k,true)}<figcaption class="yes">Like this</figcaption></figure><figure>${pic(p.k,false)}<figcaption class="no">Not like this</figcaption></figure></div>`
+      :`<div class="quote"><span>Like this</span>${p.q[0]}</div><div class="quote n"><span>Not like this</span>${p.q[1]}</div>`;
+    return shell(`<b>PMD Beauty</b> · Before you film`,steps(POINTS.length,st.i)+`<h2>${p.t}</h2><p class="d">${p.d}</p>${mid}`,
+      `<button class="btn" data-a="next">${last?"Got it":"Next"}</button>${st.i?`<button class="btn sec" data-a="back">Back</button>`:''}`);
+  }
+  if(o==='B'){
+    if(st.done) return end("Now it's your turn","Make it yours. These are examples, not a script.","Back to the brief");
+    const v=VIDS[st.i],last=st.i===VIDS.length-1;
+    return shell(`<b>PMD Beauty</b> · Videos they loved`,steps(VIDS.length,st.i)+
+      `<div class="vid">${pic(['light','product','room'][st.i],true).replace('viewBox="0 0 120 160"','viewBox="0 20 120 100"')}<div class="play"></div><div class="who">${v.who}</div></div>
+       <ul class="liked">${v.l.map(x=>`<li><div><b>${x[0]}</b><small>${x[1]}</small></div></li>`).join('')}</ul>`,
+      `<button class="btn" data-a="next">${last?"Got it":"Next video"}</button>${st.i?`<button class="btn sec" data-a="back">Back</button>`:''}`);
+  }
+  if(o==='C'){
+    if(st.done) return end("Your video is sent","We'll text you as soon as it's reviewed.","Done");
+    const all=CHECKS.every((_,k)=>st.ck[k]);
+    return shell(`<b>PMD Beauty</b> · Send your video`,
+      `<h2>A quick check gets your video approved faster</h2><p class="d">Tick each one before you send.</p>
+       <div class="file">${thumb}<div><b>pmd-beauty-final.mov</b><small>0:48 · ready to send</small></div></div>
+       ${CHECKS.map((c,k)=>`<label class="ck"><input type="checkbox" data-k="${k}" ${st.ck[k]?'checked':''}>${c}</label>`).join('')}`,
+      `<button class="btn" data-a="next" ${all?'':'disabled'}>Send my video</button><p class="hint">Something's off? You can still film again.</p>`);
+  }
+  if(o==='D'){
+    if(st.done) return end("Your video is sent","We'll text you as soon as it's reviewed.","Done");
+    return shell(`<b>PMD Beauty</b> · Your video`,
+      `<h2>Two quick fixes would make this video stronger</h2><p class="d">Here's what we noticed.</p>
+       <div class="file">${thumb}<div><b>pmd-beauty-final.mov</b><small>1:24 · uploaded</small></div></div>
+       ${RESULT.map(r=>`<div class="row"><i class="dot ${r[0]}"></i><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}`,
+      `<button class="btn" data-a="reset">Upload a new version</button><button class="btn sec" data-a="next">Send it as it is</button>`);
+  }
+}
+function notes(){
+  const n=OPT[st.opt];
+  return `<h3>${n.title}</h3><p class="when">${n.when}</p>
+  <dl><dt>Where</dt><dd>${n.where}</dd><dt>Why</dt><dd>${n.why}</dd><dt>Who said it</dt><dd>${n.who}</dd><dt>What it needs</dt><dd>${n.needs}</dd><dt>Open</dt><dd>${n.open}</dd></dl>
+  <p class="fine">The pictures in the phone are drawn placeholders, not creators. The wording in the phone is a draft and has not been reviewed. Click through the phone: every button works.</p>`;
+}
+function draw(){
+  $('tabs').innerHTML=Object.keys(OPT).map(k=>`<button role="tab" aria-selected="${k===st.opt}" data-o="${k}">${OPT[k].tab}<small>${OPT[k].when}</small></button>`).join('');
+  $('screen').innerHTML=screen();$('notes').innerHTML=notes();
+}
+function reset(){st.i=0;st.done=false;st.ck=[]}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-o],[data-a]');if(!t)return;
+  if(t.dataset.o){st.opt=t.dataset.o;reset();location.hash=st.opt}
+  else if(t.dataset.a==='reset')reset();
+  else if(t.dataset.a==='back')st.i--;
+  else if(t.dataset.a==='next'){
+    const n=st.opt==='A'?POINTS.length:st.opt==='B'?VIDS.length:1;
+    if(st.i<n-1)st.i++;else st.done=true;
+  }
+  draw();
+});
+document.addEventListener('change',e=>{if(e.target.dataset.k!==undefined){st.ck[+e.target.dataset.k]=e.target.checked;draw()}});
+/* The presentation is not published: its link only shows on the local copy. */
+if(location.hostname.endsWith('github.io'))document.querySelectorAll('a[href="next-steps.html"]').forEach(a=>a.remove());
+if(OPT[location.hash.slice(1)])st.opt=location.hash.slice(1);
+draw();
+</script>
+</body>
+</html>
