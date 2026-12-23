@@ -230,8 +230,6 @@ document.addEventListener('click',e=>{
   draw();
 });
 document.addEventListener('change',e=>{if(e.target.dataset.k!==undefined){st.ck[+e.target.dataset.k]=e.target.checked;draw()}});
-/* The presentation is not published: its link only shows on the local copy. */
-if(location.hostname.endsWith('github.io'))document.querySelectorAll('a[href="next-steps.html"]').forEach(a=>a.remove());
 if(OPT[location.hash.slice(1)])st.opt=location.hash.slice(1);
 draw();
 </script>
