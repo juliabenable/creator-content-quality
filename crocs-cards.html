@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Crocs brief cards</title>
-<meta name="claude:search" content="Draft suggestion cards for the next Crocs creator brief. Click through one card at a time with Disagree, Not sure and Agree, or see all six side by side.">
+<meta name="claude:search" content="Draft suggestion cards for the next Crocs creator brief. Click through one card at a time with Disagree, Not sure and Agree, or see all five side by side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -289,8 +289,7 @@ notes:[]};
 window.CROCS_NOTES=[
  {id:'light',title:'Get the lighting right',brief:'The best videos are bright, and the shoes are easy to see. Film by a window, go outside or use a ring light.',why:'Good light shows the real color and texture of the shoes.'},
  {id:'wear',title:'Show yourself wearing the Crocs clogs',brief:'Get your whole outfit in the shot, with the shoes on. Try not to only point the camera down at your feet.',why:'People want to see how the shoes look on a real person.'},
- {id:'why',title:'Tell us WHY you love them',brief:'How do you wear them, and what do they make easier in your day? Share your own story along with the product details.',why:'A personal reason is more convincing than a description.'},
- {id:'voice',title:'Share your personal thoughts',brief:'Add a voiceover or talk to the camera, and don’t hesitate to bring your unique touch!',why:'Hearing it in your own voice makes it feel personal.'},
+ {id:'why',title:'Tell us WHY you love them',brief:'How do you wear them, and what keeps you reaching for them? Talk to the camera or add a voiceover to share your own story along with the product details.',why:'A personal reason is more convincing than a description.'},
  {id:'shots',title:'Use a few different shots',brief:'Film the shoes in more than one place, like at home and on your way out. Mix close-ups with full outfit shots.',why:'New shots make the video more fun to watch.'},
  {id:'length',title:'Keep it under 60 seconds',brief:'Around 30 seconds is ideal.',why:'Short videos keep people watching.'}
 ];
@@ -527,6 +526,6 @@ render();
 })();
 </script>
 <script>{const e=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),b=document.getElementById('allb');
-document.getElementById('all').innerHTML='<h1>All six cards</h1><div class="grid">'+CROCS_NOTES.map(n=>`<section><article class="ncard"><span class="nk">For your next creator brief</span><h2>${e(n.title)}</h2><p class="brief">${e(n.brief)}</p><p class="because"><b>Why:</b> ${e(n.why)}</p></article></section>`).join('')+'</div>';
+document.getElementById('all').innerHTML='<h1>All five cards</h1><div class="grid">'+CROCS_NOTES.map(n=>`<section><article class="ncard"><span class="nk">For your next creator brief</span><h2>${e(n.title)}</h2><p class="brief">${e(n.brief)}</p><p class="because"><b>Why:</b> ${e(n.why)}</p></article></section>`).join('')+'</div>';
 const show=()=>{const a=location.hash==='#all';document.body.classList.toggle('showall',a);b.textContent=a?'click through the cards':'see all cards'};b.onclick=()=>{location.hash=location.hash==='#all'?'cards':'all'};addEventListener('hashchange',show);show()}</script></body>
 </html>
